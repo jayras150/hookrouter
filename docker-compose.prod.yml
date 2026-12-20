@@ -1,0 +1,69 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: hookrouter-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: hookrouter
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-hookrouter_dev}
+      POSTGRES_DB: hookrouter
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hookrouter -d hookrouter"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    container_name: hookrouter-web
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      UPSTREAM_SOLAR_BASE_URL: ${UPSTREAM_SOLAR_BASE_URL}
+      UPSTREAM_ENCRYPTION_KEY: ${UPSTREAM_ENCRYPTION_KEY}
+      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: ${NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}
+      CLERK_SECRET_KEY: ${CLERK_SECRET_KEY}
+      CLERK_WEBHOOK_SECRET: ${CLERK_WEBHOOK_SECRET}
+      MIDTRANS_SERVER_KEY: ${MIDTRANS_SERVER_KEY}
+      MIDTRANS_CLIENT_KEY: ${MIDTRANS_CLIENT_KEY}
+      MIDTRANS_SNAP_BASE_URL: ${MIDTRANS_SNAP_BASE_URL}
+      APP_URL: ${APP_URL}
+      NODE_ENV: production
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    volumes:
+      - invoice_data:/app/storage/invoices
+
+  worker:
+    build: .
+    container_name: hookrouter-worker
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      UPSTREAM_SOLAR_BASE_URL: ${UPSTREAM_SOLAR_BASE_URL}
+      UPSTREAM_ENCRYPTION_KEY: ${UPSTREAM_ENCRYPTION_KEY}
+      WORKER_HEALTH_CHECK_INTERVAL_MS: ${WORKER_HEALTH_CHECK_INTERVAL_MS:-60000}
+      WORKER_ALERT_INTERVAL_MS: ${WORKER_ALERT_INTERVAL_MS:-60000}
+      NODE_ENV: production
+      command: ["node", "node_modules/.bin/tsx-cli.mjs", "scripts/worker.ts"]
+    volumes:
+      - invoice_data:/app/storage/invoices
+
+volumes:
+  postgres_data:
+  invoice_data:
