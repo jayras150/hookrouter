@@ -50,12 +50,15 @@ export const AnyNull = runtime.objectEnumValues.instances.AnyNull
 
 export const ModelName = {
   User: 'User',
+  ModelPricingConfig: 'ModelPricingConfig',
+  AppSettings: 'AppSettings',
   ApiKey: 'ApiKey',
   ModelAlias: 'ModelAlias',
   UpstreamKey: 'UpstreamKey',
   ProxyNode: 'ProxyNode',
   RequestLog: 'RequestLog',
   Transaction: 'Transaction',
+  CreditPlan: 'CreditPlan',
   WebhookEvent: 'WebhookEvent',
   Invoice: 'Invoice',
   AlertSetting: 'AlertSetting',
@@ -88,11 +91,42 @@ export const UserScalarFieldEnum = {
   status: 'status',
   balance: 'balance',
   autoRecharge: 'autoRecharge',
+  rpmLimit: 'rpmLimit',
+  tpmLimit: 'tpmLimit',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const ModelPricingConfigScalarFieldEnum = {
+  id: 'id',
+  modelId: 'modelId',
+  displayName: 'displayName',
+  inputPriceUsdPer1m: 'inputPriceUsdPer1m',
+  outputPriceUsdPer1m: 'outputPriceUsdPer1m',
+  inputPriceIdrPer1k: 'inputPriceIdrPer1k',
+  outputPriceIdrPer1k: 'outputPriceIdrPer1k',
+  inputMultiplier: 'inputMultiplier',
+  outputMultiplier: 'outputMultiplier',
+  cachedMultiplier: 'cachedMultiplier',
+  isActive: 'isActive',
+  updatedAt: 'updatedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ModelPricingConfigScalarFieldEnum = (typeof ModelPricingConfigScalarFieldEnum)[keyof typeof ModelPricingConfigScalarFieldEnum]
+
+
+export const AppSettingsScalarFieldEnum = {
+  id: 'id',
+  usdToIdrRate: 'usdToIdrRate',
+  globalMarginMultiplier: 'globalMarginMultiplier',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AppSettingsScalarFieldEnum = (typeof AppSettingsScalarFieldEnum)[keyof typeof AppSettingsScalarFieldEnum]
 
 
 export const ApiKeyScalarFieldEnum = {
@@ -143,10 +177,15 @@ export const UpstreamKeyScalarFieldEnum = {
   id: 'id',
   provider: 'provider',
   label: 'label',
+  upstreamModel: 'upstreamModel',
   encryptedKey: 'encryptedKey',
   active: 'active',
   quotaLimit: 'quotaLimit',
   usedQuota: 'usedQuota',
+  rateLimitPerMinute: 'rateLimitPerMinute',
+  maxUsageUsdPerDay: 'maxUsageUsdPerDay',
+  usageUsdToday: 'usageUsdToday',
+  usageDayKey: 'usageDayKey',
   failCount: 'failCount',
   lastFailedAt: 'lastFailedAt',
   createdAt: 'createdAt',
@@ -188,6 +227,13 @@ export const RequestLogScalarFieldEnum = {
   latencyMs: 'latencyMs',
   statusCode: 'statusCode',
   costIdr: 'costIdr',
+  cachedTokens: 'cachedTokens',
+  billableTokens: 'billableTokens',
+  finalCostIdr: 'finalCostIdr',
+  appliedInputMultiplier: 'appliedInputMultiplier',
+  appliedOutputMultiplier: 'appliedOutputMultiplier',
+  appliedCachedMultiplier: 'appliedCachedMultiplier',
+  usdToIdrRateUsed: 'usdToIdrRateUsed',
   upstreamKeyId: 'upstreamKeyId',
   proxyId: 'proxyId',
   errorCode: 'errorCode',
@@ -205,6 +251,7 @@ export const TransactionScalarFieldEnum = {
   amount: 'amount',
   status: 'status',
   midtransOrderId: 'midtransOrderId',
+  xenditInvoiceId: 'xenditInvoiceId',
   idempotencyKey: 'idempotencyKey',
   paymentMethod: 'paymentMethod',
   paidAt: 'paidAt',
@@ -214,6 +261,22 @@ export const TransactionScalarFieldEnum = {
 } as const
 
 export type TransactionScalarFieldEnum = (typeof TransactionScalarFieldEnum)[keyof typeof TransactionScalarFieldEnum]
+
+
+export const CreditPlanScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  amountIdr: 'amountIdr',
+  tokenCredits: 'tokenCredits',
+  accent: 'accent',
+  active: 'active',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CreditPlanScalarFieldEnum = (typeof CreditPlanScalarFieldEnum)[keyof typeof CreditPlanScalarFieldEnum]
 
 
 export const WebhookEventScalarFieldEnum = {
@@ -284,20 +347,39 @@ export const NullableJsonNullValueInput = {
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
-export const QueryMode = {
-  default: 'default',
-  insensitive: 'insensitive'
-} as const
-
-export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
-
-
 export const NullsOrder = {
   first: 'first',
   last: 'last'
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const UserOrderByRelevanceFieldEnum = {
+  id: 'id',
+  clerkId: 'clerkId',
+  email: 'email',
+  name: 'name',
+  imageUrl: 'imageUrl'
+} as const
+
+export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
+
+
+export const ModelPricingConfigOrderByRelevanceFieldEnum = {
+  id: 'id',
+  modelId: 'modelId',
+  displayName: 'displayName'
+} as const
+
+export type ModelPricingConfigOrderByRelevanceFieldEnum = (typeof ModelPricingConfigOrderByRelevanceFieldEnum)[keyof typeof ModelPricingConfigOrderByRelevanceFieldEnum]
+
+
+export const AppSettingsOrderByRelevanceFieldEnum = {
+  id: 'id'
+} as const
+
+export type AppSettingsOrderByRelevanceFieldEnum = (typeof AppSettingsOrderByRelevanceFieldEnum)[keyof typeof AppSettingsOrderByRelevanceFieldEnum]
 
 
 export const JsonNullValueFilter = {
@@ -307,4 +389,132 @@ export const JsonNullValueFilter = {
 } as const
 
 export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const ApiKeyOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  name: 'name',
+  keyHash: 'keyHash',
+  keyPrefix: 'keyPrefix'
+} as const
+
+export type ApiKeyOrderByRelevanceFieldEnum = (typeof ApiKeyOrderByRelevanceFieldEnum)[keyof typeof ApiKeyOrderByRelevanceFieldEnum]
+
+
+export const ModelAliasOrderByRelevanceFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  name: 'name',
+  description: 'description',
+  upstreamModel: 'upstreamModel',
+  guardPrompt: 'guardPrompt',
+  identityTemplate: 'identityTemplate'
+} as const
+
+export type ModelAliasOrderByRelevanceFieldEnum = (typeof ModelAliasOrderByRelevanceFieldEnum)[keyof typeof ModelAliasOrderByRelevanceFieldEnum]
+
+
+export const UpstreamKeyOrderByRelevanceFieldEnum = {
+  id: 'id',
+  label: 'label',
+  upstreamModel: 'upstreamModel',
+  encryptedKey: 'encryptedKey',
+  usageDayKey: 'usageDayKey'
+} as const
+
+export type UpstreamKeyOrderByRelevanceFieldEnum = (typeof UpstreamKeyOrderByRelevanceFieldEnum)[keyof typeof UpstreamKeyOrderByRelevanceFieldEnum]
+
+
+export const ProxyNodeOrderByRelevanceFieldEnum = {
+  id: 'id',
+  urlEncrypted: 'urlEncrypted',
+  lastError: 'lastError'
+} as const
+
+export type ProxyNodeOrderByRelevanceFieldEnum = (typeof ProxyNodeOrderByRelevanceFieldEnum)[keyof typeof ProxyNodeOrderByRelevanceFieldEnum]
+
+
+export const RequestLogOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  apiKeyId: 'apiKeyId',
+  modelAliasId: 'modelAliasId',
+  endpoint: 'endpoint',
+  upstreamKeyId: 'upstreamKeyId',
+  proxyId: 'proxyId',
+  errorCode: 'errorCode',
+  errorMessage: 'errorMessage'
+} as const
+
+export type RequestLogOrderByRelevanceFieldEnum = (typeof RequestLogOrderByRelevanceFieldEnum)[keyof typeof RequestLogOrderByRelevanceFieldEnum]
+
+
+export const TransactionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  midtransOrderId: 'midtransOrderId',
+  xenditInvoiceId: 'xenditInvoiceId',
+  idempotencyKey: 'idempotencyKey',
+  paymentMethod: 'paymentMethod'
+} as const
+
+export type TransactionOrderByRelevanceFieldEnum = (typeof TransactionOrderByRelevanceFieldEnum)[keyof typeof TransactionOrderByRelevanceFieldEnum]
+
+
+export const CreditPlanOrderByRelevanceFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  accent: 'accent'
+} as const
+
+export type CreditPlanOrderByRelevanceFieldEnum = (typeof CreditPlanOrderByRelevanceFieldEnum)[keyof typeof CreditPlanOrderByRelevanceFieldEnum]
+
+
+export const WebhookEventOrderByRelevanceFieldEnum = {
+  id: 'id',
+  source: 'source',
+  eventId: 'eventId'
+} as const
+
+export type WebhookEventOrderByRelevanceFieldEnum = (typeof WebhookEventOrderByRelevanceFieldEnum)[keyof typeof WebhookEventOrderByRelevanceFieldEnum]
+
+
+export const InvoiceOrderByRelevanceFieldEnum = {
+  id: 'id',
+  invoiceNumber: 'invoiceNumber',
+  userId: 'userId',
+  transactionId: 'transactionId',
+  pdfPath: 'pdfPath'
+} as const
+
+export type InvoiceOrderByRelevanceFieldEnum = (typeof InvoiceOrderByRelevanceFieldEnum)[keyof typeof InvoiceOrderByRelevanceFieldEnum]
+
+
+export const AlertSettingOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId'
+} as const
+
+export type AlertSettingOrderByRelevanceFieldEnum = (typeof AlertSettingOrderByRelevanceFieldEnum)[keyof typeof AlertSettingOrderByRelevanceFieldEnum]
+
+
+export const NotificationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  title: 'title',
+  message: 'message'
+} as const
+
+export type NotificationOrderByRelevanceFieldEnum = (typeof NotificationOrderByRelevanceFieldEnum)[keyof typeof NotificationOrderByRelevanceFieldEnum]
 

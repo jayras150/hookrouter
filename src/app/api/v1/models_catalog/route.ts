@@ -29,9 +29,7 @@ export async function GET(request: Request) {
       category: true,
       contextWindow: true,
       maxOutputTokens: true,
-      defaultTemperature: true,
       rpm: true,
-      tpm: true,
       priceInput: true,
       priceOutput: true,
     },
@@ -43,5 +41,5 @@ export async function GET(request: Request) {
       priceInput: Number(m.priceInput),
       priceOutput: Number(m.priceOutput),
     })),
-  });
+  }, { headers: { "Cache-Control": "public, max-age=60, stale-while-revalidate=300" } });
 }

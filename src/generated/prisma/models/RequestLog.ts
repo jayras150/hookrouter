@@ -32,6 +32,13 @@ export type RequestLogAvgAggregateOutputType = {
   latencyMs: number | null
   statusCode: number | null
   costIdr: runtime.Decimal | null
+  cachedTokens: number | null
+  billableTokens: number | null
+  finalCostIdr: number | null
+  appliedInputMultiplier: runtime.Decimal | null
+  appliedOutputMultiplier: runtime.Decimal | null
+  appliedCachedMultiplier: runtime.Decimal | null
+  usdToIdrRateUsed: number | null
 }
 
 export type RequestLogSumAggregateOutputType = {
@@ -40,6 +47,13 @@ export type RequestLogSumAggregateOutputType = {
   latencyMs: number | null
   statusCode: number | null
   costIdr: runtime.Decimal | null
+  cachedTokens: number | null
+  billableTokens: number | null
+  finalCostIdr: number | null
+  appliedInputMultiplier: runtime.Decimal | null
+  appliedOutputMultiplier: runtime.Decimal | null
+  appliedCachedMultiplier: runtime.Decimal | null
+  usdToIdrRateUsed: number | null
 }
 
 export type RequestLogMinAggregateOutputType = {
@@ -54,6 +68,13 @@ export type RequestLogMinAggregateOutputType = {
   latencyMs: number | null
   statusCode: number | null
   costIdr: runtime.Decimal | null
+  cachedTokens: number | null
+  billableTokens: number | null
+  finalCostIdr: number | null
+  appliedInputMultiplier: runtime.Decimal | null
+  appliedOutputMultiplier: runtime.Decimal | null
+  appliedCachedMultiplier: runtime.Decimal | null
+  usdToIdrRateUsed: number | null
   upstreamKeyId: string | null
   proxyId: string | null
   errorCode: string | null
@@ -73,6 +94,13 @@ export type RequestLogMaxAggregateOutputType = {
   latencyMs: number | null
   statusCode: number | null
   costIdr: runtime.Decimal | null
+  cachedTokens: number | null
+  billableTokens: number | null
+  finalCostIdr: number | null
+  appliedInputMultiplier: runtime.Decimal | null
+  appliedOutputMultiplier: runtime.Decimal | null
+  appliedCachedMultiplier: runtime.Decimal | null
+  usdToIdrRateUsed: number | null
   upstreamKeyId: string | null
   proxyId: string | null
   errorCode: string | null
@@ -92,6 +120,13 @@ export type RequestLogCountAggregateOutputType = {
   latencyMs: number
   statusCode: number
   costIdr: number
+  cachedTokens: number
+  billableTokens: number
+  finalCostIdr: number
+  appliedInputMultiplier: number
+  appliedOutputMultiplier: number
+  appliedCachedMultiplier: number
+  usdToIdrRateUsed: number
   upstreamKeyId: number
   proxyId: number
   errorCode: number
@@ -107,6 +142,13 @@ export type RequestLogAvgAggregateInputType = {
   latencyMs?: true
   statusCode?: true
   costIdr?: true
+  cachedTokens?: true
+  billableTokens?: true
+  finalCostIdr?: true
+  appliedInputMultiplier?: true
+  appliedOutputMultiplier?: true
+  appliedCachedMultiplier?: true
+  usdToIdrRateUsed?: true
 }
 
 export type RequestLogSumAggregateInputType = {
@@ -115,6 +157,13 @@ export type RequestLogSumAggregateInputType = {
   latencyMs?: true
   statusCode?: true
   costIdr?: true
+  cachedTokens?: true
+  billableTokens?: true
+  finalCostIdr?: true
+  appliedInputMultiplier?: true
+  appliedOutputMultiplier?: true
+  appliedCachedMultiplier?: true
+  usdToIdrRateUsed?: true
 }
 
 export type RequestLogMinAggregateInputType = {
@@ -129,6 +178,13 @@ export type RequestLogMinAggregateInputType = {
   latencyMs?: true
   statusCode?: true
   costIdr?: true
+  cachedTokens?: true
+  billableTokens?: true
+  finalCostIdr?: true
+  appliedInputMultiplier?: true
+  appliedOutputMultiplier?: true
+  appliedCachedMultiplier?: true
+  usdToIdrRateUsed?: true
   upstreamKeyId?: true
   proxyId?: true
   errorCode?: true
@@ -148,6 +204,13 @@ export type RequestLogMaxAggregateInputType = {
   latencyMs?: true
   statusCode?: true
   costIdr?: true
+  cachedTokens?: true
+  billableTokens?: true
+  finalCostIdr?: true
+  appliedInputMultiplier?: true
+  appliedOutputMultiplier?: true
+  appliedCachedMultiplier?: true
+  usdToIdrRateUsed?: true
   upstreamKeyId?: true
   proxyId?: true
   errorCode?: true
@@ -167,6 +230,13 @@ export type RequestLogCountAggregateInputType = {
   latencyMs?: true
   statusCode?: true
   costIdr?: true
+  cachedTokens?: true
+  billableTokens?: true
+  finalCostIdr?: true
+  appliedInputMultiplier?: true
+  appliedOutputMultiplier?: true
+  appliedCachedMultiplier?: true
+  usdToIdrRateUsed?: true
   upstreamKeyId?: true
   proxyId?: true
   errorCode?: true
@@ -273,6 +343,13 @@ export type RequestLogGroupByOutputType = {
   latencyMs: number | null
   statusCode: number
   costIdr: runtime.Decimal
+  cachedTokens: number
+  billableTokens: number
+  finalCostIdr: number
+  appliedInputMultiplier: runtime.Decimal
+  appliedOutputMultiplier: runtime.Decimal
+  appliedCachedMultiplier: runtime.Decimal
+  usdToIdrRateUsed: number
   upstreamKeyId: string | null
   proxyId: string | null
   errorCode: string | null
@@ -315,6 +392,13 @@ export type RequestLogWhereInput = {
   latencyMs?: Prisma.IntNullableFilter<"RequestLog"> | number | null
   statusCode?: Prisma.IntFilter<"RequestLog"> | number
   costIdr?: Prisma.DecimalFilter<"RequestLog"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: Prisma.IntFilter<"RequestLog"> | number
+  billableTokens?: Prisma.IntFilter<"RequestLog"> | number
+  finalCostIdr?: Prisma.IntFilter<"RequestLog"> | number
+  appliedInputMultiplier?: Prisma.DecimalFilter<"RequestLog"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: Prisma.DecimalFilter<"RequestLog"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: Prisma.DecimalFilter<"RequestLog"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: Prisma.IntFilter<"RequestLog"> | number
   upstreamKeyId?: Prisma.StringNullableFilter<"RequestLog"> | string | null
   proxyId?: Prisma.StringNullableFilter<"RequestLog"> | string | null
   errorCode?: Prisma.StringNullableFilter<"RequestLog"> | string | null
@@ -339,6 +423,13 @@ export type RequestLogOrderByWithRelationInput = {
   latencyMs?: Prisma.SortOrderInput | Prisma.SortOrder
   statusCode?: Prisma.SortOrder
   costIdr?: Prisma.SortOrder
+  cachedTokens?: Prisma.SortOrder
+  billableTokens?: Prisma.SortOrder
+  finalCostIdr?: Prisma.SortOrder
+  appliedInputMultiplier?: Prisma.SortOrder
+  appliedOutputMultiplier?: Prisma.SortOrder
+  appliedCachedMultiplier?: Prisma.SortOrder
+  usdToIdrRateUsed?: Prisma.SortOrder
   upstreamKeyId?: Prisma.SortOrderInput | Prisma.SortOrder
   proxyId?: Prisma.SortOrderInput | Prisma.SortOrder
   errorCode?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -349,6 +440,7 @@ export type RequestLogOrderByWithRelationInput = {
   modelAlias?: Prisma.ModelAliasOrderByWithRelationInput
   upstreamKey?: Prisma.UpstreamKeyOrderByWithRelationInput
   proxy?: Prisma.ProxyNodeOrderByWithRelationInput
+  _relevance?: Prisma.RequestLogOrderByRelevanceInput
 }
 
 export type RequestLogWhereUniqueInput = Prisma.AtLeast<{
@@ -366,6 +458,13 @@ export type RequestLogWhereUniqueInput = Prisma.AtLeast<{
   latencyMs?: Prisma.IntNullableFilter<"RequestLog"> | number | null
   statusCode?: Prisma.IntFilter<"RequestLog"> | number
   costIdr?: Prisma.DecimalFilter<"RequestLog"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: Prisma.IntFilter<"RequestLog"> | number
+  billableTokens?: Prisma.IntFilter<"RequestLog"> | number
+  finalCostIdr?: Prisma.IntFilter<"RequestLog"> | number
+  appliedInputMultiplier?: Prisma.DecimalFilter<"RequestLog"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: Prisma.DecimalFilter<"RequestLog"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: Prisma.DecimalFilter<"RequestLog"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: Prisma.IntFilter<"RequestLog"> | number
   upstreamKeyId?: Prisma.StringNullableFilter<"RequestLog"> | string | null
   proxyId?: Prisma.StringNullableFilter<"RequestLog"> | string | null
   errorCode?: Prisma.StringNullableFilter<"RequestLog"> | string | null
@@ -390,6 +489,13 @@ export type RequestLogOrderByWithAggregationInput = {
   latencyMs?: Prisma.SortOrderInput | Prisma.SortOrder
   statusCode?: Prisma.SortOrder
   costIdr?: Prisma.SortOrder
+  cachedTokens?: Prisma.SortOrder
+  billableTokens?: Prisma.SortOrder
+  finalCostIdr?: Prisma.SortOrder
+  appliedInputMultiplier?: Prisma.SortOrder
+  appliedOutputMultiplier?: Prisma.SortOrder
+  appliedCachedMultiplier?: Prisma.SortOrder
+  usdToIdrRateUsed?: Prisma.SortOrder
   upstreamKeyId?: Prisma.SortOrderInput | Prisma.SortOrder
   proxyId?: Prisma.SortOrderInput | Prisma.SortOrder
   errorCode?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -417,6 +523,13 @@ export type RequestLogScalarWhereWithAggregatesInput = {
   latencyMs?: Prisma.IntNullableWithAggregatesFilter<"RequestLog"> | number | null
   statusCode?: Prisma.IntWithAggregatesFilter<"RequestLog"> | number
   costIdr?: Prisma.DecimalWithAggregatesFilter<"RequestLog"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: Prisma.IntWithAggregatesFilter<"RequestLog"> | number
+  billableTokens?: Prisma.IntWithAggregatesFilter<"RequestLog"> | number
+  finalCostIdr?: Prisma.IntWithAggregatesFilter<"RequestLog"> | number
+  appliedInputMultiplier?: Prisma.DecimalWithAggregatesFilter<"RequestLog"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: Prisma.DecimalWithAggregatesFilter<"RequestLog"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: Prisma.DecimalWithAggregatesFilter<"RequestLog"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: Prisma.IntWithAggregatesFilter<"RequestLog"> | number
   upstreamKeyId?: Prisma.StringNullableWithAggregatesFilter<"RequestLog"> | string | null
   proxyId?: Prisma.StringNullableWithAggregatesFilter<"RequestLog"> | string | null
   errorCode?: Prisma.StringNullableWithAggregatesFilter<"RequestLog"> | string | null
@@ -433,6 +546,13 @@ export type RequestLogCreateInput = {
   latencyMs?: number | null
   statusCode: number
   costIdr?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: number
+  billableTokens?: number
+  finalCostIdr?: number
+  appliedInputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: number
   errorCode?: string | null
   errorMessage?: string | null
   createdAt?: Date | string
@@ -455,6 +575,13 @@ export type RequestLogUncheckedCreateInput = {
   latencyMs?: number | null
   statusCode: number
   costIdr?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: number
+  billableTokens?: number
+  finalCostIdr?: number
+  appliedInputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: number
   upstreamKeyId?: string | null
   proxyId?: string | null
   errorCode?: string | null
@@ -471,6 +598,13 @@ export type RequestLogUpdateInput = {
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   statusCode?: Prisma.IntFieldUpdateOperationsInput | number
   costIdr?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  billableTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  finalCostIdr?: Prisma.IntFieldUpdateOperationsInput | number
+  appliedInputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: Prisma.IntFieldUpdateOperationsInput | number
   errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -493,6 +627,13 @@ export type RequestLogUncheckedUpdateInput = {
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   statusCode?: Prisma.IntFieldUpdateOperationsInput | number
   costIdr?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  billableTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  finalCostIdr?: Prisma.IntFieldUpdateOperationsInput | number
+  appliedInputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: Prisma.IntFieldUpdateOperationsInput | number
   upstreamKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proxyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -512,6 +653,13 @@ export type RequestLogCreateManyInput = {
   latencyMs?: number | null
   statusCode: number
   costIdr?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: number
+  billableTokens?: number
+  finalCostIdr?: number
+  appliedInputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: number
   upstreamKeyId?: string | null
   proxyId?: string | null
   errorCode?: string | null
@@ -528,6 +676,13 @@ export type RequestLogUpdateManyMutationInput = {
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   statusCode?: Prisma.IntFieldUpdateOperationsInput | number
   costIdr?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  billableTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  finalCostIdr?: Prisma.IntFieldUpdateOperationsInput | number
+  appliedInputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: Prisma.IntFieldUpdateOperationsInput | number
   errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -545,6 +700,13 @@ export type RequestLogUncheckedUpdateManyInput = {
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   statusCode?: Prisma.IntFieldUpdateOperationsInput | number
   costIdr?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  billableTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  finalCostIdr?: Prisma.IntFieldUpdateOperationsInput | number
+  appliedInputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: Prisma.IntFieldUpdateOperationsInput | number
   upstreamKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proxyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -562,6 +724,12 @@ export type RequestLogOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type RequestLogOrderByRelevanceInput = {
+  fields: Prisma.RequestLogOrderByRelevanceFieldEnum | Prisma.RequestLogOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
+}
+
 export type RequestLogCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
@@ -574,6 +742,13 @@ export type RequestLogCountOrderByAggregateInput = {
   latencyMs?: Prisma.SortOrder
   statusCode?: Prisma.SortOrder
   costIdr?: Prisma.SortOrder
+  cachedTokens?: Prisma.SortOrder
+  billableTokens?: Prisma.SortOrder
+  finalCostIdr?: Prisma.SortOrder
+  appliedInputMultiplier?: Prisma.SortOrder
+  appliedOutputMultiplier?: Prisma.SortOrder
+  appliedCachedMultiplier?: Prisma.SortOrder
+  usdToIdrRateUsed?: Prisma.SortOrder
   upstreamKeyId?: Prisma.SortOrder
   proxyId?: Prisma.SortOrder
   errorCode?: Prisma.SortOrder
@@ -587,6 +762,13 @@ export type RequestLogAvgOrderByAggregateInput = {
   latencyMs?: Prisma.SortOrder
   statusCode?: Prisma.SortOrder
   costIdr?: Prisma.SortOrder
+  cachedTokens?: Prisma.SortOrder
+  billableTokens?: Prisma.SortOrder
+  finalCostIdr?: Prisma.SortOrder
+  appliedInputMultiplier?: Prisma.SortOrder
+  appliedOutputMultiplier?: Prisma.SortOrder
+  appliedCachedMultiplier?: Prisma.SortOrder
+  usdToIdrRateUsed?: Prisma.SortOrder
 }
 
 export type RequestLogMaxOrderByAggregateInput = {
@@ -601,6 +783,13 @@ export type RequestLogMaxOrderByAggregateInput = {
   latencyMs?: Prisma.SortOrder
   statusCode?: Prisma.SortOrder
   costIdr?: Prisma.SortOrder
+  cachedTokens?: Prisma.SortOrder
+  billableTokens?: Prisma.SortOrder
+  finalCostIdr?: Prisma.SortOrder
+  appliedInputMultiplier?: Prisma.SortOrder
+  appliedOutputMultiplier?: Prisma.SortOrder
+  appliedCachedMultiplier?: Prisma.SortOrder
+  usdToIdrRateUsed?: Prisma.SortOrder
   upstreamKeyId?: Prisma.SortOrder
   proxyId?: Prisma.SortOrder
   errorCode?: Prisma.SortOrder
@@ -620,6 +809,13 @@ export type RequestLogMinOrderByAggregateInput = {
   latencyMs?: Prisma.SortOrder
   statusCode?: Prisma.SortOrder
   costIdr?: Prisma.SortOrder
+  cachedTokens?: Prisma.SortOrder
+  billableTokens?: Prisma.SortOrder
+  finalCostIdr?: Prisma.SortOrder
+  appliedInputMultiplier?: Prisma.SortOrder
+  appliedOutputMultiplier?: Prisma.SortOrder
+  appliedCachedMultiplier?: Prisma.SortOrder
+  usdToIdrRateUsed?: Prisma.SortOrder
   upstreamKeyId?: Prisma.SortOrder
   proxyId?: Prisma.SortOrder
   errorCode?: Prisma.SortOrder
@@ -633,6 +829,13 @@ export type RequestLogSumOrderByAggregateInput = {
   latencyMs?: Prisma.SortOrder
   statusCode?: Prisma.SortOrder
   costIdr?: Prisma.SortOrder
+  cachedTokens?: Prisma.SortOrder
+  billableTokens?: Prisma.SortOrder
+  finalCostIdr?: Prisma.SortOrder
+  appliedInputMultiplier?: Prisma.SortOrder
+  appliedOutputMultiplier?: Prisma.SortOrder
+  appliedCachedMultiplier?: Prisma.SortOrder
+  usdToIdrRateUsed?: Prisma.SortOrder
 }
 
 export type RequestLogCreateNestedManyWithoutUserInput = {
@@ -854,6 +1057,13 @@ export type RequestLogCreateWithoutUserInput = {
   latencyMs?: number | null
   statusCode: number
   costIdr?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: number
+  billableTokens?: number
+  finalCostIdr?: number
+  appliedInputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: number
   errorCode?: string | null
   errorMessage?: string | null
   createdAt?: Date | string
@@ -874,6 +1084,13 @@ export type RequestLogUncheckedCreateWithoutUserInput = {
   latencyMs?: number | null
   statusCode: number
   costIdr?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: number
+  billableTokens?: number
+  finalCostIdr?: number
+  appliedInputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: number
   upstreamKeyId?: string | null
   proxyId?: string | null
   errorCode?: string | null
@@ -922,6 +1139,13 @@ export type RequestLogScalarWhereInput = {
   latencyMs?: Prisma.IntNullableFilter<"RequestLog"> | number | null
   statusCode?: Prisma.IntFilter<"RequestLog"> | number
   costIdr?: Prisma.DecimalFilter<"RequestLog"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: Prisma.IntFilter<"RequestLog"> | number
+  billableTokens?: Prisma.IntFilter<"RequestLog"> | number
+  finalCostIdr?: Prisma.IntFilter<"RequestLog"> | number
+  appliedInputMultiplier?: Prisma.DecimalFilter<"RequestLog"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: Prisma.DecimalFilter<"RequestLog"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: Prisma.DecimalFilter<"RequestLog"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: Prisma.IntFilter<"RequestLog"> | number
   upstreamKeyId?: Prisma.StringNullableFilter<"RequestLog"> | string | null
   proxyId?: Prisma.StringNullableFilter<"RequestLog"> | string | null
   errorCode?: Prisma.StringNullableFilter<"RequestLog"> | string | null
@@ -938,6 +1162,13 @@ export type RequestLogCreateWithoutApiKeyInput = {
   latencyMs?: number | null
   statusCode: number
   costIdr?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: number
+  billableTokens?: number
+  finalCostIdr?: number
+  appliedInputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: number
   errorCode?: string | null
   errorMessage?: string | null
   createdAt?: Date | string
@@ -958,6 +1189,13 @@ export type RequestLogUncheckedCreateWithoutApiKeyInput = {
   latencyMs?: number | null
   statusCode: number
   costIdr?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: number
+  billableTokens?: number
+  finalCostIdr?: number
+  appliedInputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: number
   upstreamKeyId?: string | null
   proxyId?: string | null
   errorCode?: string | null
@@ -1000,6 +1238,13 @@ export type RequestLogCreateWithoutModelAliasInput = {
   latencyMs?: number | null
   statusCode: number
   costIdr?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: number
+  billableTokens?: number
+  finalCostIdr?: number
+  appliedInputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: number
   errorCode?: string | null
   errorMessage?: string | null
   createdAt?: Date | string
@@ -1020,6 +1265,13 @@ export type RequestLogUncheckedCreateWithoutModelAliasInput = {
   latencyMs?: number | null
   statusCode: number
   costIdr?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: number
+  billableTokens?: number
+  finalCostIdr?: number
+  appliedInputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: number
   upstreamKeyId?: string | null
   proxyId?: string | null
   errorCode?: string | null
@@ -1062,6 +1314,13 @@ export type RequestLogCreateWithoutUpstreamKeyInput = {
   latencyMs?: number | null
   statusCode: number
   costIdr?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: number
+  billableTokens?: number
+  finalCostIdr?: number
+  appliedInputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: number
   errorCode?: string | null
   errorMessage?: string | null
   createdAt?: Date | string
@@ -1083,6 +1342,13 @@ export type RequestLogUncheckedCreateWithoutUpstreamKeyInput = {
   latencyMs?: number | null
   statusCode: number
   costIdr?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: number
+  billableTokens?: number
+  finalCostIdr?: number
+  appliedInputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: number
   proxyId?: string | null
   errorCode?: string | null
   errorMessage?: string | null
@@ -1124,6 +1390,13 @@ export type RequestLogCreateWithoutProxyInput = {
   latencyMs?: number | null
   statusCode: number
   costIdr?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: number
+  billableTokens?: number
+  finalCostIdr?: number
+  appliedInputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: number
   errorCode?: string | null
   errorMessage?: string | null
   createdAt?: Date | string
@@ -1145,6 +1418,13 @@ export type RequestLogUncheckedCreateWithoutProxyInput = {
   latencyMs?: number | null
   statusCode: number
   costIdr?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: number
+  billableTokens?: number
+  finalCostIdr?: number
+  appliedInputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: number
   upstreamKeyId?: string | null
   errorCode?: string | null
   errorMessage?: string | null
@@ -1188,6 +1468,13 @@ export type RequestLogCreateManyUserInput = {
   latencyMs?: number | null
   statusCode: number
   costIdr?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: number
+  billableTokens?: number
+  finalCostIdr?: number
+  appliedInputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: number
   upstreamKeyId?: string | null
   proxyId?: string | null
   errorCode?: string | null
@@ -1204,6 +1491,13 @@ export type RequestLogUpdateWithoutUserInput = {
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   statusCode?: Prisma.IntFieldUpdateOperationsInput | number
   costIdr?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  billableTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  finalCostIdr?: Prisma.IntFieldUpdateOperationsInput | number
+  appliedInputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: Prisma.IntFieldUpdateOperationsInput | number
   errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1224,6 +1518,13 @@ export type RequestLogUncheckedUpdateWithoutUserInput = {
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   statusCode?: Prisma.IntFieldUpdateOperationsInput | number
   costIdr?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  billableTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  finalCostIdr?: Prisma.IntFieldUpdateOperationsInput | number
+  appliedInputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: Prisma.IntFieldUpdateOperationsInput | number
   upstreamKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proxyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1242,6 +1543,13 @@ export type RequestLogUncheckedUpdateManyWithoutUserInput = {
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   statusCode?: Prisma.IntFieldUpdateOperationsInput | number
   costIdr?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  billableTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  finalCostIdr?: Prisma.IntFieldUpdateOperationsInput | number
+  appliedInputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: Prisma.IntFieldUpdateOperationsInput | number
   upstreamKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proxyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1260,6 +1568,13 @@ export type RequestLogCreateManyApiKeyInput = {
   latencyMs?: number | null
   statusCode: number
   costIdr?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: number
+  billableTokens?: number
+  finalCostIdr?: number
+  appliedInputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: number
   upstreamKeyId?: string | null
   proxyId?: string | null
   errorCode?: string | null
@@ -1276,6 +1591,13 @@ export type RequestLogUpdateWithoutApiKeyInput = {
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   statusCode?: Prisma.IntFieldUpdateOperationsInput | number
   costIdr?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  billableTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  finalCostIdr?: Prisma.IntFieldUpdateOperationsInput | number
+  appliedInputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: Prisma.IntFieldUpdateOperationsInput | number
   errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1296,6 +1618,13 @@ export type RequestLogUncheckedUpdateWithoutApiKeyInput = {
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   statusCode?: Prisma.IntFieldUpdateOperationsInput | number
   costIdr?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  billableTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  finalCostIdr?: Prisma.IntFieldUpdateOperationsInput | number
+  appliedInputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: Prisma.IntFieldUpdateOperationsInput | number
   upstreamKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proxyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1314,6 +1643,13 @@ export type RequestLogUncheckedUpdateManyWithoutApiKeyInput = {
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   statusCode?: Prisma.IntFieldUpdateOperationsInput | number
   costIdr?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  billableTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  finalCostIdr?: Prisma.IntFieldUpdateOperationsInput | number
+  appliedInputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: Prisma.IntFieldUpdateOperationsInput | number
   upstreamKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proxyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1332,6 +1668,13 @@ export type RequestLogCreateManyModelAliasInput = {
   latencyMs?: number | null
   statusCode: number
   costIdr?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: number
+  billableTokens?: number
+  finalCostIdr?: number
+  appliedInputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: number
   upstreamKeyId?: string | null
   proxyId?: string | null
   errorCode?: string | null
@@ -1348,6 +1691,13 @@ export type RequestLogUpdateWithoutModelAliasInput = {
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   statusCode?: Prisma.IntFieldUpdateOperationsInput | number
   costIdr?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  billableTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  finalCostIdr?: Prisma.IntFieldUpdateOperationsInput | number
+  appliedInputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: Prisma.IntFieldUpdateOperationsInput | number
   errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1368,6 +1718,13 @@ export type RequestLogUncheckedUpdateWithoutModelAliasInput = {
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   statusCode?: Prisma.IntFieldUpdateOperationsInput | number
   costIdr?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  billableTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  finalCostIdr?: Prisma.IntFieldUpdateOperationsInput | number
+  appliedInputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: Prisma.IntFieldUpdateOperationsInput | number
   upstreamKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proxyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1386,6 +1743,13 @@ export type RequestLogUncheckedUpdateManyWithoutModelAliasInput = {
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   statusCode?: Prisma.IntFieldUpdateOperationsInput | number
   costIdr?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  billableTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  finalCostIdr?: Prisma.IntFieldUpdateOperationsInput | number
+  appliedInputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: Prisma.IntFieldUpdateOperationsInput | number
   upstreamKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   proxyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1405,6 +1769,13 @@ export type RequestLogCreateManyUpstreamKeyInput = {
   latencyMs?: number | null
   statusCode: number
   costIdr?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: number
+  billableTokens?: number
+  finalCostIdr?: number
+  appliedInputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: number
   proxyId?: string | null
   errorCode?: string | null
   errorMessage?: string | null
@@ -1420,6 +1791,13 @@ export type RequestLogUpdateWithoutUpstreamKeyInput = {
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   statusCode?: Prisma.IntFieldUpdateOperationsInput | number
   costIdr?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  billableTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  finalCostIdr?: Prisma.IntFieldUpdateOperationsInput | number
+  appliedInputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: Prisma.IntFieldUpdateOperationsInput | number
   errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1441,6 +1819,13 @@ export type RequestLogUncheckedUpdateWithoutUpstreamKeyInput = {
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   statusCode?: Prisma.IntFieldUpdateOperationsInput | number
   costIdr?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  billableTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  finalCostIdr?: Prisma.IntFieldUpdateOperationsInput | number
+  appliedInputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: Prisma.IntFieldUpdateOperationsInput | number
   proxyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1459,6 +1844,13 @@ export type RequestLogUncheckedUpdateManyWithoutUpstreamKeyInput = {
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   statusCode?: Prisma.IntFieldUpdateOperationsInput | number
   costIdr?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  billableTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  finalCostIdr?: Prisma.IntFieldUpdateOperationsInput | number
+  appliedInputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: Prisma.IntFieldUpdateOperationsInput | number
   proxyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1477,6 +1869,13 @@ export type RequestLogCreateManyProxyInput = {
   latencyMs?: number | null
   statusCode: number
   costIdr?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: number
+  billableTokens?: number
+  finalCostIdr?: number
+  appliedInputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: number
   upstreamKeyId?: string | null
   errorCode?: string | null
   errorMessage?: string | null
@@ -1492,6 +1891,13 @@ export type RequestLogUpdateWithoutProxyInput = {
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   statusCode?: Prisma.IntFieldUpdateOperationsInput | number
   costIdr?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  billableTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  finalCostIdr?: Prisma.IntFieldUpdateOperationsInput | number
+  appliedInputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: Prisma.IntFieldUpdateOperationsInput | number
   errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1513,6 +1919,13 @@ export type RequestLogUncheckedUpdateWithoutProxyInput = {
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   statusCode?: Prisma.IntFieldUpdateOperationsInput | number
   costIdr?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  billableTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  finalCostIdr?: Prisma.IntFieldUpdateOperationsInput | number
+  appliedInputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: Prisma.IntFieldUpdateOperationsInput | number
   upstreamKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1531,6 +1944,13 @@ export type RequestLogUncheckedUpdateManyWithoutProxyInput = {
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   statusCode?: Prisma.IntFieldUpdateOperationsInput | number
   costIdr?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  cachedTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  billableTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  finalCostIdr?: Prisma.IntFieldUpdateOperationsInput | number
+  appliedInputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedOutputMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  appliedCachedMultiplier?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usdToIdrRateUsed?: Prisma.IntFieldUpdateOperationsInput | number
   upstreamKeyId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   errorMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1551,6 +1971,13 @@ export type RequestLogSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   latencyMs?: boolean
   statusCode?: boolean
   costIdr?: boolean
+  cachedTokens?: boolean
+  billableTokens?: boolean
+  finalCostIdr?: boolean
+  appliedInputMultiplier?: boolean
+  appliedOutputMultiplier?: boolean
+  appliedCachedMultiplier?: boolean
+  usdToIdrRateUsed?: boolean
   upstreamKeyId?: boolean
   proxyId?: boolean
   errorCode?: boolean
@@ -1563,53 +1990,7 @@ export type RequestLogSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   proxy?: boolean | Prisma.RequestLog$proxyArgs<ExtArgs>
 }, ExtArgs["result"]["requestLog"]>
 
-export type RequestLogSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  userId?: boolean
-  apiKeyId?: boolean
-  modelAliasId?: boolean
-  endpoint?: boolean
-  stream?: boolean
-  promptTokens?: boolean
-  completionTokens?: boolean
-  latencyMs?: boolean
-  statusCode?: boolean
-  costIdr?: boolean
-  upstreamKeyId?: boolean
-  proxyId?: boolean
-  errorCode?: boolean
-  errorMessage?: boolean
-  createdAt?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  apiKey?: boolean | Prisma.RequestLog$apiKeyArgs<ExtArgs>
-  modelAlias?: boolean | Prisma.RequestLog$modelAliasArgs<ExtArgs>
-  upstreamKey?: boolean | Prisma.RequestLog$upstreamKeyArgs<ExtArgs>
-  proxy?: boolean | Prisma.RequestLog$proxyArgs<ExtArgs>
-}, ExtArgs["result"]["requestLog"]>
 
-export type RequestLogSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  userId?: boolean
-  apiKeyId?: boolean
-  modelAliasId?: boolean
-  endpoint?: boolean
-  stream?: boolean
-  promptTokens?: boolean
-  completionTokens?: boolean
-  latencyMs?: boolean
-  statusCode?: boolean
-  costIdr?: boolean
-  upstreamKeyId?: boolean
-  proxyId?: boolean
-  errorCode?: boolean
-  errorMessage?: boolean
-  createdAt?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  apiKey?: boolean | Prisma.RequestLog$apiKeyArgs<ExtArgs>
-  modelAlias?: boolean | Prisma.RequestLog$modelAliasArgs<ExtArgs>
-  upstreamKey?: boolean | Prisma.RequestLog$upstreamKeyArgs<ExtArgs>
-  proxy?: boolean | Prisma.RequestLog$proxyArgs<ExtArgs>
-}, ExtArgs["result"]["requestLog"]>
 
 export type RequestLogSelectScalar = {
   id?: boolean
@@ -1623,6 +2004,13 @@ export type RequestLogSelectScalar = {
   latencyMs?: boolean
   statusCode?: boolean
   costIdr?: boolean
+  cachedTokens?: boolean
+  billableTokens?: boolean
+  finalCostIdr?: boolean
+  appliedInputMultiplier?: boolean
+  appliedOutputMultiplier?: boolean
+  appliedCachedMultiplier?: boolean
+  usdToIdrRateUsed?: boolean
   upstreamKeyId?: boolean
   proxyId?: boolean
   errorCode?: boolean
@@ -1630,22 +2018,8 @@ export type RequestLogSelectScalar = {
   createdAt?: boolean
 }
 
-export type RequestLogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "apiKeyId" | "modelAliasId" | "endpoint" | "stream" | "promptTokens" | "completionTokens" | "latencyMs" | "statusCode" | "costIdr" | "upstreamKeyId" | "proxyId" | "errorCode" | "errorMessage" | "createdAt", ExtArgs["result"]["requestLog"]>
+export type RequestLogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "apiKeyId" | "modelAliasId" | "endpoint" | "stream" | "promptTokens" | "completionTokens" | "latencyMs" | "statusCode" | "costIdr" | "cachedTokens" | "billableTokens" | "finalCostIdr" | "appliedInputMultiplier" | "appliedOutputMultiplier" | "appliedCachedMultiplier" | "usdToIdrRateUsed" | "upstreamKeyId" | "proxyId" | "errorCode" | "errorMessage" | "createdAt", ExtArgs["result"]["requestLog"]>
 export type RequestLogInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  apiKey?: boolean | Prisma.RequestLog$apiKeyArgs<ExtArgs>
-  modelAlias?: boolean | Prisma.RequestLog$modelAliasArgs<ExtArgs>
-  upstreamKey?: boolean | Prisma.RequestLog$upstreamKeyArgs<ExtArgs>
-  proxy?: boolean | Prisma.RequestLog$proxyArgs<ExtArgs>
-}
-export type RequestLogIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  apiKey?: boolean | Prisma.RequestLog$apiKeyArgs<ExtArgs>
-  modelAlias?: boolean | Prisma.RequestLog$modelAliasArgs<ExtArgs>
-  upstreamKey?: boolean | Prisma.RequestLog$upstreamKeyArgs<ExtArgs>
-  proxy?: boolean | Prisma.RequestLog$proxyArgs<ExtArgs>
-}
-export type RequestLogIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   apiKey?: boolean | Prisma.RequestLog$apiKeyArgs<ExtArgs>
   modelAlias?: boolean | Prisma.RequestLog$modelAliasArgs<ExtArgs>
@@ -1674,6 +2048,13 @@ export type $RequestLogPayload<ExtArgs extends runtime.Types.Extensions.Internal
     latencyMs: number | null
     statusCode: number
     costIdr: runtime.Decimal
+    cachedTokens: number
+    billableTokens: number
+    finalCostIdr: number
+    appliedInputMultiplier: runtime.Decimal
+    appliedOutputMultiplier: runtime.Decimal
+    appliedCachedMultiplier: runtime.Decimal
+    usdToIdrRateUsed: number
     upstreamKeyId: string | null
     proxyId: string | null
     errorCode: string | null
@@ -1797,30 +2178,6 @@ export interface RequestLogDelegate<ExtArgs extends runtime.Types.Extensions.Int
   createMany<T extends RequestLogCreateManyArgs>(args?: Prisma.SelectSubset<T, RequestLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many RequestLogs and returns the data saved in the database.
-   * @param {RequestLogCreateManyAndReturnArgs} args - Arguments to create many RequestLogs.
-   * @example
-   * // Create many RequestLogs
-   * const requestLog = await prisma.requestLog.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many RequestLogs and only return the `id`
-   * const requestLogWithIdOnly = await prisma.requestLog.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends RequestLogCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, RequestLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RequestLogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a RequestLog.
    * @param {RequestLogDeleteArgs} args - Arguments to delete one RequestLog.
    * @example
@@ -1883,36 +2240,6 @@ export interface RequestLogDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * 
    */
   updateMany<T extends RequestLogUpdateManyArgs>(args: Prisma.SelectSubset<T, RequestLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more RequestLogs and returns the data updated in the database.
-   * @param {RequestLogUpdateManyAndReturnArgs} args - Arguments to update many RequestLogs.
-   * @example
-   * // Update many RequestLogs
-   * const requestLog = await prisma.requestLog.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more RequestLogs and only return the `id`
-   * const requestLogWithIdOnly = await prisma.requestLog.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends RequestLogUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, RequestLogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RequestLogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one RequestLog.
@@ -2118,6 +2445,13 @@ export interface RequestLogFieldRefs {
   readonly latencyMs: Prisma.FieldRef<"RequestLog", 'Int'>
   readonly statusCode: Prisma.FieldRef<"RequestLog", 'Int'>
   readonly costIdr: Prisma.FieldRef<"RequestLog", 'Decimal'>
+  readonly cachedTokens: Prisma.FieldRef<"RequestLog", 'Int'>
+  readonly billableTokens: Prisma.FieldRef<"RequestLog", 'Int'>
+  readonly finalCostIdr: Prisma.FieldRef<"RequestLog", 'Int'>
+  readonly appliedInputMultiplier: Prisma.FieldRef<"RequestLog", 'Decimal'>
+  readonly appliedOutputMultiplier: Prisma.FieldRef<"RequestLog", 'Decimal'>
+  readonly appliedCachedMultiplier: Prisma.FieldRef<"RequestLog", 'Decimal'>
+  readonly usdToIdrRateUsed: Prisma.FieldRef<"RequestLog", 'Int'>
   readonly upstreamKeyId: Prisma.FieldRef<"RequestLog", 'String'>
   readonly proxyId: Prisma.FieldRef<"RequestLog", 'String'>
   readonly errorCode: Prisma.FieldRef<"RequestLog", 'String'>
@@ -2356,29 +2690,6 @@ export type RequestLogCreateManyArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
- * RequestLog createManyAndReturn
- */
-export type RequestLogCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the RequestLog
-   */
-  select?: Prisma.RequestLogSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the RequestLog
-   */
-  omit?: Prisma.RequestLogOmit<ExtArgs> | null
-  /**
-   * The data used to create many RequestLogs.
-   */
-  data: Prisma.RequestLogCreateManyInput | Prisma.RequestLogCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.RequestLogIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * RequestLog update
  */
 export type RequestLogUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2420,36 +2731,6 @@ export type RequestLogUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many RequestLogs to update.
    */
   limit?: number
-}
-
-/**
- * RequestLog updateManyAndReturn
- */
-export type RequestLogUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the RequestLog
-   */
-  select?: Prisma.RequestLogSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the RequestLog
-   */
-  omit?: Prisma.RequestLogOmit<ExtArgs> | null
-  /**
-   * The data used to update RequestLogs.
-   */
-  data: Prisma.XOR<Prisma.RequestLogUpdateManyMutationInput, Prisma.RequestLogUncheckedUpdateManyInput>
-  /**
-   * Filter which RequestLogs to update
-   */
-  where?: Prisma.RequestLogWhereInput
-  /**
-   * Limit how many RequestLogs to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.RequestLogIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

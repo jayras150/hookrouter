@@ -319,6 +319,7 @@ export type ProxyNodeOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   requestLogs?: Prisma.RequestLogOrderByRelationAggregateInput
+  _relevance?: Prisma.ProxyNodeOrderByRelevanceInput
 }
 
 export type ProxyNodeWhereUniqueInput = Prisma.AtLeast<{
@@ -505,6 +506,12 @@ export type ProxyNodeUncheckedUpdateManyInput = {
   lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ProxyNodeOrderByRelevanceInput = {
+  fields: Prisma.ProxyNodeOrderByRelevanceFieldEnum | Prisma.ProxyNodeOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type ProxyNodeCountOrderByAggregateInput = {
@@ -735,39 +742,7 @@ export type ProxyNodeSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   _count?: boolean | Prisma.ProxyNodeCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["proxyNode"]>
 
-export type ProxyNodeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  urlEncrypted?: boolean
-  protocol?: boolean
-  status?: boolean
-  latencyMs?: boolean
-  lastCheckedAt?: boolean
-  failCount?: boolean
-  consecutiveFailures?: boolean
-  cooldownUntil?: boolean
-  active?: boolean
-  successCount?: boolean
-  lastError?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-}, ExtArgs["result"]["proxyNode"]>
 
-export type ProxyNodeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  urlEncrypted?: boolean
-  protocol?: boolean
-  status?: boolean
-  latencyMs?: boolean
-  lastCheckedAt?: boolean
-  failCount?: boolean
-  consecutiveFailures?: boolean
-  cooldownUntil?: boolean
-  active?: boolean
-  successCount?: boolean
-  lastError?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-}, ExtArgs["result"]["proxyNode"]>
 
 export type ProxyNodeSelectScalar = {
   id?: boolean
@@ -791,8 +766,6 @@ export type ProxyNodeInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   requestLogs?: boolean | Prisma.ProxyNode$requestLogsArgs<ExtArgs>
   _count?: boolean | Prisma.ProxyNodeCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type ProxyNodeIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type ProxyNodeIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $ProxyNodePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ProxyNode"
@@ -932,30 +905,6 @@ export interface ProxyNodeDelegate<ExtArgs extends runtime.Types.Extensions.Inte
   createMany<T extends ProxyNodeCreateManyArgs>(args?: Prisma.SelectSubset<T, ProxyNodeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many ProxyNodes and returns the data saved in the database.
-   * @param {ProxyNodeCreateManyAndReturnArgs} args - Arguments to create many ProxyNodes.
-   * @example
-   * // Create many ProxyNodes
-   * const proxyNode = await prisma.proxyNode.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many ProxyNodes and only return the `id`
-   * const proxyNodeWithIdOnly = await prisma.proxyNode.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends ProxyNodeCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, ProxyNodeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProxyNodePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a ProxyNode.
    * @param {ProxyNodeDeleteArgs} args - Arguments to delete one ProxyNode.
    * @example
@@ -1018,36 +967,6 @@ export interface ProxyNodeDelegate<ExtArgs extends runtime.Types.Extensions.Inte
    * 
    */
   updateMany<T extends ProxyNodeUpdateManyArgs>(args: Prisma.SelectSubset<T, ProxyNodeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more ProxyNodes and returns the data updated in the database.
-   * @param {ProxyNodeUpdateManyAndReturnArgs} args - Arguments to update many ProxyNodes.
-   * @example
-   * // Update many ProxyNodes
-   * const proxyNode = await prisma.proxyNode.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more ProxyNodes and only return the `id`
-   * const proxyNodeWithIdOnly = await prisma.proxyNode.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends ProxyNodeUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, ProxyNodeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProxyNodePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one ProxyNode.
@@ -1485,25 +1404,6 @@ export type ProxyNodeCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
- * ProxyNode createManyAndReturn
- */
-export type ProxyNodeCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ProxyNode
-   */
-  select?: Prisma.ProxyNodeSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the ProxyNode
-   */
-  omit?: Prisma.ProxyNodeOmit<ExtArgs> | null
-  /**
-   * The data used to create many ProxyNodes.
-   */
-  data: Prisma.ProxyNodeCreateManyInput | Prisma.ProxyNodeCreateManyInput[]
-  skipDuplicates?: boolean
-}
-
-/**
  * ProxyNode update
  */
 export type ProxyNodeUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1533,32 +1433,6 @@ export type ProxyNodeUpdateArgs<ExtArgs extends runtime.Types.Extensions.Interna
  * ProxyNode updateMany
  */
 export type ProxyNodeUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * The data used to update ProxyNodes.
-   */
-  data: Prisma.XOR<Prisma.ProxyNodeUpdateManyMutationInput, Prisma.ProxyNodeUncheckedUpdateManyInput>
-  /**
-   * Filter which ProxyNodes to update
-   */
-  where?: Prisma.ProxyNodeWhereInput
-  /**
-   * Limit how many ProxyNodes to update.
-   */
-  limit?: number
-}
-
-/**
- * ProxyNode updateManyAndReturn
- */
-export type ProxyNodeUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ProxyNode
-   */
-  select?: Prisma.ProxyNodeSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the ProxyNode
-   */
-  omit?: Prisma.ProxyNodeOmit<ExtArgs> | null
   /**
    * The data used to update ProxyNodes.
    */

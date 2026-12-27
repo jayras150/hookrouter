@@ -12,14 +12,20 @@ export async function PATCH(
   const body = (await request.json().catch(() => null)) as {
     active?: boolean;
     label?: string;
+    upstreamModel?: string | null;
     quotaLimit?: number | null;
+    rateLimitPerMinute?: number | null;
+    maxUsageUsdPerDay?: number | null;
   } | null;
   if (!body) return NextResponse.json({ error: "Body tidak valid" }, { status: 400 });
 
   const patch: Record<string, unknown> = {};
   if (body.active != null) patch.active = Boolean(body.active);
   if (body.label != null) patch.label = String(body.label);
+  if (body.upstreamModel !== undefined) patch.upstreamModel = body.upstreamModel == null ? null : String(body.upstreamModel);
   if (body.quotaLimit != null) patch.quotaLimit = BigInt(Math.floor(body.quotaLimit));
+  if (body.rateLimitPerMinute != null) patch.rateLimitPerMinute = Math.max(1, Math.floor(body.rateLimitPerMinute));
+  if (body.maxUsageUsdPerDay != null) patch.maxUsageUsdPerDay = Math.max(0, body.maxUsageUsdPerDay);
 
   const key = await prisma.upstreamKey.update({ where: { id }, data: patch });
   return NextResponse.json({ id: key.id });

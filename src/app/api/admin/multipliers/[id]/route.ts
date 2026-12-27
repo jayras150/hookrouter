@@ -1,0 +1,6 @@
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { prisma } from "@/lib/prisma";
+import { requireAdmin } from "@/lib/auth";
+const schema = z.object({ displayName: z.string().min(1).optional(), inputPriceIdrPer1k: z.number().positive().optional(), outputPriceIdrPer1k: z.number().positive().optional(), inputMultiplier: z.number().positive().optional(), outputMultiplier: z.number().positive().optional(), cachedMultiplier: z.number().positive().optional(), isActive: z.boolean().optional() });
+export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) { if (!await requireAdmin()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 }); const parsed = schema.safeParse(await request.json().catch(() => null)); if (!parsed.success) return NextResponse.json({ error: parsed.error.flatten() }, { status: 400 }); return NextResponse.json({ config: await prisma.modelPricingConfig.update({ where: { id: (await params).id }, data: parsed.data }) }); }

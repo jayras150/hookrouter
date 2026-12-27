@@ -27,8 +27,10 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Download, RefreshCw } from "lucide-react";
+import { Radio } from "lucide-react";
 import { formatDateTime, formatIDR, formatCompact } from "@/lib/utils";
 import { ErrorState, EmptyState, LoadingState } from "@/components/ui/states";
+import { Switch } from "@/components/ui/switch";
 
 interface LogRow {
   id: string;
@@ -63,6 +65,7 @@ export default function UsagePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [models, setModels] = useState<string[]>([]);
+  const [autoRefresh, setAutoRefresh] = useState(false);
 
   async function load() {
     setLoading(true);
@@ -96,6 +99,14 @@ export default function UsagePage() {
       // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  useEffect(() => {
+    if (!autoRefresh) return;
+    const timer = window.setInterval(() => {
+      void load();
+    }, 10_000);
+    return () => window.clearInterval(timer);
+  }, [autoRefresh, from, to, model]);
+
   function exportCsv() {
     const qs = new URLSearchParams();
     if (from) qs.set("from", from);
@@ -119,9 +130,16 @@ export default function UsagePage() {
             Pantau konsumsi token, biaya, dan log request Anda.
           </p>
         </div>
-        <Button variant="outline" onClick={exportCsv}>
-          <Download className="mr-2 h-4 w-4" /> Export CSV
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-2 rounded-md border px-3 py-2 text-sm">
+            <Radio className={autoRefresh ? "h-4 w-4 animate-pulse text-emerald-500" : "h-4 w-4 text-muted-foreground"} />
+            <span>{autoRefresh ? "Auto-refresh aktif" : "Auto-refresh"}</span>
+            <Switch checked={autoRefresh} onCheckedChange={setAutoRefresh} aria-label="Aktifkan auto-refresh" />
+          </div>
+          <Button variant="outline" onClick={exportCsv}>
+            <Download className="mr-2 h-4 w-4" /> Export CSV
+          </Button>
+        </div>
       </div>
 
       <Card>

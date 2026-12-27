@@ -391,12 +391,15 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   User: 'User',
+  ModelPricingConfig: 'ModelPricingConfig',
+  AppSettings: 'AppSettings',
   ApiKey: 'ApiKey',
   ModelAlias: 'ModelAlias',
   UpstreamKey: 'UpstreamKey',
   ProxyNode: 'ProxyNode',
   RequestLog: 'RequestLog',
   Transaction: 'Transaction',
+  CreditPlan: 'CreditPlan',
   WebhookEvent: 'WebhookEvent',
   Invoice: 'Invoice',
   AlertSetting: 'AlertSetting',
@@ -416,7 +419,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "apiKey" | "modelAlias" | "upstreamKey" | "proxyNode" | "requestLog" | "transaction" | "webhookEvent" | "invoice" | "alertSetting" | "notification"
+    modelProps: "user" | "modelPricingConfig" | "appSettings" | "apiKey" | "modelAlias" | "upstreamKey" | "proxyNode" | "requestLog" | "transaction" | "creditPlan" | "webhookEvent" | "invoice" | "alertSetting" | "notification"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -452,10 +455,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
           args: Prisma.UserCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
-        createManyAndReturn: {
-          args: Prisma.UserCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPayload>[]
-        }
         delete: {
           args: Prisma.UserDeleteArgs<ExtArgs>
           result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPayload>
@@ -472,10 +471,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
           args: Prisma.UserUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
-        updateManyAndReturn: {
-          args: Prisma.UserUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPayload>[]
-        }
         upsert: {
           args: Prisma.UserUpsertArgs<ExtArgs>
           result: runtime.Types.Utils.PayloadToResult<Prisma.$UserPayload>
@@ -491,6 +486,138 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UserCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UserCountAggregateOutputType> | number
+        }
+      }
+    }
+    ModelPricingConfig: {
+      payload: Prisma.$ModelPricingConfigPayload<ExtArgs>
+      fields: Prisma.ModelPricingConfigFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.ModelPricingConfigFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelPricingConfigPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.ModelPricingConfigFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelPricingConfigPayload>
+        }
+        findFirst: {
+          args: Prisma.ModelPricingConfigFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelPricingConfigPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.ModelPricingConfigFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelPricingConfigPayload>
+        }
+        findMany: {
+          args: Prisma.ModelPricingConfigFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelPricingConfigPayload>[]
+        }
+        create: {
+          args: Prisma.ModelPricingConfigCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelPricingConfigPayload>
+        }
+        createMany: {
+          args: Prisma.ModelPricingConfigCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.ModelPricingConfigDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelPricingConfigPayload>
+        }
+        update: {
+          args: Prisma.ModelPricingConfigUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelPricingConfigPayload>
+        }
+        deleteMany: {
+          args: Prisma.ModelPricingConfigDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.ModelPricingConfigUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.ModelPricingConfigUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelPricingConfigPayload>
+        }
+        aggregate: {
+          args: Prisma.ModelPricingConfigAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateModelPricingConfig>
+        }
+        groupBy: {
+          args: Prisma.ModelPricingConfigGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ModelPricingConfigGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.ModelPricingConfigCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.ModelPricingConfigCountAggregateOutputType> | number
+        }
+      }
+    }
+    AppSettings: {
+      payload: Prisma.$AppSettingsPayload<ExtArgs>
+      fields: Prisma.AppSettingsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AppSettingsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppSettingsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AppSettingsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppSettingsPayload>
+        }
+        findFirst: {
+          args: Prisma.AppSettingsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppSettingsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AppSettingsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppSettingsPayload>
+        }
+        findMany: {
+          args: Prisma.AppSettingsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppSettingsPayload>[]
+        }
+        create: {
+          args: Prisma.AppSettingsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppSettingsPayload>
+        }
+        createMany: {
+          args: Prisma.AppSettingsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.AppSettingsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppSettingsPayload>
+        }
+        update: {
+          args: Prisma.AppSettingsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppSettingsPayload>
+        }
+        deleteMany: {
+          args: Prisma.AppSettingsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AppSettingsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.AppSettingsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AppSettingsPayload>
+        }
+        aggregate: {
+          args: Prisma.AppSettingsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAppSettings>
+        }
+        groupBy: {
+          args: Prisma.AppSettingsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AppSettingsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AppSettingsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AppSettingsCountAggregateOutputType> | number
         }
       }
     }
@@ -526,10 +653,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
           args: Prisma.ApiKeyCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
-        createManyAndReturn: {
-          args: Prisma.ApiKeyCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApiKeyPayload>[]
-        }
         delete: {
           args: Prisma.ApiKeyDeleteArgs<ExtArgs>
           result: runtime.Types.Utils.PayloadToResult<Prisma.$ApiKeyPayload>
@@ -545,10 +668,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         updateMany: {
           args: Prisma.ApiKeyUpdateManyArgs<ExtArgs>
           result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.ApiKeyUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ApiKeyPayload>[]
         }
         upsert: {
           args: Prisma.ApiKeyUpsertArgs<ExtArgs>
@@ -600,10 +719,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
           args: Prisma.ModelAliasCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
-        createManyAndReturn: {
-          args: Prisma.ModelAliasCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelAliasPayload>[]
-        }
         delete: {
           args: Prisma.ModelAliasDeleteArgs<ExtArgs>
           result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelAliasPayload>
@@ -619,10 +734,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         updateMany: {
           args: Prisma.ModelAliasUpdateManyArgs<ExtArgs>
           result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.ModelAliasUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ModelAliasPayload>[]
         }
         upsert: {
           args: Prisma.ModelAliasUpsertArgs<ExtArgs>
@@ -674,10 +785,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
           args: Prisma.UpstreamKeyCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
-        createManyAndReturn: {
-          args: Prisma.UpstreamKeyCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UpstreamKeyPayload>[]
-        }
         delete: {
           args: Prisma.UpstreamKeyDeleteArgs<ExtArgs>
           result: runtime.Types.Utils.PayloadToResult<Prisma.$UpstreamKeyPayload>
@@ -693,10 +800,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         updateMany: {
           args: Prisma.UpstreamKeyUpdateManyArgs<ExtArgs>
           result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.UpstreamKeyUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$UpstreamKeyPayload>[]
         }
         upsert: {
           args: Prisma.UpstreamKeyUpsertArgs<ExtArgs>
@@ -748,10 +851,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
           args: Prisma.ProxyNodeCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
-        createManyAndReturn: {
-          args: Prisma.ProxyNodeCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProxyNodePayload>[]
-        }
         delete: {
           args: Prisma.ProxyNodeDeleteArgs<ExtArgs>
           result: runtime.Types.Utils.PayloadToResult<Prisma.$ProxyNodePayload>
@@ -767,10 +866,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         updateMany: {
           args: Prisma.ProxyNodeUpdateManyArgs<ExtArgs>
           result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.ProxyNodeUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$ProxyNodePayload>[]
         }
         upsert: {
           args: Prisma.ProxyNodeUpsertArgs<ExtArgs>
@@ -822,10 +917,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
           args: Prisma.RequestLogCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
-        createManyAndReturn: {
-          args: Prisma.RequestLogCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestLogPayload>[]
-        }
         delete: {
           args: Prisma.RequestLogDeleteArgs<ExtArgs>
           result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestLogPayload>
@@ -841,10 +932,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         updateMany: {
           args: Prisma.RequestLogUpdateManyArgs<ExtArgs>
           result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.RequestLogUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$RequestLogPayload>[]
         }
         upsert: {
           args: Prisma.RequestLogUpsertArgs<ExtArgs>
@@ -896,10 +983,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
           args: Prisma.TransactionCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
-        createManyAndReturn: {
-          args: Prisma.TransactionCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransactionPayload>[]
-        }
         delete: {
           args: Prisma.TransactionDeleteArgs<ExtArgs>
           result: runtime.Types.Utils.PayloadToResult<Prisma.$TransactionPayload>
@@ -916,10 +999,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
           args: Prisma.TransactionUpdateManyArgs<ExtArgs>
           result: BatchPayload
         }
-        updateManyAndReturn: {
-          args: Prisma.TransactionUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransactionPayload>[]
-        }
         upsert: {
           args: Prisma.TransactionUpsertArgs<ExtArgs>
           result: runtime.Types.Utils.PayloadToResult<Prisma.$TransactionPayload>
@@ -935,6 +1014,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.TransactionCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.TransactionCountAggregateOutputType> | number
+        }
+      }
+    }
+    CreditPlan: {
+      payload: Prisma.$CreditPlanPayload<ExtArgs>
+      fields: Prisma.CreditPlanFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CreditPlanFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPlanPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CreditPlanFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPlanPayload>
+        }
+        findFirst: {
+          args: Prisma.CreditPlanFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPlanPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CreditPlanFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPlanPayload>
+        }
+        findMany: {
+          args: Prisma.CreditPlanFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPlanPayload>[]
+        }
+        create: {
+          args: Prisma.CreditPlanCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPlanPayload>
+        }
+        createMany: {
+          args: Prisma.CreditPlanCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.CreditPlanDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPlanPayload>
+        }
+        update: {
+          args: Prisma.CreditPlanUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPlanPayload>
+        }
+        deleteMany: {
+          args: Prisma.CreditPlanDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CreditPlanUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.CreditPlanUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CreditPlanPayload>
+        }
+        aggregate: {
+          args: Prisma.CreditPlanAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCreditPlan>
+        }
+        groupBy: {
+          args: Prisma.CreditPlanGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CreditPlanGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CreditPlanCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CreditPlanCountAggregateOutputType> | number
         }
       }
     }
@@ -970,10 +1115,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
           args: Prisma.WebhookEventCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
-        createManyAndReturn: {
-          args: Prisma.WebhookEventCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WebhookEventPayload>[]
-        }
         delete: {
           args: Prisma.WebhookEventDeleteArgs<ExtArgs>
           result: runtime.Types.Utils.PayloadToResult<Prisma.$WebhookEventPayload>
@@ -989,10 +1130,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         updateMany: {
           args: Prisma.WebhookEventUpdateManyArgs<ExtArgs>
           result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.WebhookEventUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$WebhookEventPayload>[]
         }
         upsert: {
           args: Prisma.WebhookEventUpsertArgs<ExtArgs>
@@ -1044,10 +1181,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
           args: Prisma.InvoiceCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
-        createManyAndReturn: {
-          args: Prisma.InvoiceCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoicePayload>[]
-        }
         delete: {
           args: Prisma.InvoiceDeleteArgs<ExtArgs>
           result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoicePayload>
@@ -1063,10 +1196,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         updateMany: {
           args: Prisma.InvoiceUpdateManyArgs<ExtArgs>
           result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.InvoiceUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$InvoicePayload>[]
         }
         upsert: {
           args: Prisma.InvoiceUpsertArgs<ExtArgs>
@@ -1118,10 +1247,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
           args: Prisma.AlertSettingCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
-        createManyAndReturn: {
-          args: Prisma.AlertSettingCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertSettingPayload>[]
-        }
         delete: {
           args: Prisma.AlertSettingDeleteArgs<ExtArgs>
           result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertSettingPayload>
@@ -1137,10 +1262,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         updateMany: {
           args: Prisma.AlertSettingUpdateManyArgs<ExtArgs>
           result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.AlertSettingUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$AlertSettingPayload>[]
         }
         upsert: {
           args: Prisma.AlertSettingUpsertArgs<ExtArgs>
@@ -1192,10 +1313,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
           args: Prisma.NotificationCreateManyArgs<ExtArgs>
           result: BatchPayload
         }
-        createManyAndReturn: {
-          args: Prisma.NotificationCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>[]
-        }
         delete: {
           args: Prisma.NotificationDeleteArgs<ExtArgs>
           result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>
@@ -1211,10 +1328,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         updateMany: {
           args: Prisma.NotificationUpdateManyArgs<ExtArgs>
           result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.NotificationUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$NotificationPayload>[]
         }
         upsert: {
           args: Prisma.NotificationUpsertArgs<ExtArgs>
@@ -1283,11 +1396,42 @@ export const UserScalarFieldEnum = {
   status: 'status',
   balance: 'balance',
   autoRecharge: 'autoRecharge',
+  rpmLimit: 'rpmLimit',
+  tpmLimit: 'tpmLimit',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const ModelPricingConfigScalarFieldEnum = {
+  id: 'id',
+  modelId: 'modelId',
+  displayName: 'displayName',
+  inputPriceUsdPer1m: 'inputPriceUsdPer1m',
+  outputPriceUsdPer1m: 'outputPriceUsdPer1m',
+  inputPriceIdrPer1k: 'inputPriceIdrPer1k',
+  outputPriceIdrPer1k: 'outputPriceIdrPer1k',
+  inputMultiplier: 'inputMultiplier',
+  outputMultiplier: 'outputMultiplier',
+  cachedMultiplier: 'cachedMultiplier',
+  isActive: 'isActive',
+  updatedAt: 'updatedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type ModelPricingConfigScalarFieldEnum = (typeof ModelPricingConfigScalarFieldEnum)[keyof typeof ModelPricingConfigScalarFieldEnum]
+
+
+export const AppSettingsScalarFieldEnum = {
+  id: 'id',
+  usdToIdrRate: 'usdToIdrRate',
+  globalMarginMultiplier: 'globalMarginMultiplier',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AppSettingsScalarFieldEnum = (typeof AppSettingsScalarFieldEnum)[keyof typeof AppSettingsScalarFieldEnum]
 
 
 export const ApiKeyScalarFieldEnum = {
@@ -1338,10 +1482,15 @@ export const UpstreamKeyScalarFieldEnum = {
   id: 'id',
   provider: 'provider',
   label: 'label',
+  upstreamModel: 'upstreamModel',
   encryptedKey: 'encryptedKey',
   active: 'active',
   quotaLimit: 'quotaLimit',
   usedQuota: 'usedQuota',
+  rateLimitPerMinute: 'rateLimitPerMinute',
+  maxUsageUsdPerDay: 'maxUsageUsdPerDay',
+  usageUsdToday: 'usageUsdToday',
+  usageDayKey: 'usageDayKey',
   failCount: 'failCount',
   lastFailedAt: 'lastFailedAt',
   createdAt: 'createdAt',
@@ -1383,6 +1532,13 @@ export const RequestLogScalarFieldEnum = {
   latencyMs: 'latencyMs',
   statusCode: 'statusCode',
   costIdr: 'costIdr',
+  cachedTokens: 'cachedTokens',
+  billableTokens: 'billableTokens',
+  finalCostIdr: 'finalCostIdr',
+  appliedInputMultiplier: 'appliedInputMultiplier',
+  appliedOutputMultiplier: 'appliedOutputMultiplier',
+  appliedCachedMultiplier: 'appliedCachedMultiplier',
+  usdToIdrRateUsed: 'usdToIdrRateUsed',
   upstreamKeyId: 'upstreamKeyId',
   proxyId: 'proxyId',
   errorCode: 'errorCode',
@@ -1400,6 +1556,7 @@ export const TransactionScalarFieldEnum = {
   amount: 'amount',
   status: 'status',
   midtransOrderId: 'midtransOrderId',
+  xenditInvoiceId: 'xenditInvoiceId',
   idempotencyKey: 'idempotencyKey',
   paymentMethod: 'paymentMethod',
   paidAt: 'paidAt',
@@ -1409,6 +1566,22 @@ export const TransactionScalarFieldEnum = {
 } as const
 
 export type TransactionScalarFieldEnum = (typeof TransactionScalarFieldEnum)[keyof typeof TransactionScalarFieldEnum]
+
+
+export const CreditPlanScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  amountIdr: 'amountIdr',
+  tokenCredits: 'tokenCredits',
+  accent: 'accent',
+  active: 'active',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CreditPlanScalarFieldEnum = (typeof CreditPlanScalarFieldEnum)[keyof typeof CreditPlanScalarFieldEnum]
 
 
 export const WebhookEventScalarFieldEnum = {
@@ -1479,20 +1652,39 @@ export const NullableJsonNullValueInput = {
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
-export const QueryMode = {
-  default: 'default',
-  insensitive: 'insensitive'
-} as const
-
-export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
-
-
 export const NullsOrder = {
   first: 'first',
   last: 'last'
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const UserOrderByRelevanceFieldEnum = {
+  id: 'id',
+  clerkId: 'clerkId',
+  email: 'email',
+  name: 'name',
+  imageUrl: 'imageUrl'
+} as const
+
+export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
+
+
+export const ModelPricingConfigOrderByRelevanceFieldEnum = {
+  id: 'id',
+  modelId: 'modelId',
+  displayName: 'displayName'
+} as const
+
+export type ModelPricingConfigOrderByRelevanceFieldEnum = (typeof ModelPricingConfigOrderByRelevanceFieldEnum)[keyof typeof ModelPricingConfigOrderByRelevanceFieldEnum]
+
+
+export const AppSettingsOrderByRelevanceFieldEnum = {
+  id: 'id'
+} as const
+
+export type AppSettingsOrderByRelevanceFieldEnum = (typeof AppSettingsOrderByRelevanceFieldEnum)[keyof typeof AppSettingsOrderByRelevanceFieldEnum]
 
 
 export const JsonNullValueFilter = {
@@ -1502,6 +1694,134 @@ export const JsonNullValueFilter = {
 } as const
 
 export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const ApiKeyOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  name: 'name',
+  keyHash: 'keyHash',
+  keyPrefix: 'keyPrefix'
+} as const
+
+export type ApiKeyOrderByRelevanceFieldEnum = (typeof ApiKeyOrderByRelevanceFieldEnum)[keyof typeof ApiKeyOrderByRelevanceFieldEnum]
+
+
+export const ModelAliasOrderByRelevanceFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  name: 'name',
+  description: 'description',
+  upstreamModel: 'upstreamModel',
+  guardPrompt: 'guardPrompt',
+  identityTemplate: 'identityTemplate'
+} as const
+
+export type ModelAliasOrderByRelevanceFieldEnum = (typeof ModelAliasOrderByRelevanceFieldEnum)[keyof typeof ModelAliasOrderByRelevanceFieldEnum]
+
+
+export const UpstreamKeyOrderByRelevanceFieldEnum = {
+  id: 'id',
+  label: 'label',
+  upstreamModel: 'upstreamModel',
+  encryptedKey: 'encryptedKey',
+  usageDayKey: 'usageDayKey'
+} as const
+
+export type UpstreamKeyOrderByRelevanceFieldEnum = (typeof UpstreamKeyOrderByRelevanceFieldEnum)[keyof typeof UpstreamKeyOrderByRelevanceFieldEnum]
+
+
+export const ProxyNodeOrderByRelevanceFieldEnum = {
+  id: 'id',
+  urlEncrypted: 'urlEncrypted',
+  lastError: 'lastError'
+} as const
+
+export type ProxyNodeOrderByRelevanceFieldEnum = (typeof ProxyNodeOrderByRelevanceFieldEnum)[keyof typeof ProxyNodeOrderByRelevanceFieldEnum]
+
+
+export const RequestLogOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  apiKeyId: 'apiKeyId',
+  modelAliasId: 'modelAliasId',
+  endpoint: 'endpoint',
+  upstreamKeyId: 'upstreamKeyId',
+  proxyId: 'proxyId',
+  errorCode: 'errorCode',
+  errorMessage: 'errorMessage'
+} as const
+
+export type RequestLogOrderByRelevanceFieldEnum = (typeof RequestLogOrderByRelevanceFieldEnum)[keyof typeof RequestLogOrderByRelevanceFieldEnum]
+
+
+export const TransactionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  midtransOrderId: 'midtransOrderId',
+  xenditInvoiceId: 'xenditInvoiceId',
+  idempotencyKey: 'idempotencyKey',
+  paymentMethod: 'paymentMethod'
+} as const
+
+export type TransactionOrderByRelevanceFieldEnum = (typeof TransactionOrderByRelevanceFieldEnum)[keyof typeof TransactionOrderByRelevanceFieldEnum]
+
+
+export const CreditPlanOrderByRelevanceFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  accent: 'accent'
+} as const
+
+export type CreditPlanOrderByRelevanceFieldEnum = (typeof CreditPlanOrderByRelevanceFieldEnum)[keyof typeof CreditPlanOrderByRelevanceFieldEnum]
+
+
+export const WebhookEventOrderByRelevanceFieldEnum = {
+  id: 'id',
+  source: 'source',
+  eventId: 'eventId'
+} as const
+
+export type WebhookEventOrderByRelevanceFieldEnum = (typeof WebhookEventOrderByRelevanceFieldEnum)[keyof typeof WebhookEventOrderByRelevanceFieldEnum]
+
+
+export const InvoiceOrderByRelevanceFieldEnum = {
+  id: 'id',
+  invoiceNumber: 'invoiceNumber',
+  userId: 'userId',
+  transactionId: 'transactionId',
+  pdfPath: 'pdfPath'
+} as const
+
+export type InvoiceOrderByRelevanceFieldEnum = (typeof InvoiceOrderByRelevanceFieldEnum)[keyof typeof InvoiceOrderByRelevanceFieldEnum]
+
+
+export const AlertSettingOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId'
+} as const
+
+export type AlertSettingOrderByRelevanceFieldEnum = (typeof AlertSettingOrderByRelevanceFieldEnum)[keyof typeof AlertSettingOrderByRelevanceFieldEnum]
+
+
+export const NotificationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  title: 'title',
+  message: 'message'
+} as const
+
+export type NotificationOrderByRelevanceFieldEnum = (typeof NotificationOrderByRelevanceFieldEnum)[keyof typeof NotificationOrderByRelevanceFieldEnum]
 
 
 
@@ -1518,23 +1838,9 @@ export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 
 
 
 /**
- * Reference to a field of type 'String[]'
- */
-export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'String[]'>
-    
-
-
-/**
  * Reference to a field of type 'Role'
  */
 export type EnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Role'>
-    
-
-
-/**
- * Reference to a field of type 'Role[]'
- */
-export type ListEnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Role[]'>
     
 
 
@@ -1546,23 +1852,9 @@ export type EnumUserStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Prism
 
 
 /**
- * Reference to a field of type 'UserStatus[]'
- */
-export type ListEnumUserStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserStatus[]'>
-    
-
-
-/**
  * Reference to a field of type 'Decimal'
  */
 export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
-    
-
-
-/**
- * Reference to a field of type 'Decimal[]'
- */
-export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
     
 
 
@@ -1574,34 +1866,6 @@ export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
 
 
 /**
- * Reference to a field of type 'DateTime'
- */
-export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
-    
-
-
-/**
- * Reference to a field of type 'DateTime[]'
- */
-export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime[]'>
-    
-
-
-/**
- * Reference to a field of type 'ModelCategory'
- */
-export type EnumModelCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ModelCategory'>
-    
-
-
-/**
- * Reference to a field of type 'ModelCategory[]'
- */
-export type ListEnumModelCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ModelCategory[]'>
-    
-
-
-/**
  * Reference to a field of type 'Int'
  */
 export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
@@ -1609,107 +1873,9 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
 
 
 /**
- * Reference to a field of type 'Int[]'
+ * Reference to a field of type 'DateTime'
  */
-export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
-
-
-/**
- * Reference to a field of type 'Float'
- */
-export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
-    
-
-
-/**
- * Reference to a field of type 'Float[]'
- */
-export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
-    
-
-
-/**
- * Reference to a field of type 'UpstreamProvider'
- */
-export type EnumUpstreamProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UpstreamProvider'>
-    
-
-
-/**
- * Reference to a field of type 'UpstreamProvider[]'
- */
-export type ListEnumUpstreamProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UpstreamProvider[]'>
-    
-
-
-/**
- * Reference to a field of type 'BigInt'
- */
-export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt'>
-    
-
-
-/**
- * Reference to a field of type 'BigInt[]'
- */
-export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt[]'>
-    
-
-
-/**
- * Reference to a field of type 'ProxyProtocol'
- */
-export type EnumProxyProtocolFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProxyProtocol'>
-    
-
-
-/**
- * Reference to a field of type 'ProxyProtocol[]'
- */
-export type ListEnumProxyProtocolFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProxyProtocol[]'>
-    
-
-
-/**
- * Reference to a field of type 'ProxyStatus'
- */
-export type EnumProxyStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProxyStatus'>
-    
-
-
-/**
- * Reference to a field of type 'ProxyStatus[]'
- */
-export type ListEnumProxyStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProxyStatus[]'>
-    
-
-
-/**
- * Reference to a field of type 'TransactionType'
- */
-export type EnumTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransactionType'>
-    
-
-
-/**
- * Reference to a field of type 'TransactionType[]'
- */
-export type ListEnumTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransactionType[]'>
-    
-
-
-/**
- * Reference to a field of type 'TransactionStatus'
- */
-export type EnumTransactionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransactionStatus'>
-    
-
-
-/**
- * Reference to a field of type 'TransactionStatus[]'
- */
-export type ListEnumTransactionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransactionStatus[]'>
+export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
     
 
 
@@ -1728,16 +1894,65 @@ export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$Prisma
 
 
 /**
- * Reference to a field of type 'InvoiceStatus'
+ * Reference to a field of type 'ModelCategory'
  */
-export type EnumInvoiceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceStatus'>
+export type EnumModelCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ModelCategory'>
     
 
 
 /**
- * Reference to a field of type 'InvoiceStatus[]'
+ * Reference to a field of type 'Float'
  */
-export type ListEnumInvoiceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceStatus[]'>
+export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
+    
+
+
+/**
+ * Reference to a field of type 'UpstreamProvider'
+ */
+export type EnumUpstreamProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UpstreamProvider'>
+    
+
+
+/**
+ * Reference to a field of type 'BigInt'
+ */
+export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt'>
+    
+
+
+/**
+ * Reference to a field of type 'ProxyProtocol'
+ */
+export type EnumProxyProtocolFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProxyProtocol'>
+    
+
+
+/**
+ * Reference to a field of type 'ProxyStatus'
+ */
+export type EnumProxyStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProxyStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'TransactionType'
+ */
+export type EnumTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransactionType'>
+    
+
+
+/**
+ * Reference to a field of type 'TransactionStatus'
+ */
+export type EnumTransactionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransactionStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'InvoiceStatus'
+ */
+export type EnumInvoiceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceStatus'>
     
 
 /**
@@ -1828,12 +2043,15 @@ export interface PrismaClientOptions {
 }
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
+  modelPricingConfig?: Prisma.ModelPricingConfigOmit
+  appSettings?: Prisma.AppSettingsOmit
   apiKey?: Prisma.ApiKeyOmit
   modelAlias?: Prisma.ModelAliasOmit
   upstreamKey?: Prisma.UpstreamKeyOmit
   proxyNode?: Prisma.ProxyNodeOmit
   requestLog?: Prisma.RequestLogOmit
   transaction?: Prisma.TransactionOmit
+  creditPlan?: Prisma.CreditPlanOmit
   webhookEvent?: Prisma.WebhookEventOmit
   invoice?: Prisma.InvoiceOmit
   alertSetting?: Prisma.AlertSettingOmit

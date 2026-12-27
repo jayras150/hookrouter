@@ -1,23 +1,10 @@
 import { NextResponse } from "next/server";
-import { currentUser } from "@clerk/nextjs/server";
 import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 
 export async function GET() {
   const user = await requireUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-
-  const clerkUser = await currentUser().catch(() => null);
-  if (clerkUser?.publicMetadata?.role) {
-    await prisma.user
-      .update({
-        where: { id: user.userId },
-        data: {
-          role: clerkUser.publicMetadata.role === "ADMIN" ? "ADMIN" : "USER",
-        },
-      })
-      .catch(() => {});
-  }
 
   const dbUser = await prisma.user.findUnique({
     where: { id: user.userId },

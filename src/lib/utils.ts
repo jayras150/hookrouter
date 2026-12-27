@@ -21,7 +21,9 @@ export function formatNumber(value: number | bigint | null | undefined): string 
 
 export function formatCompact(value: number | bigint | null | undefined): string {
   const n = typeof value === "bigint" ? Number(value) : (value ?? 0);
-  return new Intl.NumberFormat("id-ID", { notation: "compact" }).format(n);
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(n % 1_000_000 === 0 ? 0 : 1)}m`;
+  if (n >= 1_000) return `${(n / 1_000).toFixed(n % 1_000 === 0 ? 0 : 1)}k`;
+  return String(n);
 }
 
 export function formatDateTime(date: Date | string | null | undefined): string {

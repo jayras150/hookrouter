@@ -7,11 +7,13 @@ import { estimateTokens, holdBalance, reconcile, type HoldResult } from "./billi
 import { withProxyPipe } from "./proxy-pipe";
 import type { ProxyTransport } from "./transports/interface";
 import { withKeyFailover, type UpstreamKeyConfig } from "./key-pool";
+import { upstreamKeyPool } from "./key-pool";
 import {
   openaiChatToUpstream,
   openaiResponseToPublic,
   extractOpenAiUsage,
 } from "./adapters/openai";
+import { extractCachedTokens } from "@/lib/token-multiplier";
 
 const UPSTREAM_BASE = () =>
   process.env.UPSTREAM_SOLAR_BASE_URL?.replace(/\/+$/, "") ??
@@ -145,7 +147,7 @@ export async function handleChatCompletion(
         const res = await transport.request(opts);
         return await handleNonStream(res.bodyText, res.status, model, ctx, hold, started, key.id);
       });
-    });
+    }, model.upstreamModel);
   } catch (e) {
     // Reconcile satu kali (refund hold + catat RequestLog) di sini —
     // semua jalur error sudah melempar GatewayError.
@@ -217,9 +219,11 @@ async function handleNonStream(
     statusCode: 200,
     promptTokens: usage?.promptTokens ?? estTokensFromJson(json),
     completionTokens: usage?.completionTokens ?? 0,
+    cachedTokens: extractCachedTokens((json as Record<string, unknown>).usage),
     latencyMs: Date.now() - started,
     upstreamKeyId,
   });
+  await upstreamKeyPool.recordUsage(upstreamKeyId, hold.holdAmount);
 
   return NextResponse.json(publicJson);
 }

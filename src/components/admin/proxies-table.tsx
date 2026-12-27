@@ -24,6 +24,9 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { formatDateTime } from "@/lib/utils";
+import { toast } from "sonner";
+import { ConfirmDialog } from "@/components/ui/confirm-dialog";
+import { Checkbox } from "@/components/ui/checkbox";
 
 export interface ProxyRow {
   id: string;
@@ -52,11 +55,29 @@ export function ProxiesTable({ proxies }: { proxies: ProxyRow[] }) {
   const [open, setOpen] = useState(false);
   const [bulk, setBulk] = useState("");
   const [testing, setTesting] = useState(false);
+  const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string[]>([]);
+  const allSelected = proxies.length > 0 && selected.length === proxies.length;
+
+  function toggleSelected(id: string) {
+    setSelected((current) => current.includes(id) ? current.filter((item) => item !== id) : [...current, id]);
+  }
+
+  function toggleAll() {
+    setSelected(allSelected ? [] : proxies.map((proxy) => proxy.id));
+  }
+
+  async function removeSelected() {
+    await Promise.all(selected.map((id) => fetch(`/api/admin/proxies/${id}`, { method: "DELETE" })));
+    toast.success(`${selected.length} proxy dihapus.`);
+    setSelected([]);
+    router.refresh();
+  }
 
   async function importProxies() {
     const urls = bulk.split("\n").map((s) => s.trim()).filter(Boolean);
     if (urls.length === 0) {
-      alert("Masukkan minimal 1 URL proxy.");
+      toast.error("Masukkan minimal 1 URL proxy.");
       return;
     }
     const res = await fetch("/api/admin/proxies", {
@@ -65,7 +86,7 @@ export function ProxiesTable({ proxies }: { proxies: ProxyRow[] }) {
       body: JSON.stringify({ urls }),
     });
     const data = await res.json().catch(() => ({}));
-    alert(
+    toast.info(
       data.errors?.length
         ? `Berhasil ${data.created ?? 0}, gagal ${data.errors.length}: ${data.errors[0]?.error}`
         : `Berhasil menambahkan ${data.created ?? urls.length} proxy.`
@@ -95,14 +116,15 @@ export function ProxiesTable({ proxies }: { proxies: ProxyRow[] }) {
   }
 
   async function remove(id: string) {
-    if (!confirm("Hapus proxy ini?")) return;
-    await fetch(`/api/admin/proxies/${id}`, { method: "DELETE" });
-    router.refresh();
+    setDeleteId(id);
   }
 
   return (
     <>
-      <div className="mb-4 flex flex-wrap justify-end gap-2">
+      <div className="mb-4 flex flex-wrap justify-between gap-2">
+        <Button variant="destructive" disabled={selected.length === 0} onClick={() => setDeleteId("bulk")}>
+          Hapus terpilih ({selected.length})
+        </Button>
         <Button variant="outline" onClick={testAll} disabled={testing}>
           {testing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
           Test Health Now
@@ -143,6 +165,7 @@ export function ProxiesTable({ proxies }: { proxies: ProxyRow[] }) {
       <Table>
         <TableHeader>
           <TableRow>
+            <TableHead className="w-10"><Checkbox checked={allSelected} onCheckedChange={toggleAll} aria-label="Pilih semua proxy" /></TableHead>
             <TableHead>Protokol</TableHead>
             <TableHead>URL</TableHead>
             <TableHead>Status</TableHead>
@@ -157,6 +180,7 @@ export function ProxiesTable({ proxies }: { proxies: ProxyRow[] }) {
         <TableBody>
           {proxies.map((p) => (
             <TableRow key={p.id}>
+              <TableCell><Checkbox checked={selected.includes(p.id)} onCheckedChange={() => toggleSelected(p.id)} aria-label={`Pilih ${p.safeUrl}`} /></TableCell>
               <TableCell>
                 <Badge variant="outline">{p.protocol}</Badge>
               </TableCell>
@@ -191,6 +215,12 @@ export function ProxiesTable({ proxies }: { proxies: ProxyRow[] }) {
           ))}
         </TableBody>
       </Table>
+      {proxies.length === 0 ? (
+        <div className="mt-6 rounded-2xl border border-dashed border-border/70 bg-muted/20 px-6 py-12 text-center text-sm text-muted-foreground">
+          Belum ada proxy. Klik <span className="font-semibold text-foreground">Import Proxy</span> untuk menambahkan proxy pertama.
+        </div>
+      ) : null}
+      <ConfirmDialog open={deleteId !== null} title="Hapus proxy?" description={deleteId === "bulk" ? `Hapus ${selected.length} proxy yang dipilih?` : "Proxy ini akan dihapus dari pool."} onCancel={() => setDeleteId(null)} onConfirm={async () => { if (deleteId === "bulk") await removeSelected(); else if (deleteId) { await fetch(`/api/admin/proxies/${deleteId}`, { method: "DELETE" }); router.refresh(); } setDeleteId(null); }} />
     </>
   );
 }

@@ -64,10 +64,13 @@ export async function POST(req: NextRequest) {
 
   try {
     return await handleChatCompletion(proxiedReq, ctx);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Gagal memanggil model.";
+    return NextResponse.json({ error: { message } }, { status: 502 });
   } finally {
     // Revoke key sementara setelah request selesai (best-effort).
     prisma.apiKey
-      .update({ where: { id: tempKey.id }, data: { revokedAt: new Date() } })
+      .delete({ where: { id: tempKey.id } })
       .catch(() => {});
   }
 }

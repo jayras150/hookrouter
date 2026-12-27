@@ -16,6 +16,8 @@ export async function PATCH(
     role: "ADMIN" | "USER";
     status: "ACTIVE" | "SUSPENDED";
     balanceAdjust: number;
+    rpmLimit: number | null;
+    tpmLimit: number | null;
   }>;
 
   if (typeof body.balanceAdjust === "number" && body.balanceAdjust !== 0) {
@@ -45,6 +47,8 @@ export async function PATCH(
       ...(body.name ? { name: body.name } : {}),
       ...(body.role ? { role: body.role } : {}),
       ...(body.status ? { status: body.status } : {}),
+      ...(body.rpmLimit !== undefined ? { rpmLimit: body.rpmLimit == null ? null : Math.max(1, Math.floor(body.rpmLimit)) } : {}),
+      ...(body.tpmLimit !== undefined ? { tpmLimit: body.tpmLimit == null ? null : Math.max(1, Math.floor(body.tpmLimit)) } : {}),
     },
   });
 

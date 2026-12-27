@@ -6,10 +6,12 @@ import type { CSSProperties, ReactNode } from "react";
 export function Marquee({
   className,
   pauseOnHover = true,
+  reverse = false,
   children,
 }: {
   className?: string;
   pauseOnHover?: boolean;
+  reverse?: boolean;
   children: ReactNode;
 }) {
   return (
@@ -19,13 +21,14 @@ export function Marquee({
         className
       )}
     >
-      {[0, 1].map((i) => (
+      {[0, 1, 2].map((i) => (
         <div
           key={i}
-          aria-hidden={i === 1}
+          aria-hidden={i !== 0}
           className={cn(
             "flex shrink-0 justify-around [gap:var(--gap)]",
-            "animate-marquee group-hover:[animation-play-state:var(--pause-on-hover)]"
+            "animate-marquee group-hover:[animation-play-state:var(--pause-on-hover)]",
+            reverse && "marquee-reverse"
           )}
           style={
             { "--pause-on-hover": pauseOnHover ? "paused" : "running" } as CSSProperties

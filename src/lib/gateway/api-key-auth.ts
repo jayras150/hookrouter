@@ -33,8 +33,11 @@ export async function authenticateApiKey(
   if (apiKey.expiresAt && apiKey.expiresAt < new Date()) return null;
   if (apiKey.user.status !== "ACTIVE") return null;
 
-  if (apiKey.ipWhitelist.length > 0 && clientIp) {
-    if (!apiKey.ipWhitelist.includes(clientIp)) return null;
+  const ipWhitelist = Array.isArray(apiKey.ipWhitelist)
+    ? (apiKey.ipWhitelist as string[])
+    : [];
+  if (ipWhitelist.length > 0 && clientIp) {
+    if (!ipWhitelist.includes(clientIp)) return null;
   }
 
   // Update lastUsedAt best-effort (fire & forget).

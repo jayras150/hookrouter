@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { generateOrderId } from "@/lib/midtrans";
+import { createXenditInvoice, generateXenditInvoiceId } from "@/lib/xendit";
 
-/** Top-up saldo via Midtrans Snap. Membuat Transaction PENDING + Snap token. */
+/** Top-up saldo via Xendit Invoice. */
 export async function POST(request: Request) {
   const user = await requireUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -20,7 +20,9 @@ export async function POST(request: Request) {
   const dbUser = await prisma.user.findUnique({ where: { id: user.userId } });
   if (!dbUser) return NextResponse.json({ error: "User tidak ditemukan" }, { status: 404 });
 
-  const orderId = generateOrderId();
+  const orderId = generateXenditInvoiceId();
+  const appUrl = process.env.APP_URL ?? "";
+  if (!appUrl || !/^https:\/\//i.test(appUrl) || /localhost|127\.0\.0\.1/i.test(appUrl)) return NextResponse.json({ error: "APP_URL harus berupa URL HTTPS publik untuk Xendit." }, { status: 500 });
 
   // Simpan transaksi PENDING dulu (idempotency key = orderId unik).
   const transaction = await prisma.transaction.create({
@@ -29,28 +31,19 @@ export async function POST(request: Request) {
       type: "TOPUP",
       amount,
       status: "PENDING",
-      midtransOrderId: orderId,
+      xenditInvoiceId: orderId,
       idempotencyKey: `topup:${orderId}`,
     },
   });
 
-  // Minta token Snap via Midtrans SDK (di lib/midtrans.ts).
-  const { createSnapTransaction, getMidtransClientKey } = await import("@/lib/midtrans");
   try {
-    const snap = await createSnapTransaction({
-      orderId,
-      grossAmount: amount,
-      customer: { email: dbUser.email, name: dbUser.name },
-      itemDetails: [{ id: "topup", name: "Top-up saldo HookRouter", price: amount, quantity: 1 }],
-      metadata: { userId: user.userId, transactionId: transaction.id },
-    });
+    const payment = await createXenditInvoice({ externalId: orderId, amount, payerEmail: dbUser.email, description: `Top-up HookRouter ${orderId}`, successRedirectUrl: `${appUrl}/payment/success?order_id=${encodeURIComponent(orderId)}`, failureRedirectUrl: `${appUrl}/payment/failed?order_id=${encodeURIComponent(orderId)}` });
 
     return NextResponse.json({
       transactionId: transaction.id,
       orderId,
-      snapToken: snap.token,
-      redirectUrl: snap.redirect_url,
-      clientKey: getMidtransClientKey(),
+      redirectUrl: payment.invoiceUrl,
+      invoiceId: payment.id,
     });
   } catch (e) {
     // Gagal membuat token — tandai transaksi failed agar tidak menggantung.
@@ -58,7 +51,7 @@ export async function POST(request: Request) {
       .update({ where: { id: transaction.id }, data: { status: "FAILED" } })
       .catch(() => {});
     return NextResponse.json(
-      { error: `Gagal membuat transaksi Midtrans: ${(e as Error).message}` },
+      { error: `Gagal membuat invoice Xendit: ${(e as Error).message}` },
       { status: 502 }
     );
   }

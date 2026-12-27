@@ -9,6 +9,10 @@ import {
 import { Badge } from "@/components/ui/badge";
 import Link from "next/link";
 import { Users, KeyRound, Boxes, Globe, BarChart3 } from "lucide-react";
+import { MagicCard } from "@/components/magicui/magic-card";
+import { NumberTicker } from "@/components/magicui/number-ticker";
+import { BorderBeam } from "@/components/magicui/border-beam";
+import { BlurFade } from "@/components/magicui/blur-fade";
 
 export const dynamic = "force-dynamic";
 
@@ -53,24 +57,29 @@ export default async function AdminHomePage() {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {stats.map((s) => (
-          <Link key={s.label} href={s.href}>
-            <Card className="transition-colors hover:border-primary/40">
-              <CardContent className="flex items-center gap-4 pt-6">
-                <div className="grid h-10 w-10 place-items-center rounded-lg bg-primary/10 text-primary">
-                  <s.icon className="h-5 w-5" />
+        {stats.map((s, idx) => (
+          <BlurFade key={s.label} delay={idx * 50}>
+            <Link href={s.href}>
+              <MagicCard className="transition-transform duration-200 hover:-translate-y-0.5" gradientColor="#f5a623">
+                <div className="flex items-center gap-4 p-6">
+                  <div className="grid h-10 w-10 place-items-center rounded-lg bg-primary/10 text-primary">
+                    <s.icon className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground">{s.label}</p>
+                    <p className="text-2xl font-semibold tabular-nums">
+                      <NumberTicker value={s.value} />
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-sm text-muted-foreground">{s.label}</p>
-                  <p className="text-xl font-semibold">{s.value}</p>
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
+              </MagicCard>
+            </Link>
+          </BlurFade>
         ))}
       </div>
 
-      <Card>
+      <Card className="relative overflow-hidden">
+        <BorderBeam size={220} duration={12} />
         <CardHeader>
           <CardTitle>Status Proxy Pool</CardTitle>
           <CardDescription>Ringkasan status kesehatan proxy saat ini</CardDescription>

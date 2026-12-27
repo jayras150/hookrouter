@@ -1,0 +1,5 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { calculateTokenCost, extractCachedTokens } from "./token-multiplier";
+test("ceil rupiah and cached tokens", () => { const result = calculateTokenCost({ modelId: "m", promptTokens: 1000, completionTokens: 500, cachedTokens: 200 }, { inputPriceIdrPer1k: 100, outputPriceIdrPer1k: 200, inputMultiplier: 1, outputMultiplier: 1, cachedMultiplier: 0.1, globalMarginMultiplier: 1.01, usdToIdrRate: 16000, source: "config" }); assert.equal(result.finalCostIdr, Math.ceil((82 + 100) * 1.01)); assert.equal(result.rawTotalTokens, 1500); });
+test("cached parser formats", () => { assert.equal(extractCachedTokens({ prompt_tokens_details: { cached_tokens: 12 } }), 12); assert.equal(extractCachedTokens({ input_tokens_details: { cached_tokens: 13 } }), 13); assert.equal(extractCachedTokens({ cache_read_input_tokens: 14 }), 14); assert.equal(extractCachedTokens({}), 0); });

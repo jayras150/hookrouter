@@ -43,7 +43,7 @@ export default function DocsPage() {
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[220px_1fr]">
+      <div className="grid min-w-0 gap-6 lg:grid-cols-[220px_1fr]">
         <ScrollArea className="h-fit rounded-lg border p-2 lg:sticky lg:top-20">
           {apiDocs.sections.map((s) => (
             <button
@@ -61,15 +61,15 @@ export default function DocsPage() {
           ))}
         </ScrollArea>
 
-        <div className="space-y-6">
-          <Card>
+        <div className="min-w-0 space-y-6">
+          <Card className="min-w-0 overflow-hidden">
             <CardHeader>
               <CardTitle>{section.title}</CardTitle>
               <CardDescription>{section.description}</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               {section.blocks.map((block, i) => (
-                <div key={i} className="space-y-2">
+                <div key={i} className="min-w-0 space-y-2">
                   <h3 className="text-sm font-semibold">{block.title}</h3>
                   {block.text ? (
                     <p className="text-sm text-muted-foreground">{block.text}</p>
@@ -86,13 +86,15 @@ export default function DocsPage() {
                       {block.code.map((c) => (
                         <TabsContent key={c.lang} value={c.lang}>
                           <div className="relative">
-                            <pre className="overflow-x-auto rounded-md bg-muted p-4 text-xs leading-relaxed">
+                            <pre className="overflow-x-auto rounded-md bg-muted p-4 pr-12 text-xs leading-relaxed">
                               <code>{c.content}</code>
                             </pre>
                             <Button
+                              plain
                               variant="ghost"
                               size="icon"
-                              className="absolute right-2 top-2"
+                              className="absolute right-2 top-2 h-8 w-8 rounded-md bg-background/70 text-muted-foreground hover:bg-background hover:text-foreground"
+                              aria-label="Salin kode"
                               onClick={() => copy(c.content, `${block.title}-${c.lang}`)}
                             >
                               {copied === `${block.title}-${c.lang}` ? (

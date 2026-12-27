@@ -1,0 +1,6 @@
+"use client";
+
+export function DashboardStatistics({ days, daily }: { days: number; daily: Array<{ label: string; requests: number; tokens: number }> }) {
+  const max = Math.max(...daily.map((item) => item.tokens), 1);
+  return <div className="rounded-xl border bg-card p-4"><div className="mb-4 flex items-center justify-between"><h3 className="font-semibold">Usage Trend</h3><span className="text-xs text-muted-foreground">{days} hari terakhir · token</span></div><div className="flex h-36 items-end gap-1 overflow-hidden">{daily.map((item) => <div key={item.label} className="group flex h-full flex-1 flex-col justify-end"><div title={`${item.label}: ${item.tokens.toLocaleString("id-ID")} token`} className="min-h-1 rounded-t bg-primary/70 transition-colors group-hover:bg-primary" style={{ height: `${Math.max((item.tokens / max) * 100, item.tokens ? 3 : 0)}%` }} /></div>)}</div><div className="mt-2 flex justify-between text-[10px] text-muted-foreground"><span>{daily[0]?.label}</span><span>{daily[Math.floor(daily.length / 2)]?.label}</span><span>{daily.at(-1)?.label}</span></div></div>;
+}

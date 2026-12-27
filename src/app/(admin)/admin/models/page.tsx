@@ -7,6 +7,7 @@ export const dynamic = "force-dynamic";
 export default async function AdminModelsPage() {
   const models = await prisma.modelAlias.findMany({
     orderBy: { slug: "asc" },
+    include: { pricingConfig: true },
   });
 
   const rows: ModelAliasRow[] = models.map((m) => ({
@@ -21,14 +22,18 @@ export default async function AdminModelsPage() {
     priceInput: Number(m.priceInput),
     priceOutput: Number(m.priceOutput),
     active: m.active,
+    inputMultiplier: Number(m.pricingConfig?.inputMultiplier ?? 1),
+    outputMultiplier: Number(m.pricingConfig?.outputMultiplier ?? 1),
+    cachedMultiplier: Number(m.pricingConfig?.cachedMultiplier ?? 0.1),
+    pricingConfigured: Boolean(m.pricingConfig?.isActive),
   }));
 
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold">Model Masking</h1>
+        <h1 className="text-2xl font-semibold">Katalog Model</h1>
         <p className="text-muted-foreground">
-          Mapping model publik → upstream solar-mini-4 / solar-pro-4.
+          Kelola model yang tersedia dan konfigurasi performanya.
         </p>
       </div>
       <Card>
@@ -36,13 +41,7 @@ export default async function AdminModelsPage() {
           <CardTitle>Konfigurasi Model Alias</CardTitle>
         </CardHeader>
         <CardContent>
-          {rows.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              Belum ada model. Tambahkan model alias pertama Anda.
-            </p>
-          ) : (
-            <ModelsTable models={rows} />
-          )}
+          <ModelsTable models={rows} />
         </CardContent>
       </Card>
     </div>

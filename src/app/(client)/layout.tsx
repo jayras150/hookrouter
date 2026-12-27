@@ -2,16 +2,7 @@ import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { AppShell } from "@/components/layout/app-shell";
-import {
-  LayoutDashboard,
-  KeyRound,
-  Boxes,
-  BarChart3,
-  CreditCard,
-  BookOpen,
-  FlaskConical,
-  Settings,
-} from "lucide-react";
+import type { SidebarNavItem } from "@/components/layout/sidebar";
 
 export default async function ClientLayout({
   children,
@@ -23,15 +14,18 @@ export default async function ClientLayout({
 
   const dbUser = await prisma.user.findUnique({ where: { id: user.userId } });
 
-  const navItems = [
-    { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { href: "/dashboard/api-keys", label: "API Keys", icon: KeyRound },
-    { href: "/dashboard/models", label: "Katalog Model", icon: Boxes },
-    { href: "/dashboard/usage", label: "Usage & Logs", icon: BarChart3 },
-    { href: "/dashboard/billing", label: "Billing & Top-up", icon: CreditCard },
-    { href: "/dashboard/docs", label: "API Docs", icon: BookOpen },
-    { href: "/dashboard/playground", label: "Playground", icon: FlaskConical },
-    { href: "/dashboard/settings", label: "Pengaturan", icon: Settings },
+  const navItems: SidebarNavItem[] = [
+    { href: "/dashboard", label: "Dashboard", icon: "layout-dashboard" },
+    { href: "/dashboard/api-keys", label: "API Keys", icon: "key-round" },
+    { href: "/dashboard/models", label: "Katalog Model", icon: "boxes" },
+    { href: "/dashboard/usage", label: "Usage & Logs", icon: "bar-chart-3" },
+    { href: "/dashboard/billing", label: "Billing & Top-up", icon: "credit-card" },
+    { href: "/dashboard/docs", label: "API Docs", icon: "book-open" },
+    { href: "/dashboard/playground", label: "Playground", icon: "flask-conical" },
+    { href: "/dashboard/settings", label: "Pengaturan", icon: "settings" },
+    ...(user.role === "ADMIN"
+      ? [{ href: "/admin", label: "Admin Console", icon: "shield-check" as const }]
+      : []),
   ];
 
   return (
@@ -41,6 +35,7 @@ export default async function ClientLayout({
         email: dbUser?.email ?? user.email,
         imageUrl: dbUser?.imageUrl,
         balance: dbUser ? Number(dbUser.balance) : undefined,
+        role: user.role,
       }}
       navItems={navItems}
       balanceLabel={

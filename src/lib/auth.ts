@@ -23,19 +23,16 @@ export async function requireUser(): Promise<SessionUser | null> {
 
   const clerkUser = await currentUser().catch(() => null);
 
-  const dbUser = await prisma.user.upsert({
-    where: { clerkId },
-    update: {
-      email: (clerkUser?.emailAddresses[0]?.emailAddress ?? clerkId) + "",
-    },
-    create: {
-      clerkId,
-      email: clerkUser?.emailAddresses[0]?.emailAddress ?? clerkId,
-      name: clerkUser?.fullName ?? clerkUser?.username ?? "Pengguna",
-      imageUrl: clerkUser?.imageUrl ?? null,
-      alertSetting: { create: {} },
-    },
-  });
+  const email = clerkUser?.emailAddresses[0]?.emailAddress ?? `${clerkId}@clerk.local`;
+  const name = clerkUser?.fullName ?? clerkUser?.username ?? "Pengguna";
+  const imageUrl = clerkUser?.imageUrl ?? null;
+  const existingByClerk = await prisma.user.findUnique({ where: { clerkId } });
+  const existingByEmail = await prisma.user.findUnique({ where: { email } });
+  const dbUser = existingByClerk
+    ? await prisma.user.update({ where: { id: existingByClerk.id }, data: { email, name, imageUrl } })
+    : existingByEmail
+      ? await prisma.user.update({ where: { id: existingByEmail.id }, data: { clerkId, name, imageUrl } })
+      : await prisma.user.create({ data: { clerkId, email, name, imageUrl, alertSetting: { create: {} } } });
 
   const role = (dbUser.role as Role) ?? "USER";
   return {

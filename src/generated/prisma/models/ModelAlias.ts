@@ -353,6 +353,7 @@ export type ModelAliasWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"ModelAlias"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ModelAlias"> | Date | string
   requestLogs?: Prisma.RequestLogListRelationFilter
+  pricingConfig?: Prisma.XOR<Prisma.ModelPricingConfigNullableScalarRelationFilter, Prisma.ModelPricingConfigWhereInput> | null
 }
 
 export type ModelAliasOrderByWithRelationInput = {
@@ -376,6 +377,8 @@ export type ModelAliasOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   requestLogs?: Prisma.RequestLogOrderByRelationAggregateInput
+  pricingConfig?: Prisma.ModelPricingConfigOrderByWithRelationInput
+  _relevance?: Prisma.ModelAliasOrderByRelevanceInput
 }
 
 export type ModelAliasWhereUniqueInput = Prisma.AtLeast<{
@@ -402,6 +405,7 @@ export type ModelAliasWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"ModelAlias"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ModelAlias"> | Date | string
   requestLogs?: Prisma.RequestLogListRelationFilter
+  pricingConfig?: Prisma.XOR<Prisma.ModelPricingConfigNullableScalarRelationFilter, Prisma.ModelPricingConfigWhereInput> | null
 }, "id" | "slug">
 
 export type ModelAliasOrderByWithAggregationInput = {
@@ -477,6 +481,7 @@ export type ModelAliasCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutModelAliasInput
+  pricingConfig?: Prisma.ModelPricingConfigCreateNestedOneWithoutModelInput
 }
 
 export type ModelAliasUncheckedCreateInput = {
@@ -500,6 +505,7 @@ export type ModelAliasUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutModelAliasInput
+  pricingConfig?: Prisma.ModelPricingConfigUncheckedCreateNestedOneWithoutModelInput
 }
 
 export type ModelAliasUpdateInput = {
@@ -523,6 +529,7 @@ export type ModelAliasUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestLogs?: Prisma.RequestLogUpdateManyWithoutModelAliasNestedInput
+  pricingConfig?: Prisma.ModelPricingConfigUpdateOneWithoutModelNestedInput
 }
 
 export type ModelAliasUncheckedUpdateInput = {
@@ -546,6 +553,7 @@ export type ModelAliasUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutModelAliasNestedInput
+  pricingConfig?: Prisma.ModelPricingConfigUncheckedUpdateOneWithoutModelNestedInput
 }
 
 export type ModelAliasCreateManyInput = {
@@ -612,6 +620,17 @@ export type ModelAliasUncheckedUpdateManyInput = {
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ModelAliasScalarRelationFilter = {
+  is?: Prisma.ModelAliasWhereInput
+  isNot?: Prisma.ModelAliasWhereInput
+}
+
+export type ModelAliasOrderByRelevanceInput = {
+  fields: Prisma.ModelAliasOrderByRelevanceFieldEnum | Prisma.ModelAliasOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type ModelAliasCountOrderByAggregateInput = {
@@ -705,27 +724,25 @@ export type ModelAliasNullableScalarRelationFilter = {
   isNot?: Prisma.ModelAliasWhereInput | null
 }
 
+export type ModelAliasCreateNestedOneWithoutPricingConfigInput = {
+  create?: Prisma.XOR<Prisma.ModelAliasCreateWithoutPricingConfigInput, Prisma.ModelAliasUncheckedCreateWithoutPricingConfigInput>
+  connectOrCreate?: Prisma.ModelAliasCreateOrConnectWithoutPricingConfigInput
+  connect?: Prisma.ModelAliasWhereUniqueInput
+}
+
+export type ModelAliasUpdateOneRequiredWithoutPricingConfigNestedInput = {
+  create?: Prisma.XOR<Prisma.ModelAliasCreateWithoutPricingConfigInput, Prisma.ModelAliasUncheckedCreateWithoutPricingConfigInput>
+  connectOrCreate?: Prisma.ModelAliasCreateOrConnectWithoutPricingConfigInput
+  upsert?: Prisma.ModelAliasUpsertWithoutPricingConfigInput
+  connect?: Prisma.ModelAliasWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ModelAliasUpdateToOneWithWhereWithoutPricingConfigInput, Prisma.ModelAliasUpdateWithoutPricingConfigInput>, Prisma.ModelAliasUncheckedUpdateWithoutPricingConfigInput>
+}
+
 export type EnumModelCategoryFieldUpdateOperationsInput = {
   set?: $Enums.ModelCategory
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type NullableFloatFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
-export type NullableIntFieldUpdateOperationsInput = {
   set?: number | null
   increment?: number
   decrement?: number
@@ -749,6 +766,114 @@ export type ModelAliasUpdateOneWithoutRequestLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ModelAliasUpdateToOneWithWhereWithoutRequestLogsInput, Prisma.ModelAliasUpdateWithoutRequestLogsInput>, Prisma.ModelAliasUncheckedUpdateWithoutRequestLogsInput>
 }
 
+export type ModelAliasCreateWithoutPricingConfigInput = {
+  id?: string
+  slug: string
+  name: string
+  description?: string | null
+  category?: $Enums.ModelCategory
+  upstreamModel: string
+  contextWindow: number
+  maxOutputTokens: number
+  defaultTemperature?: number | null
+  rpm?: number
+  tpm?: number | null
+  priceInput: runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceOutput: runtime.Decimal | runtime.DecimalJsLike | number | string
+  systemGuardEnabled?: boolean
+  guardPrompt?: string | null
+  identityTemplate?: string | null
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestLogs?: Prisma.RequestLogCreateNestedManyWithoutModelAliasInput
+}
+
+export type ModelAliasUncheckedCreateWithoutPricingConfigInput = {
+  id?: string
+  slug: string
+  name: string
+  description?: string | null
+  category?: $Enums.ModelCategory
+  upstreamModel: string
+  contextWindow: number
+  maxOutputTokens: number
+  defaultTemperature?: number | null
+  rpm?: number
+  tpm?: number | null
+  priceInput: runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceOutput: runtime.Decimal | runtime.DecimalJsLike | number | string
+  systemGuardEnabled?: boolean
+  guardPrompt?: string | null
+  identityTemplate?: string | null
+  active?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutModelAliasInput
+}
+
+export type ModelAliasCreateOrConnectWithoutPricingConfigInput = {
+  where: Prisma.ModelAliasWhereUniqueInput
+  create: Prisma.XOR<Prisma.ModelAliasCreateWithoutPricingConfigInput, Prisma.ModelAliasUncheckedCreateWithoutPricingConfigInput>
+}
+
+export type ModelAliasUpsertWithoutPricingConfigInput = {
+  update: Prisma.XOR<Prisma.ModelAliasUpdateWithoutPricingConfigInput, Prisma.ModelAliasUncheckedUpdateWithoutPricingConfigInput>
+  create: Prisma.XOR<Prisma.ModelAliasCreateWithoutPricingConfigInput, Prisma.ModelAliasUncheckedCreateWithoutPricingConfigInput>
+  where?: Prisma.ModelAliasWhereInput
+}
+
+export type ModelAliasUpdateToOneWithWhereWithoutPricingConfigInput = {
+  where?: Prisma.ModelAliasWhereInput
+  data: Prisma.XOR<Prisma.ModelAliasUpdateWithoutPricingConfigInput, Prisma.ModelAliasUncheckedUpdateWithoutPricingConfigInput>
+}
+
+export type ModelAliasUpdateWithoutPricingConfigInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.EnumModelCategoryFieldUpdateOperationsInput | $Enums.ModelCategory
+  upstreamModel?: Prisma.StringFieldUpdateOperationsInput | string
+  contextWindow?: Prisma.IntFieldUpdateOperationsInput | number
+  maxOutputTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  defaultTemperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  rpm?: Prisma.IntFieldUpdateOperationsInput | number
+  tpm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  priceInput?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceOutput?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  systemGuardEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  guardPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  identityTemplate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestLogs?: Prisma.RequestLogUpdateManyWithoutModelAliasNestedInput
+}
+
+export type ModelAliasUncheckedUpdateWithoutPricingConfigInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.EnumModelCategoryFieldUpdateOperationsInput | $Enums.ModelCategory
+  upstreamModel?: Prisma.StringFieldUpdateOperationsInput | string
+  contextWindow?: Prisma.IntFieldUpdateOperationsInput | number
+  maxOutputTokens?: Prisma.IntFieldUpdateOperationsInput | number
+  defaultTemperature?: Prisma.NullableFloatFieldUpdateOperationsInput | number | null
+  rpm?: Prisma.IntFieldUpdateOperationsInput | number
+  tpm?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  priceInput?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  priceOutput?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  systemGuardEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  guardPrompt?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  identityTemplate?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutModelAliasNestedInput
+}
+
 export type ModelAliasCreateWithoutRequestLogsInput = {
   id?: string
   slug: string
@@ -769,6 +894,7 @@ export type ModelAliasCreateWithoutRequestLogsInput = {
   active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  pricingConfig?: Prisma.ModelPricingConfigCreateNestedOneWithoutModelInput
 }
 
 export type ModelAliasUncheckedCreateWithoutRequestLogsInput = {
@@ -791,6 +917,7 @@ export type ModelAliasUncheckedCreateWithoutRequestLogsInput = {
   active?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  pricingConfig?: Prisma.ModelPricingConfigUncheckedCreateNestedOneWithoutModelInput
 }
 
 export type ModelAliasCreateOrConnectWithoutRequestLogsInput = {
@@ -829,6 +956,7 @@ export type ModelAliasUpdateWithoutRequestLogsInput = {
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pricingConfig?: Prisma.ModelPricingConfigUpdateOneWithoutModelNestedInput
 }
 
 export type ModelAliasUncheckedUpdateWithoutRequestLogsInput = {
@@ -851,6 +979,7 @@ export type ModelAliasUncheckedUpdateWithoutRequestLogsInput = {
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  pricingConfig?: Prisma.ModelPricingConfigUncheckedUpdateOneWithoutModelNestedInput
 }
 
 
@@ -905,52 +1034,11 @@ export type ModelAliasSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   createdAt?: boolean
   updatedAt?: boolean
   requestLogs?: boolean | Prisma.ModelAlias$requestLogsArgs<ExtArgs>
+  pricingConfig?: boolean | Prisma.ModelAlias$pricingConfigArgs<ExtArgs>
   _count?: boolean | Prisma.ModelAliasCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["modelAlias"]>
 
-export type ModelAliasSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  slug?: boolean
-  name?: boolean
-  description?: boolean
-  category?: boolean
-  upstreamModel?: boolean
-  contextWindow?: boolean
-  maxOutputTokens?: boolean
-  defaultTemperature?: boolean
-  rpm?: boolean
-  tpm?: boolean
-  priceInput?: boolean
-  priceOutput?: boolean
-  systemGuardEnabled?: boolean
-  guardPrompt?: boolean
-  identityTemplate?: boolean
-  active?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-}, ExtArgs["result"]["modelAlias"]>
 
-export type ModelAliasSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  slug?: boolean
-  name?: boolean
-  description?: boolean
-  category?: boolean
-  upstreamModel?: boolean
-  contextWindow?: boolean
-  maxOutputTokens?: boolean
-  defaultTemperature?: boolean
-  rpm?: boolean
-  tpm?: boolean
-  priceInput?: boolean
-  priceOutput?: boolean
-  systemGuardEnabled?: boolean
-  guardPrompt?: boolean
-  identityTemplate?: boolean
-  active?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-}, ExtArgs["result"]["modelAlias"]>
 
 export type ModelAliasSelectScalar = {
   id?: boolean
@@ -977,15 +1065,15 @@ export type ModelAliasSelectScalar = {
 export type ModelAliasOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "slug" | "name" | "description" | "category" | "upstreamModel" | "contextWindow" | "maxOutputTokens" | "defaultTemperature" | "rpm" | "tpm" | "priceInput" | "priceOutput" | "systemGuardEnabled" | "guardPrompt" | "identityTemplate" | "active" | "createdAt" | "updatedAt", ExtArgs["result"]["modelAlias"]>
 export type ModelAliasInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   requestLogs?: boolean | Prisma.ModelAlias$requestLogsArgs<ExtArgs>
+  pricingConfig?: boolean | Prisma.ModelAlias$pricingConfigArgs<ExtArgs>
   _count?: boolean | Prisma.ModelAliasCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type ModelAliasIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type ModelAliasIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $ModelAliasPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ModelAlias"
   objects: {
     requestLogs: Prisma.$RequestLogPayload<ExtArgs>[]
+    pricingConfig: Prisma.$ModelPricingConfigPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1125,30 +1213,6 @@ export interface ModelAliasDelegate<ExtArgs extends runtime.Types.Extensions.Int
   createMany<T extends ModelAliasCreateManyArgs>(args?: Prisma.SelectSubset<T, ModelAliasCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many ModelAliases and returns the data saved in the database.
-   * @param {ModelAliasCreateManyAndReturnArgs} args - Arguments to create many ModelAliases.
-   * @example
-   * // Create many ModelAliases
-   * const modelAlias = await prisma.modelAlias.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many ModelAliases and only return the `id`
-   * const modelAliasWithIdOnly = await prisma.modelAlias.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends ModelAliasCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, ModelAliasCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ModelAliasPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a ModelAlias.
    * @param {ModelAliasDeleteArgs} args - Arguments to delete one ModelAlias.
    * @example
@@ -1211,36 +1275,6 @@ export interface ModelAliasDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * 
    */
   updateMany<T extends ModelAliasUpdateManyArgs>(args: Prisma.SelectSubset<T, ModelAliasUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more ModelAliases and returns the data updated in the database.
-   * @param {ModelAliasUpdateManyAndReturnArgs} args - Arguments to update many ModelAliases.
-   * @example
-   * // Update many ModelAliases
-   * const modelAlias = await prisma.modelAlias.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more ModelAliases and only return the `id`
-   * const modelAliasWithIdOnly = await prisma.modelAlias.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends ModelAliasUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, ModelAliasUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ModelAliasPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one ModelAlias.
@@ -1402,6 +1436,7 @@ readonly fields: ModelAliasFieldRefs;
 export interface Prisma__ModelAliasClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   requestLogs<T extends Prisma.ModelAlias$requestLogsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ModelAlias$requestLogsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RequestLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pricingConfig<T extends Prisma.ModelAlias$pricingConfigArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ModelAlias$pricingConfigArgs<ExtArgs>>): Prisma.Prisma__ModelPricingConfigClient<runtime.Types.Result.GetResult<Prisma.$ModelPricingConfigPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1683,25 +1718,6 @@ export type ModelAliasCreateManyArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
- * ModelAlias createManyAndReturn
- */
-export type ModelAliasCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ModelAlias
-   */
-  select?: Prisma.ModelAliasSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the ModelAlias
-   */
-  omit?: Prisma.ModelAliasOmit<ExtArgs> | null
-  /**
-   * The data used to create many ModelAliases.
-   */
-  data: Prisma.ModelAliasCreateManyInput | Prisma.ModelAliasCreateManyInput[]
-  skipDuplicates?: boolean
-}
-
-/**
  * ModelAlias update
  */
 export type ModelAliasUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1731,32 +1747,6 @@ export type ModelAliasUpdateArgs<ExtArgs extends runtime.Types.Extensions.Intern
  * ModelAlias updateMany
  */
 export type ModelAliasUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * The data used to update ModelAliases.
-   */
-  data: Prisma.XOR<Prisma.ModelAliasUpdateManyMutationInput, Prisma.ModelAliasUncheckedUpdateManyInput>
-  /**
-   * Filter which ModelAliases to update
-   */
-  where?: Prisma.ModelAliasWhereInput
-  /**
-   * Limit how many ModelAliases to update.
-   */
-  limit?: number
-}
-
-/**
- * ModelAlias updateManyAndReturn
- */
-export type ModelAliasUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ModelAlias
-   */
-  select?: Prisma.ModelAliasSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the ModelAlias
-   */
-  omit?: Prisma.ModelAliasOmit<ExtArgs> | null
   /**
    * The data used to update ModelAliases.
    */
@@ -1859,6 +1849,25 @@ export type ModelAlias$requestLogsArgs<ExtArgs extends runtime.Types.Extensions.
   take?: number
   skip?: number
   distinct?: Prisma.RequestLogScalarFieldEnum | Prisma.RequestLogScalarFieldEnum[]
+}
+
+/**
+ * ModelAlias.pricingConfig
+ */
+export type ModelAlias$pricingConfigArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ModelPricingConfig
+   */
+  select?: Prisma.ModelPricingConfigSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ModelPricingConfig
+   */
+  omit?: Prisma.ModelPricingConfigOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ModelPricingConfigInclude<ExtArgs> | null
+  where?: Prisma.ModelPricingConfigWhereInput
 }
 
 /**

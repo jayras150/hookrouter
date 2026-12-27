@@ -13,6 +13,8 @@ export interface AdminUser {
   balance: number;
   apiKeyCount: number;
   createdAt: string;
+  rpmLimit: number | null;
+  tpmLimit: number | null;
 }
 
 export async function GET(request: Request) {
@@ -57,6 +59,8 @@ export async function GET(request: Request) {
     balance: Number(u.balance),
     apiKeyCount: u._count.apiKeys,
     createdAt: u.createdAt.toISOString(),
+    rpmLimit: u.rpmLimit,
+    tpmLimit: u.tpmLimit,
   }));
 
   return NextResponse.json({ users: list, total, page, take });

@@ -32,6 +32,35 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+.env
+.env.*
+!.env.example
+
+# bundled/DB query engine binary artifacts (never commit platform binaries)
+src/generated/prisma/query_engine-*
+*.node.tmp
+*.dll.node
+
+# build & standalone output
+/.next/
+tsconfig.tsbuildinfo
+
+# runtime logs & dev artifacts
+app.log
+build-output.log
+server-test.err
+server-test.out
+*.out
+*.err
+.dev-out.log
+.dev-err.log
+
+# netscape / browser session cookie exports — DO NOT COMMIT EVER
+*cookie*.txt
+cookie.txt
+net*.txt
+*__session*
+*clerk*cookie*
 
 # vercel
 .vercel
@@ -39,3 +68,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# deploy artifacts (local only — jangan masuk repo)
+/deploy-staging/
+/deploy.zip
+
+# runtime storage
+/storage/

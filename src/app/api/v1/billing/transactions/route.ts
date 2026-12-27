@@ -22,7 +22,8 @@ export async function GET(request: Request) {
       type: t.type,
       amount: Number(t.amount),
       status: t.status,
-      midtransOrderId: t.midtransOrderId,
+      // Field lama dipertahankan untuk kompatibilitas dashboard; transaksi baru memakai Xendit.
+      midtransOrderId: t.midtransOrderId ?? t.xenditInvoiceId,
       paymentMethod: t.paymentMethod,
       paidAt: t.paidAt,
       createdAt: t.createdAt,

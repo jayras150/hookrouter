@@ -8,6 +8,7 @@ import { withKeyFailover, type UpstreamKeyConfig } from "@/lib/gateway/key-pool"
 import { estimateTokens, holdBalance, reconcile, type HoldResult } from "@/lib/gateway/billing";
 import { detectIdentityProbe, identityGuardReply } from "@/lib/gateway/identity-guard";
 import { anthropicToUpstream, openAiResponseToAnthropic, openAiChunksToAnthropicSse } from "@/lib/gateway/adapters/anthropic";
+import { extractCachedTokens } from "@/lib/token-multiplier";
 
 const UPSTREAM_BASE = () =>
   process.env.UPSTREAM_SOLAR_BASE_URL?.replace(/\/+$/, "") ??
@@ -197,13 +198,14 @@ export async function POST(req: NextRequest) {
           statusCode: 200,
           promptTokens: usage?.prompt_tokens ?? est.promptTokens,
           completionTokens: usage?.completion_tokens ?? 0,
+          cachedTokens: extractCachedTokens(json.usage),
           latencyMs: Date.now() - started,
           upstreamKeyId: key.id,
         });
 
         return NextResponse.json(anthropicRes);
       });
-    });
+    }, model.upstreamModel);
   } catch (e) {
     const err =
       e instanceof GatewayError

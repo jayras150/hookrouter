@@ -21,10 +21,12 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
-import { Send, Loader2 } from "lucide-react";
+import { Send, Loader2, Copy, Pencil } from "lucide-react";
+import { Sparkles, RotateCcw } from "lucide-react";
 import { formatIDR } from "@/lib/utils";
 import { useAsyncData } from "@/hooks/use-async-data";
 import { toast } from "sonner";
+import { NeonGradientCard } from "@/components/magicui/neon-gradient-card";
 
 interface CatalogModel {
   id: string;
@@ -71,6 +73,17 @@ export default function PlaygroundPage() {
     ) / 100;
   }
 
+  async function copyResponse(content: string) {
+    await navigator.clipboard.writeText(content);
+    toast.success("Response disalin.");
+  }
+
+  function editResponse(index: number, content: string) {
+    setInput(content);
+    setMessages((current) => current.slice(0, index));
+    toast.success("Response dimuat ke input untuk diedit.");
+  }
+
   async function send() {
     if (!input.trim() || busy || !model) return;
     setBusy(true);
@@ -97,7 +110,8 @@ export default function PlaygroundPage() {
           stream: false,
         }),
       });
-      const data = await res.json();
+      const raw = await res.text();
+      const data = raw ? JSON.parse(raw) : { error: { message: "Server tidak mengembalikan response." } };
       if (!res.ok) {
         toast.error(data.error?.message ?? "Gagal memanggil model.");
         return;
@@ -122,20 +136,28 @@ export default function PlaygroundPage() {
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-semibold">Playground</h1>
-        <p className="text-muted-foreground">
+      <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-2xl backdrop-blur-xl md:p-8">
+        <div className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#d62839]/20 blur-3xl" />
+        <div className="relative flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <Badge className="mb-3 border-[#f5a623]/30 bg-[#f5a623]/10 text-[#b45309] dark:text-[#ffd48b]"><Sparkles className="mr-1 h-3.5 w-3.5" /> AI Studio</Badge>
+            <h1 className="text-3xl font-semibold tracking-tight">Playground</h1>
+            <p className="mt-2 text-muted-foreground">
           Uji model langsung dari browser tanpa menulis kode.
-        </p>
+            </p>
+          </div>
+          <Button variant="outline" className="border-border bg-background/70 text-foreground hover:bg-accent" onClick={() => { setMessages([]); setLastUsage(null); }}><RotateCcw className="mr-2 h-4 w-4" /> Percakapan baru</Button>
+        </div>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[280px_1fr]">
-        <Card>
+      <div className="grid gap-5 lg:grid-cols-[300px_1fr]">
+        <NeonGradientCard className="items-stretch">
+          <Card className="w-full border-0 bg-transparent shadow-none">
           <CardHeader>
             <CardTitle>Konfigurasi</CardTitle>
             <CardDescription>Parameter request</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-5">
             <div className="space-y-1">
               <Label>Model</Label>
               <Select value={model} onValueChange={setModel}>
@@ -201,11 +223,13 @@ export default function PlaygroundPage() {
               </div>
             ) : null}
           </CardContent>
-        </Card>
+          </Card>
+        </NeonGradientCard>
 
-        <Card className="flex flex-col">
+        <NeonGradientCard className="min-h-[620px] items-stretch">
+        <Card className="flex min-h-[620px] w-full flex-col border-0 bg-transparent shadow-none">
           <CardContent className="flex flex-1 flex-col pt-6">
-            <div className="flex-1 space-y-3 overflow-y-auto rounded-lg bg-muted/40 p-4 min-h-[320px]">
+            <div className="flex-1 space-y-4 overflow-y-auto rounded-2xl border border-border bg-muted/40 p-4 min-h-[390px]">
               {messages.length === 0 ? (
                 <p className="text-center text-sm text-muted-foreground">
                   Mulai percakapan… Pesan akan tampil di sini.
@@ -216,11 +240,12 @@ export default function PlaygroundPage() {
                     key={i}
                     className={`max-w-[85%] rounded-lg px-3 py-2 text-sm ${
                       m.role === "user"
-                        ? "ml-auto bg-primary text-primary-foreground"
-                        : "bg-card"
+                        ? "ml-auto bg-gradient-to-br from-[#d62839] to-[#9e1e2c] text-white shadow-lg shadow-[#d62839]/20"
+                        : "border border-border bg-card text-foreground"
                     }`}
                   >
                     <pre className="whitespace-pre-wrap font-sans">{m.content}</pre>
+                    <div className="mt-2 flex justify-end gap-1 border-t border-border/60 pt-2"><Button type="button" variant="ghost" size="icon" className="h-7 w-7" onClick={() => copyResponse(m.content)} title="Copy pesan" aria-label="Copy pesan"><Copy className="h-3.5 w-3.5" /></Button>{m.role === "user" ? <Button type="button" variant="ghost" size="icon" className="h-7 w-7" onClick={() => editResponse(i, m.content)} title="Edit pesan" aria-label="Edit pesan"><Pencil className="h-3.5 w-3.5" /></Button> : null}</div>
                   </div>
                 ))
               )}
@@ -232,7 +257,7 @@ export default function PlaygroundPage() {
               <div ref={bottomRef} />
             </div>
 
-            <div className="mt-4 flex gap-2">
+            <div className="mt-4 flex gap-2 rounded-2xl border border-border bg-muted/40 p-2">
               <Input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
@@ -245,7 +270,7 @@ export default function PlaygroundPage() {
                 placeholder="Ketik pesan… (Enter untuk kirim)"
                 disabled={busy}
               />
-              <Button onClick={send} disabled={busy || !input.trim()}>
+              <Button className="rounded-xl bg-[#d62839] hover:bg-[#b91f30]" onClick={send} disabled={busy || !input.trim()}>
                 {busy ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
@@ -255,6 +280,7 @@ export default function PlaygroundPage() {
             </div>
           </CardContent>
         </Card>
+        </NeonGradientCard>
       </div>
     </div>
   );

@@ -38,14 +38,7 @@ export default async function AdminProxiesPage() {
           <CardTitle>Proxy Nodes</CardTitle>
         </CardHeader>
         <CardContent>
-          {rows.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              Belum ada proxy. Import minimal 1 proxy agar gateway dapat
-              meneruskan request.
-            </p>
-          ) : (
-            <ProxiesTable proxies={rows} />
-          )}
+          <ProxiesTable proxies={rows} />
         </CardContent>
       </Card>
     </div>

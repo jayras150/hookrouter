@@ -16,9 +16,13 @@ export default async function AdminUpstreamKeysPage() {
     id: k.id,
     provider: k.provider,
     label: k.label,
+    upstreamModel: k.upstreamModel,
     active: k.active,
     quotaLimit: k.quotaLimit == null ? null : String(k.quotaLimit),
     usedQuota: String(k.usedQuota),
+    rateLimitPerMinute: k.rateLimitPerMinute,
+    maxUsageUsdPerDay: k.maxUsageUsdPerDay == null ? null : Number(k.maxUsageUsdPerDay),
+    usageUsdToday: Number(k.usageUsdToday),
     failCount: k.failCount,
     lastFailedAt: k.lastFailedAt ? k.lastFailedAt.toISOString() : null,
   }));
@@ -28,7 +32,7 @@ export default async function AdminUpstreamKeysPage() {
       <div>
         <h1 className="text-2xl font-semibold">Upstream API Key Pool</h1>
         <p className="text-muted-foreground">
-          Multi-key untuk solar-mini-4 / solar-pro-4 dengan failover otomatis.
+          Multi-key dengan failover otomatis untuk menjaga ketersediaan layanan.
         </p>
       </div>
       <Card>
@@ -36,13 +40,7 @@ export default async function AdminUpstreamKeysPage() {
           <CardTitle>Upstream Keys</CardTitle>
         </CardHeader>
         <CardContent>
-          {rows.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              Belum ada upstream key. Tambahkan untuk mengaktifkan gateway.
-            </p>
-          ) : (
-            <UpstreamKeysTable keys={rows} />
-          )}
+          <UpstreamKeysTable keys={rows} />
         </CardContent>
       </Card>
     </div>

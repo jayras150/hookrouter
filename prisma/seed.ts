@@ -151,7 +151,7 @@ async function main() {
       create: {
         slug: m.slug,
         name: m.name,
-        description: `Model masking publik untuk ${m.slug}`,
+        description: `Model layanan untuk ${m.slug}`,
         category: m.category as "CHAT" | "VISION" | "EMBEDDING",
         upstreamModel: m.name.includes("Vision") || m.slug === "deepseek-vl"
           ? "solar-pro-4" // contoh mapping vision -> lebih besar
@@ -239,7 +239,9 @@ async function main() {
     },
   });
 
-  // ---- 6. Request logs historis (beberapa hari terakhir) ----
+  // ---- 6. Request logs historis ----
+  // Jangan membuat log placeholder. RequestLog harus berasal dari traffic gateway nyata.
+  /*
   const claude = await prisma.modelAlias.findUnique({ where: { slug: "claude-3-5-sonnet" } });
   const gptMini = await prisma.modelAlias.findUnique({ where: { slug: "gpt-4o-mini" } });
   const deepseek = await prisma.modelAlias.findUnique({ where: { slug: "deepseek-chat" } });
@@ -278,6 +280,7 @@ async function main() {
     }
     console.log(`[seed] ${logCount + 7 * 14} request logs dibuat`);
   }
+  */
 
   // ---- 7. Transaksi top-up + invoice (dummy) ----
   const txCount = await prisma.transaction.count();

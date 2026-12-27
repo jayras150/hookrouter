@@ -4,6 +4,7 @@ import type { Invoice } from "@/generated/prisma/client";
 export interface InvoiceWithRelations extends Invoice {
   transaction: {
     midtransOrderId: string | null;
+    xenditInvoiceId?: string | null;
     paymentMethod: string | null;
     createdAt: Date;
   };
@@ -95,8 +96,8 @@ export async function generateInvoicePdf(
   y -= 20;
 
   const desc =
-    invoice.transaction.midtransOrderId != null
-      ? `Top-up saldo — Order ${invoice.transaction.midtransOrderId}`
+    (invoice.transaction.xenditInvoiceId ?? invoice.transaction.midtransOrderId) != null
+      ? `Top-up saldo — Order ${invoice.transaction.xenditInvoiceId ?? invoice.transaction.midtransOrderId}`
       : "Top-up saldo HookRouter";
   page.drawText(desc, { x: margin, y, size: 11, font });
   page.drawText(formatIdr(Number(invoice.amount)), {

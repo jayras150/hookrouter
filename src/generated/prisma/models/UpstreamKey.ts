@@ -29,12 +29,18 @@ export type AggregateUpstreamKey = {
 export type UpstreamKeyAvgAggregateOutputType = {
   quotaLimit: number | null
   usedQuota: number | null
+  rateLimitPerMinute: number | null
+  maxUsageUsdPerDay: runtime.Decimal | null
+  usageUsdToday: runtime.Decimal | null
   failCount: number | null
 }
 
 export type UpstreamKeySumAggregateOutputType = {
   quotaLimit: bigint | null
   usedQuota: bigint | null
+  rateLimitPerMinute: number | null
+  maxUsageUsdPerDay: runtime.Decimal | null
+  usageUsdToday: runtime.Decimal | null
   failCount: number | null
 }
 
@@ -42,10 +48,15 @@ export type UpstreamKeyMinAggregateOutputType = {
   id: string | null
   provider: $Enums.UpstreamProvider | null
   label: string | null
+  upstreamModel: string | null
   encryptedKey: string | null
   active: boolean | null
   quotaLimit: bigint | null
   usedQuota: bigint | null
+  rateLimitPerMinute: number | null
+  maxUsageUsdPerDay: runtime.Decimal | null
+  usageUsdToday: runtime.Decimal | null
+  usageDayKey: string | null
   failCount: number | null
   lastFailedAt: Date | null
   createdAt: Date | null
@@ -56,10 +67,15 @@ export type UpstreamKeyMaxAggregateOutputType = {
   id: string | null
   provider: $Enums.UpstreamProvider | null
   label: string | null
+  upstreamModel: string | null
   encryptedKey: string | null
   active: boolean | null
   quotaLimit: bigint | null
   usedQuota: bigint | null
+  rateLimitPerMinute: number | null
+  maxUsageUsdPerDay: runtime.Decimal | null
+  usageUsdToday: runtime.Decimal | null
+  usageDayKey: string | null
   failCount: number | null
   lastFailedAt: Date | null
   createdAt: Date | null
@@ -70,10 +86,15 @@ export type UpstreamKeyCountAggregateOutputType = {
   id: number
   provider: number
   label: number
+  upstreamModel: number
   encryptedKey: number
   active: number
   quotaLimit: number
   usedQuota: number
+  rateLimitPerMinute: number
+  maxUsageUsdPerDay: number
+  usageUsdToday: number
+  usageDayKey: number
   failCount: number
   lastFailedAt: number
   createdAt: number
@@ -85,12 +106,18 @@ export type UpstreamKeyCountAggregateOutputType = {
 export type UpstreamKeyAvgAggregateInputType = {
   quotaLimit?: true
   usedQuota?: true
+  rateLimitPerMinute?: true
+  maxUsageUsdPerDay?: true
+  usageUsdToday?: true
   failCount?: true
 }
 
 export type UpstreamKeySumAggregateInputType = {
   quotaLimit?: true
   usedQuota?: true
+  rateLimitPerMinute?: true
+  maxUsageUsdPerDay?: true
+  usageUsdToday?: true
   failCount?: true
 }
 
@@ -98,10 +125,15 @@ export type UpstreamKeyMinAggregateInputType = {
   id?: true
   provider?: true
   label?: true
+  upstreamModel?: true
   encryptedKey?: true
   active?: true
   quotaLimit?: true
   usedQuota?: true
+  rateLimitPerMinute?: true
+  maxUsageUsdPerDay?: true
+  usageUsdToday?: true
+  usageDayKey?: true
   failCount?: true
   lastFailedAt?: true
   createdAt?: true
@@ -112,10 +144,15 @@ export type UpstreamKeyMaxAggregateInputType = {
   id?: true
   provider?: true
   label?: true
+  upstreamModel?: true
   encryptedKey?: true
   active?: true
   quotaLimit?: true
   usedQuota?: true
+  rateLimitPerMinute?: true
+  maxUsageUsdPerDay?: true
+  usageUsdToday?: true
+  usageDayKey?: true
   failCount?: true
   lastFailedAt?: true
   createdAt?: true
@@ -126,10 +163,15 @@ export type UpstreamKeyCountAggregateInputType = {
   id?: true
   provider?: true
   label?: true
+  upstreamModel?: true
   encryptedKey?: true
   active?: true
   quotaLimit?: true
   usedQuota?: true
+  rateLimitPerMinute?: true
+  maxUsageUsdPerDay?: true
+  usageUsdToday?: true
+  usageDayKey?: true
   failCount?: true
   lastFailedAt?: true
   createdAt?: true
@@ -227,10 +269,15 @@ export type UpstreamKeyGroupByOutputType = {
   id: string
   provider: $Enums.UpstreamProvider
   label: string | null
+  upstreamModel: string | null
   encryptedKey: string
   active: boolean
   quotaLimit: bigint | null
   usedQuota: bigint
+  rateLimitPerMinute: number | null
+  maxUsageUsdPerDay: runtime.Decimal | null
+  usageUsdToday: runtime.Decimal
+  usageDayKey: string | null
   failCount: number
   lastFailedAt: Date | null
   createdAt: Date
@@ -264,10 +311,15 @@ export type UpstreamKeyWhereInput = {
   id?: Prisma.StringFilter<"UpstreamKey"> | string
   provider?: Prisma.EnumUpstreamProviderFilter<"UpstreamKey"> | $Enums.UpstreamProvider
   label?: Prisma.StringNullableFilter<"UpstreamKey"> | string | null
+  upstreamModel?: Prisma.StringNullableFilter<"UpstreamKey"> | string | null
   encryptedKey?: Prisma.StringFilter<"UpstreamKey"> | string
   active?: Prisma.BoolFilter<"UpstreamKey"> | boolean
   quotaLimit?: Prisma.BigIntNullableFilter<"UpstreamKey"> | bigint | number | null
   usedQuota?: Prisma.BigIntFilter<"UpstreamKey"> | bigint | number
+  rateLimitPerMinute?: Prisma.IntNullableFilter<"UpstreamKey"> | number | null
+  maxUsageUsdPerDay?: Prisma.DecimalNullableFilter<"UpstreamKey"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  usageUsdToday?: Prisma.DecimalFilter<"UpstreamKey"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usageDayKey?: Prisma.StringNullableFilter<"UpstreamKey"> | string | null
   failCount?: Prisma.IntFilter<"UpstreamKey"> | number
   lastFailedAt?: Prisma.DateTimeNullableFilter<"UpstreamKey"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"UpstreamKey"> | Date | string
@@ -279,15 +331,21 @@ export type UpstreamKeyOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   provider?: Prisma.SortOrder
   label?: Prisma.SortOrderInput | Prisma.SortOrder
+  upstreamModel?: Prisma.SortOrderInput | Prisma.SortOrder
   encryptedKey?: Prisma.SortOrder
   active?: Prisma.SortOrder
   quotaLimit?: Prisma.SortOrderInput | Prisma.SortOrder
   usedQuota?: Prisma.SortOrder
+  rateLimitPerMinute?: Prisma.SortOrderInput | Prisma.SortOrder
+  maxUsageUsdPerDay?: Prisma.SortOrderInput | Prisma.SortOrder
+  usageUsdToday?: Prisma.SortOrder
+  usageDayKey?: Prisma.SortOrderInput | Prisma.SortOrder
   failCount?: Prisma.SortOrder
   lastFailedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   requestLogs?: Prisma.RequestLogOrderByRelationAggregateInput
+  _relevance?: Prisma.UpstreamKeyOrderByRelevanceInput
 }
 
 export type UpstreamKeyWhereUniqueInput = Prisma.AtLeast<{
@@ -297,10 +355,15 @@ export type UpstreamKeyWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.UpstreamKeyWhereInput | Prisma.UpstreamKeyWhereInput[]
   provider?: Prisma.EnumUpstreamProviderFilter<"UpstreamKey"> | $Enums.UpstreamProvider
   label?: Prisma.StringNullableFilter<"UpstreamKey"> | string | null
+  upstreamModel?: Prisma.StringNullableFilter<"UpstreamKey"> | string | null
   encryptedKey?: Prisma.StringFilter<"UpstreamKey"> | string
   active?: Prisma.BoolFilter<"UpstreamKey"> | boolean
   quotaLimit?: Prisma.BigIntNullableFilter<"UpstreamKey"> | bigint | number | null
   usedQuota?: Prisma.BigIntFilter<"UpstreamKey"> | bigint | number
+  rateLimitPerMinute?: Prisma.IntNullableFilter<"UpstreamKey"> | number | null
+  maxUsageUsdPerDay?: Prisma.DecimalNullableFilter<"UpstreamKey"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  usageUsdToday?: Prisma.DecimalFilter<"UpstreamKey"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usageDayKey?: Prisma.StringNullableFilter<"UpstreamKey"> | string | null
   failCount?: Prisma.IntFilter<"UpstreamKey"> | number
   lastFailedAt?: Prisma.DateTimeNullableFilter<"UpstreamKey"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"UpstreamKey"> | Date | string
@@ -312,10 +375,15 @@ export type UpstreamKeyOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   provider?: Prisma.SortOrder
   label?: Prisma.SortOrderInput | Prisma.SortOrder
+  upstreamModel?: Prisma.SortOrderInput | Prisma.SortOrder
   encryptedKey?: Prisma.SortOrder
   active?: Prisma.SortOrder
   quotaLimit?: Prisma.SortOrderInput | Prisma.SortOrder
   usedQuota?: Prisma.SortOrder
+  rateLimitPerMinute?: Prisma.SortOrderInput | Prisma.SortOrder
+  maxUsageUsdPerDay?: Prisma.SortOrderInput | Prisma.SortOrder
+  usageUsdToday?: Prisma.SortOrder
+  usageDayKey?: Prisma.SortOrderInput | Prisma.SortOrder
   failCount?: Prisma.SortOrder
   lastFailedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -334,10 +402,15 @@ export type UpstreamKeyScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"UpstreamKey"> | string
   provider?: Prisma.EnumUpstreamProviderWithAggregatesFilter<"UpstreamKey"> | $Enums.UpstreamProvider
   label?: Prisma.StringNullableWithAggregatesFilter<"UpstreamKey"> | string | null
+  upstreamModel?: Prisma.StringNullableWithAggregatesFilter<"UpstreamKey"> | string | null
   encryptedKey?: Prisma.StringWithAggregatesFilter<"UpstreamKey"> | string
   active?: Prisma.BoolWithAggregatesFilter<"UpstreamKey"> | boolean
   quotaLimit?: Prisma.BigIntNullableWithAggregatesFilter<"UpstreamKey"> | bigint | number | null
   usedQuota?: Prisma.BigIntWithAggregatesFilter<"UpstreamKey"> | bigint | number
+  rateLimitPerMinute?: Prisma.IntNullableWithAggregatesFilter<"UpstreamKey"> | number | null
+  maxUsageUsdPerDay?: Prisma.DecimalNullableWithAggregatesFilter<"UpstreamKey"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  usageUsdToday?: Prisma.DecimalWithAggregatesFilter<"UpstreamKey"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usageDayKey?: Prisma.StringNullableWithAggregatesFilter<"UpstreamKey"> | string | null
   failCount?: Prisma.IntWithAggregatesFilter<"UpstreamKey"> | number
   lastFailedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"UpstreamKey"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"UpstreamKey"> | Date | string
@@ -348,10 +421,15 @@ export type UpstreamKeyCreateInput = {
   id?: string
   provider: $Enums.UpstreamProvider
   label?: string | null
+  upstreamModel?: string | null
   encryptedKey: string
   active?: boolean
   quotaLimit?: bigint | number | null
   usedQuota?: bigint | number
+  rateLimitPerMinute?: number | null
+  maxUsageUsdPerDay?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  usageUsdToday?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usageDayKey?: string | null
   failCount?: number
   lastFailedAt?: Date | string | null
   createdAt?: Date | string
@@ -363,10 +441,15 @@ export type UpstreamKeyUncheckedCreateInput = {
   id?: string
   provider: $Enums.UpstreamProvider
   label?: string | null
+  upstreamModel?: string | null
   encryptedKey: string
   active?: boolean
   quotaLimit?: bigint | number | null
   usedQuota?: bigint | number
+  rateLimitPerMinute?: number | null
+  maxUsageUsdPerDay?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  usageUsdToday?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usageDayKey?: string | null
   failCount?: number
   lastFailedAt?: Date | string | null
   createdAt?: Date | string
@@ -378,10 +461,15 @@ export type UpstreamKeyUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.EnumUpstreamProviderFieldUpdateOperationsInput | $Enums.UpstreamProvider
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upstreamModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   encryptedKey?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   quotaLimit?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   usedQuota?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  rateLimitPerMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  maxUsageUsdPerDay?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  usageUsdToday?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usageDayKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastFailedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -393,10 +481,15 @@ export type UpstreamKeyUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.EnumUpstreamProviderFieldUpdateOperationsInput | $Enums.UpstreamProvider
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upstreamModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   encryptedKey?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   quotaLimit?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   usedQuota?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  rateLimitPerMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  maxUsageUsdPerDay?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  usageUsdToday?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usageDayKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastFailedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -408,10 +501,15 @@ export type UpstreamKeyCreateManyInput = {
   id?: string
   provider: $Enums.UpstreamProvider
   label?: string | null
+  upstreamModel?: string | null
   encryptedKey: string
   active?: boolean
   quotaLimit?: bigint | number | null
   usedQuota?: bigint | number
+  rateLimitPerMinute?: number | null
+  maxUsageUsdPerDay?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  usageUsdToday?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usageDayKey?: string | null
   failCount?: number
   lastFailedAt?: Date | string | null
   createdAt?: Date | string
@@ -422,10 +520,15 @@ export type UpstreamKeyUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.EnumUpstreamProviderFieldUpdateOperationsInput | $Enums.UpstreamProvider
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upstreamModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   encryptedKey?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   quotaLimit?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   usedQuota?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  rateLimitPerMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  maxUsageUsdPerDay?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  usageUsdToday?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usageDayKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastFailedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -436,24 +539,40 @@ export type UpstreamKeyUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.EnumUpstreamProviderFieldUpdateOperationsInput | $Enums.UpstreamProvider
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upstreamModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   encryptedKey?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   quotaLimit?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   usedQuota?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  rateLimitPerMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  maxUsageUsdPerDay?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  usageUsdToday?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usageDayKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastFailedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type UpstreamKeyOrderByRelevanceInput = {
+  fields: Prisma.UpstreamKeyOrderByRelevanceFieldEnum | Prisma.UpstreamKeyOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
+}
+
 export type UpstreamKeyCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   provider?: Prisma.SortOrder
   label?: Prisma.SortOrder
+  upstreamModel?: Prisma.SortOrder
   encryptedKey?: Prisma.SortOrder
   active?: Prisma.SortOrder
   quotaLimit?: Prisma.SortOrder
   usedQuota?: Prisma.SortOrder
+  rateLimitPerMinute?: Prisma.SortOrder
+  maxUsageUsdPerDay?: Prisma.SortOrder
+  usageUsdToday?: Prisma.SortOrder
+  usageDayKey?: Prisma.SortOrder
   failCount?: Prisma.SortOrder
   lastFailedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -463,6 +582,9 @@ export type UpstreamKeyCountOrderByAggregateInput = {
 export type UpstreamKeyAvgOrderByAggregateInput = {
   quotaLimit?: Prisma.SortOrder
   usedQuota?: Prisma.SortOrder
+  rateLimitPerMinute?: Prisma.SortOrder
+  maxUsageUsdPerDay?: Prisma.SortOrder
+  usageUsdToday?: Prisma.SortOrder
   failCount?: Prisma.SortOrder
 }
 
@@ -470,10 +592,15 @@ export type UpstreamKeyMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   provider?: Prisma.SortOrder
   label?: Prisma.SortOrder
+  upstreamModel?: Prisma.SortOrder
   encryptedKey?: Prisma.SortOrder
   active?: Prisma.SortOrder
   quotaLimit?: Prisma.SortOrder
   usedQuota?: Prisma.SortOrder
+  rateLimitPerMinute?: Prisma.SortOrder
+  maxUsageUsdPerDay?: Prisma.SortOrder
+  usageUsdToday?: Prisma.SortOrder
+  usageDayKey?: Prisma.SortOrder
   failCount?: Prisma.SortOrder
   lastFailedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -484,10 +611,15 @@ export type UpstreamKeyMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   provider?: Prisma.SortOrder
   label?: Prisma.SortOrder
+  upstreamModel?: Prisma.SortOrder
   encryptedKey?: Prisma.SortOrder
   active?: Prisma.SortOrder
   quotaLimit?: Prisma.SortOrder
   usedQuota?: Prisma.SortOrder
+  rateLimitPerMinute?: Prisma.SortOrder
+  maxUsageUsdPerDay?: Prisma.SortOrder
+  usageUsdToday?: Prisma.SortOrder
+  usageDayKey?: Prisma.SortOrder
   failCount?: Prisma.SortOrder
   lastFailedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -497,6 +629,9 @@ export type UpstreamKeyMinOrderByAggregateInput = {
 export type UpstreamKeySumOrderByAggregateInput = {
   quotaLimit?: Prisma.SortOrder
   usedQuota?: Prisma.SortOrder
+  rateLimitPerMinute?: Prisma.SortOrder
+  maxUsageUsdPerDay?: Prisma.SortOrder
+  usageUsdToday?: Prisma.SortOrder
   failCount?: Prisma.SortOrder
 }
 
@@ -545,10 +680,15 @@ export type UpstreamKeyCreateWithoutRequestLogsInput = {
   id?: string
   provider: $Enums.UpstreamProvider
   label?: string | null
+  upstreamModel?: string | null
   encryptedKey: string
   active?: boolean
   quotaLimit?: bigint | number | null
   usedQuota?: bigint | number
+  rateLimitPerMinute?: number | null
+  maxUsageUsdPerDay?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  usageUsdToday?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usageDayKey?: string | null
   failCount?: number
   lastFailedAt?: Date | string | null
   createdAt?: Date | string
@@ -559,10 +699,15 @@ export type UpstreamKeyUncheckedCreateWithoutRequestLogsInput = {
   id?: string
   provider: $Enums.UpstreamProvider
   label?: string | null
+  upstreamModel?: string | null
   encryptedKey: string
   active?: boolean
   quotaLimit?: bigint | number | null
   usedQuota?: bigint | number
+  rateLimitPerMinute?: number | null
+  maxUsageUsdPerDay?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  usageUsdToday?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  usageDayKey?: string | null
   failCount?: number
   lastFailedAt?: Date | string | null
   createdAt?: Date | string
@@ -589,10 +734,15 @@ export type UpstreamKeyUpdateWithoutRequestLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.EnumUpstreamProviderFieldUpdateOperationsInput | $Enums.UpstreamProvider
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upstreamModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   encryptedKey?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   quotaLimit?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   usedQuota?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  rateLimitPerMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  maxUsageUsdPerDay?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  usageUsdToday?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usageDayKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastFailedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -603,10 +753,15 @@ export type UpstreamKeyUncheckedUpdateWithoutRequestLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   provider?: Prisma.EnumUpstreamProviderFieldUpdateOperationsInput | $Enums.UpstreamProvider
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  upstreamModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   encryptedKey?: Prisma.StringFieldUpdateOperationsInput | string
   active?: Prisma.BoolFieldUpdateOperationsInput | boolean
   quotaLimit?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   usedQuota?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  rateLimitPerMinute?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  maxUsageUsdPerDay?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  usageUsdToday?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  usageDayKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   failCount?: Prisma.IntFieldUpdateOperationsInput | number
   lastFailedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -648,10 +803,15 @@ export type UpstreamKeySelect<ExtArgs extends runtime.Types.Extensions.InternalA
   id?: boolean
   provider?: boolean
   label?: boolean
+  upstreamModel?: boolean
   encryptedKey?: boolean
   active?: boolean
   quotaLimit?: boolean
   usedQuota?: boolean
+  rateLimitPerMinute?: boolean
+  maxUsageUsdPerDay?: boolean
+  usageUsdToday?: boolean
+  usageDayKey?: boolean
   failCount?: boolean
   lastFailedAt?: boolean
   createdAt?: boolean
@@ -660,55 +820,32 @@ export type UpstreamKeySelect<ExtArgs extends runtime.Types.Extensions.InternalA
   _count?: boolean | Prisma.UpstreamKeyCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["upstreamKey"]>
 
-export type UpstreamKeySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  provider?: boolean
-  label?: boolean
-  encryptedKey?: boolean
-  active?: boolean
-  quotaLimit?: boolean
-  usedQuota?: boolean
-  failCount?: boolean
-  lastFailedAt?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-}, ExtArgs["result"]["upstreamKey"]>
 
-export type UpstreamKeySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  provider?: boolean
-  label?: boolean
-  encryptedKey?: boolean
-  active?: boolean
-  quotaLimit?: boolean
-  usedQuota?: boolean
-  failCount?: boolean
-  lastFailedAt?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-}, ExtArgs["result"]["upstreamKey"]>
 
 export type UpstreamKeySelectScalar = {
   id?: boolean
   provider?: boolean
   label?: boolean
+  upstreamModel?: boolean
   encryptedKey?: boolean
   active?: boolean
   quotaLimit?: boolean
   usedQuota?: boolean
+  rateLimitPerMinute?: boolean
+  maxUsageUsdPerDay?: boolean
+  usageUsdToday?: boolean
+  usageDayKey?: boolean
   failCount?: boolean
   lastFailedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UpstreamKeyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "provider" | "label" | "encryptedKey" | "active" | "quotaLimit" | "usedQuota" | "failCount" | "lastFailedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["upstreamKey"]>
+export type UpstreamKeyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "provider" | "label" | "upstreamModel" | "encryptedKey" | "active" | "quotaLimit" | "usedQuota" | "rateLimitPerMinute" | "maxUsageUsdPerDay" | "usageUsdToday" | "usageDayKey" | "failCount" | "lastFailedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["upstreamKey"]>
 export type UpstreamKeyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   requestLogs?: boolean | Prisma.UpstreamKey$requestLogsArgs<ExtArgs>
   _count?: boolean | Prisma.UpstreamKeyCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type UpstreamKeyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type UpstreamKeyIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $UpstreamKeyPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "UpstreamKey"
@@ -719,10 +856,15 @@ export type $UpstreamKeyPayload<ExtArgs extends runtime.Types.Extensions.Interna
     id: string
     provider: $Enums.UpstreamProvider
     label: string | null
+    upstreamModel: string | null
     encryptedKey: string
     active: boolean
     quotaLimit: bigint | null
     usedQuota: bigint
+    rateLimitPerMinute: number | null
+    maxUsageUsdPerDay: runtime.Decimal | null
+    usageUsdToday: runtime.Decimal
+    usageDayKey: string | null
     failCount: number
     lastFailedAt: Date | null
     createdAt: Date
@@ -845,30 +987,6 @@ export interface UpstreamKeyDelegate<ExtArgs extends runtime.Types.Extensions.In
   createMany<T extends UpstreamKeyCreateManyArgs>(args?: Prisma.SelectSubset<T, UpstreamKeyCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many UpstreamKeys and returns the data saved in the database.
-   * @param {UpstreamKeyCreateManyAndReturnArgs} args - Arguments to create many UpstreamKeys.
-   * @example
-   * // Create many UpstreamKeys
-   * const upstreamKey = await prisma.upstreamKey.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many UpstreamKeys and only return the `id`
-   * const upstreamKeyWithIdOnly = await prisma.upstreamKey.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends UpstreamKeyCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, UpstreamKeyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UpstreamKeyPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a UpstreamKey.
    * @param {UpstreamKeyDeleteArgs} args - Arguments to delete one UpstreamKey.
    * @example
@@ -931,36 +1049,6 @@ export interface UpstreamKeyDelegate<ExtArgs extends runtime.Types.Extensions.In
    * 
    */
   updateMany<T extends UpstreamKeyUpdateManyArgs>(args: Prisma.SelectSubset<T, UpstreamKeyUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more UpstreamKeys and returns the data updated in the database.
-   * @param {UpstreamKeyUpdateManyAndReturnArgs} args - Arguments to update many UpstreamKeys.
-   * @example
-   * // Update many UpstreamKeys
-   * const upstreamKey = await prisma.upstreamKey.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more UpstreamKeys and only return the `id`
-   * const upstreamKeyWithIdOnly = await prisma.upstreamKey.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends UpstreamKeyUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, UpstreamKeyUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UpstreamKeyPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one UpstreamKey.
@@ -1154,10 +1242,15 @@ export interface UpstreamKeyFieldRefs {
   readonly id: Prisma.FieldRef<"UpstreamKey", 'String'>
   readonly provider: Prisma.FieldRef<"UpstreamKey", 'UpstreamProvider'>
   readonly label: Prisma.FieldRef<"UpstreamKey", 'String'>
+  readonly upstreamModel: Prisma.FieldRef<"UpstreamKey", 'String'>
   readonly encryptedKey: Prisma.FieldRef<"UpstreamKey", 'String'>
   readonly active: Prisma.FieldRef<"UpstreamKey", 'Boolean'>
   readonly quotaLimit: Prisma.FieldRef<"UpstreamKey", 'BigInt'>
   readonly usedQuota: Prisma.FieldRef<"UpstreamKey", 'BigInt'>
+  readonly rateLimitPerMinute: Prisma.FieldRef<"UpstreamKey", 'Int'>
+  readonly maxUsageUsdPerDay: Prisma.FieldRef<"UpstreamKey", 'Decimal'>
+  readonly usageUsdToday: Prisma.FieldRef<"UpstreamKey", 'Decimal'>
+  readonly usageDayKey: Prisma.FieldRef<"UpstreamKey", 'String'>
   readonly failCount: Prisma.FieldRef<"UpstreamKey", 'Int'>
   readonly lastFailedAt: Prisma.FieldRef<"UpstreamKey", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"UpstreamKey", 'DateTime'>
@@ -1395,25 +1488,6 @@ export type UpstreamKeyCreateManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
- * UpstreamKey createManyAndReturn
- */
-export type UpstreamKeyCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the UpstreamKey
-   */
-  select?: Prisma.UpstreamKeySelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the UpstreamKey
-   */
-  omit?: Prisma.UpstreamKeyOmit<ExtArgs> | null
-  /**
-   * The data used to create many UpstreamKeys.
-   */
-  data: Prisma.UpstreamKeyCreateManyInput | Prisma.UpstreamKeyCreateManyInput[]
-  skipDuplicates?: boolean
-}
-
-/**
  * UpstreamKey update
  */
 export type UpstreamKeyUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1443,32 +1517,6 @@ export type UpstreamKeyUpdateArgs<ExtArgs extends runtime.Types.Extensions.Inter
  * UpstreamKey updateMany
  */
 export type UpstreamKeyUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * The data used to update UpstreamKeys.
-   */
-  data: Prisma.XOR<Prisma.UpstreamKeyUpdateManyMutationInput, Prisma.UpstreamKeyUncheckedUpdateManyInput>
-  /**
-   * Filter which UpstreamKeys to update
-   */
-  where?: Prisma.UpstreamKeyWhereInput
-  /**
-   * Limit how many UpstreamKeys to update.
-   */
-  limit?: number
-}
-
-/**
- * UpstreamKey updateManyAndReturn
- */
-export type UpstreamKeyUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the UpstreamKey
-   */
-  select?: Prisma.UpstreamKeySelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the UpstreamKey
-   */
-  omit?: Prisma.UpstreamKeyOmit<ExtArgs> | null
   /**
    * The data used to update UpstreamKeys.
    */

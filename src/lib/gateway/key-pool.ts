@@ -9,10 +9,23 @@ export interface UpstreamKeyConfig {
   apiKey: string;
   provider: UpstreamProviderName;
   label: string | null;
+  upstreamModel: string | null;
+  rateLimitPerMinute: number | null;
+  maxUsageUsdPerDay: number | null;
+  usageUsdToday: number;
 }
 
 const FAILURE_SKIP_THRESHOLD = 3;
 const SKIP_WINDOW_MS = 60_000;
+const usageWindow = new Map<string, { minute: number; count: number }>();
+
+function dayKey() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function usdToIdr() {
+  return Number(process.env.USD_TO_IDR_RATE ?? 16000);
+}
 
 /**
  * Key pool per provider dengan:
@@ -31,10 +44,11 @@ class UpstreamKeyPool {
 
   /** Ambil semua key aktif yang tidak sedang dalam cooldown kegagalan. */
   async eligible(
-    provider: UpstreamProviderName
+    provider: UpstreamProviderName,
+    upstreamModel?: string
   ): Promise<UpstreamKeyConfig[]> {
     const rows = await prisma.upstreamKey.findMany({
-      where: { active: true, provider },
+      where: { active: true, provider, ...(upstreamModel ? { OR: [{ upstreamModel }, { upstreamModel: null }] } : {}) },
       orderBy: { createdAt: "asc" },
     });
     const now = Date.now();
@@ -55,16 +69,53 @@ class UpstreamKeyPool {
         apiKey: decrypted,
         provider: r.provider,
         label: r.label,
+        upstreamModel: r.upstreamModel,
+        rateLimitPerMinute: r.rateLimitPerMinute,
+        maxUsageUsdPerDay: r.maxUsageUsdPerDay == null ? null : Number(r.maxUsageUsdPerDay),
+        usageUsdToday: Number(r.usageUsdToday),
       });
     }
     return out;
   }
 
+  async canUse(id: string, estimatedCostIdr = 0): Promise<boolean> {
+    const row = await prisma.upstreamKey.findUnique({ where: { id } });
+    if (!row || !row.active) return false;
+    const today = dayKey();
+    let usage = Number(row.usageUsdToday);
+    if (row.usageDayKey !== today) {
+      usage = 0;
+      await prisma.upstreamKey.update({ where: { id }, data: { usageDayKey: today, usageUsdToday: 0 } }).catch(() => {});
+    }
+    if (row.maxUsageUsdPerDay != null && usage + estimatedCostIdr / usdToIdr() > Number(row.maxUsageUsdPerDay)) return false;
+    if (row.rateLimitPerMinute != null) {
+      const minute = Math.floor(Date.now() / 60000);
+      const current = usageWindow.get(id);
+      if (current?.minute === minute && current.count >= row.rateLimitPerMinute) return false;
+    }
+    return true;
+  }
+
+  async recordUsage(id: string, costIdr: number) {
+    const minute = Math.floor(Date.now() / 60000);
+    const current = usageWindow.get(id);
+    usageWindow.set(id, { minute, count: current?.minute === minute ? current.count + 1 : 1 });
+    const today = dayKey();
+    await prisma.upstreamKey.update({
+      where: { id },
+      data: {
+        usageDayKey: today,
+        usageUsdToday: { increment: costIdr / usdToIdr() },
+      },
+    }).catch(() => {});
+  }
+
   /** Pilih key berikutnya secara round-robin; null bila tidak ada yang layak. */
   async pick(
-    provider: UpstreamProviderName
+    provider: UpstreamProviderName,
+    upstreamModel?: string
   ): Promise<UpstreamKeyConfig | null> {
-    const eligible = await this.eligible(provider);
+    const eligible = await this.eligible(provider, upstreamModel);
     if (eligible.length === 0) return null;
     const idx = this.pointer[provider] % eligible.length;
     this.pointer[provider] = (this.pointer[provider] + 1) % eligible.length;
@@ -134,14 +185,19 @@ export { FAILURE_SKIP_THRESHOLD, SKIP_WINDOW_MS, GatewayError };
  */
 export async function withKeyFailover<T>(
   provider: UpstreamProviderName,
-  attempt: (key: UpstreamKeyConfig) => Promise<T>
+  attempt: (key: UpstreamKeyConfig) => Promise<T>,
+  upstreamModel?: string
 ): Promise<T> {
   const seen = new Set<string>();
   let lastError: unknown = null;
 
   for (let i = 0; i < 24; i++) {
-    const key = await upstreamKeyPool.pick(provider);
+    const key = await upstreamKeyPool.pick(provider, upstreamModel);
     if (!key || seen.has(key.id)) break;
+    if (!(await upstreamKeyPool.canUse(key.id))) {
+      seen.add(key.id);
+      continue;
+    }
     seen.add(key.id);
     try {
       const result = await attempt(key);

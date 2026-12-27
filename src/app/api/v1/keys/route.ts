@@ -24,7 +24,7 @@ export async function GET() {
       lastUsedAt: k.lastUsedAt,
       budgetLimit: k.budgetLimit == null ? null : Number(k.budgetLimit),
       budgetUsed: Number(k.budgetUsed),
-      ipWhitelist: k.ipWhitelist,
+      ipWhitelist: Array.isArray(k.ipWhitelist) ? (k.ipWhitelist as string[]) : [],
       revoked: k.revokedAt != null,
     })),
   });

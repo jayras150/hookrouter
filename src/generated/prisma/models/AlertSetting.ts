@@ -248,6 +248,7 @@ export type AlertSettingOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  _relevance?: Prisma.AlertSettingOrderByRelevanceInput
 }
 
 export type AlertSettingWhereUniqueInput = Prisma.AtLeast<{
@@ -364,6 +365,12 @@ export type AlertSettingUncheckedUpdateManyInput = {
 export type AlertSettingNullableScalarRelationFilter = {
   is?: Prisma.AlertSettingWhereInput | null
   isNot?: Prisma.AlertSettingWhereInput | null
+}
+
+export type AlertSettingOrderByRelevanceInput = {
+  fields: Prisma.AlertSettingOrderByRelevanceFieldEnum | Prisma.AlertSettingOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type AlertSettingCountOrderByAggregateInput = {
@@ -503,27 +510,7 @@ export type AlertSettingSelect<ExtArgs extends runtime.Types.Extensions.Internal
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["alertSetting"]>
 
-export type AlertSettingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  userId?: boolean
-  lowBalanceThreshold?: boolean
-  usagePercentThreshold?: boolean
-  alertEmailEnabled?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["alertSetting"]>
 
-export type AlertSettingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  userId?: boolean
-  lowBalanceThreshold?: boolean
-  usagePercentThreshold?: boolean
-  alertEmailEnabled?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["alertSetting"]>
 
 export type AlertSettingSelectScalar = {
   id?: boolean
@@ -537,12 +524,6 @@ export type AlertSettingSelectScalar = {
 
 export type AlertSettingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "lowBalanceThreshold" | "usagePercentThreshold" | "alertEmailEnabled" | "createdAt" | "updatedAt", ExtArgs["result"]["alertSetting"]>
 export type AlertSettingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}
-export type AlertSettingIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}
-export type AlertSettingIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
@@ -677,30 +658,6 @@ export interface AlertSettingDelegate<ExtArgs extends runtime.Types.Extensions.I
   createMany<T extends AlertSettingCreateManyArgs>(args?: Prisma.SelectSubset<T, AlertSettingCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many AlertSettings and returns the data saved in the database.
-   * @param {AlertSettingCreateManyAndReturnArgs} args - Arguments to create many AlertSettings.
-   * @example
-   * // Create many AlertSettings
-   * const alertSetting = await prisma.alertSetting.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many AlertSettings and only return the `id`
-   * const alertSettingWithIdOnly = await prisma.alertSetting.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends AlertSettingCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, AlertSettingCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AlertSettingPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a AlertSetting.
    * @param {AlertSettingDeleteArgs} args - Arguments to delete one AlertSetting.
    * @example
@@ -763,36 +720,6 @@ export interface AlertSettingDelegate<ExtArgs extends runtime.Types.Extensions.I
    * 
    */
   updateMany<T extends AlertSettingUpdateManyArgs>(args: Prisma.SelectSubset<T, AlertSettingUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more AlertSettings and returns the data updated in the database.
-   * @param {AlertSettingUpdateManyAndReturnArgs} args - Arguments to update many AlertSettings.
-   * @example
-   * // Update many AlertSettings
-   * const alertSetting = await prisma.alertSetting.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more AlertSettings and only return the `id`
-   * const alertSettingWithIdOnly = await prisma.alertSetting.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends AlertSettingUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, AlertSettingUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AlertSettingPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one AlertSetting.
@@ -1223,29 +1150,6 @@ export type AlertSettingCreateManyArgs<ExtArgs extends runtime.Types.Extensions.
 }
 
 /**
- * AlertSetting createManyAndReturn
- */
-export type AlertSettingCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the AlertSetting
-   */
-  select?: Prisma.AlertSettingSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the AlertSetting
-   */
-  omit?: Prisma.AlertSettingOmit<ExtArgs> | null
-  /**
-   * The data used to create many AlertSettings.
-   */
-  data: Prisma.AlertSettingCreateManyInput | Prisma.AlertSettingCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AlertSettingIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * AlertSetting update
  */
 export type AlertSettingUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1287,36 +1191,6 @@ export type AlertSettingUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Limit how many AlertSettings to update.
    */
   limit?: number
-}
-
-/**
- * AlertSetting updateManyAndReturn
- */
-export type AlertSettingUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the AlertSetting
-   */
-  select?: Prisma.AlertSettingSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the AlertSetting
-   */
-  omit?: Prisma.AlertSettingOmit<ExtArgs> | null
-  /**
-   * The data used to update AlertSettings.
-   */
-  data: Prisma.XOR<Prisma.AlertSettingUpdateManyMutationInput, Prisma.AlertSettingUncheckedUpdateManyInput>
-  /**
-   * Filter which AlertSettings to update
-   */
-  where?: Prisma.AlertSettingWhereInput
-  /**
-   * Limit how many AlertSettings to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AlertSettingIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

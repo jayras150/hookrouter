@@ -50,6 +50,16 @@ path.join(process.cwd(), "src/generated/prisma/query_engine-windows.dll.node")
  */
 export type User = Prisma.UserModel
 /**
+ * Model ModelPricingConfig
+ * 
+ */
+export type ModelPricingConfig = Prisma.ModelPricingConfigModel
+/**
+ * Model AppSettings
+ * 
+ */
+export type AppSettings = Prisma.AppSettingsModel
+/**
  * Model ApiKey
  * 
  */
@@ -79,6 +89,11 @@ export type RequestLog = Prisma.RequestLogModel
  * 
  */
 export type Transaction = Prisma.TransactionModel
+/**
+ * Model CreditPlan
+ * 
+ */
+export type CreditPlan = Prisma.CreditPlanModel
 /**
  * Model WebhookEvent
  * 

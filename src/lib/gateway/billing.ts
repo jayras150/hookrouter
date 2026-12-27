@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { GatewayError } from "./types";
 import { rateLimiter } from "./rate-limit";
 import type { ModelConfig } from "./registry";
+import { calculateTokenCost, getPricingConfig } from "@/lib/token-multiplier";
 
 export interface HoldResult {
   holdAmount: number;
@@ -59,11 +60,8 @@ export async function holdBalance(input: {
   stream: boolean;
   clientIp: string | null;
 }): Promise<HoldResult> {
-  const est = estimateCostIdr(
-    input.estimatedPromptTokens,
-    input.estimatedMaxOutputTokens,
-    input.model
-  );
+  const pricing = await getPricingConfig(input.model.id);
+  const est = calculateTokenCost({ modelId: input.model.id, promptTokens: input.estimatedPromptTokens, completionTokens: input.estimatedMaxOutputTokens }, pricing).finalCostIdr;
   // Hold = estimasi (bisa 0 untuk model gratis? tetap hold 1 sen simbolik bila 0)
   const holdAmount = est > 0 ? est : 0.01;
 
@@ -93,6 +91,15 @@ export async function holdBalance(input: {
           throw new GatewayError("USER_SUSPENDED", "Akun tidak aktif.", 403);
         }
 
+        const userRpm = user.rpmLimit ?? input.model.rpm;
+        const userTpm = user.tpmLimit;
+        const userRl = rateLimiter.consume(`user-rpm:${input.userId}`, 1, userRpm, userRpm / 60);
+        if (userRl.limited) throw new GatewayError("USER_RATE_LIMIT_EXCEEDED", `Batas RPM user terlewati. Coba lagi dalam ${userRl.retryAfterSeconds} detik.`, 429);
+        if (userTpm != null) {
+          const tokenRl = rateLimiter.consume(`user-tpm:${input.userId}`, input.estimatedPromptTokens, userTpm, userTpm / 60);
+          if (tokenRl.limited) throw new GatewayError("USER_TOKEN_LIMIT_EXCEEDED", `Batas TPM user terlewati. Coba lagi dalam ${tokenRl.retryAfterSeconds} detik.`, 429);
+        }
+
         // 3) Cek key budget.
         const key = await tx.apiKey.findUnique({
           where: { id: input.apiKeyId },
@@ -113,14 +120,17 @@ export async function holdBalance(input: {
         }
 
         // 4) HOLD saldo: update atomik hanya jika balance >= hold.
-        const held = await tx.$executeRaw`
-          UPDATE "User"
-          SET balance = balance - ${holdAmount}
-          WHERE id = ${input.userId}
-            AND status = 'ACTIVE'
-            AND balance >= ${holdAmount}
-        `;
-        if (held === 0) {
+        const held = await tx.user.updateMany({
+          where: {
+            id: input.userId,
+            status: "ACTIVE",
+            balance: { gte: holdAmount },
+          },
+          data: {
+            balance: { decrement: holdAmount },
+          },
+        });
+        if (held.count === 0) {
           throw new GatewayError(
             "INSUFFICIENT_BALANCE",
             "Saldo tidak mencukupi untuk melakukan request ini.",
@@ -158,17 +168,16 @@ export async function reconcile(input: {
   statusCode: number;
   promptTokens: number;
   completionTokens: number;
+  cachedTokens?: number;
   latencyMs: number | null;
   errorCode?: string;
   errorMessage?: string;
   upstreamKeyId?: string | null;
   proxyId?: string | null;
 }): Promise<void> {
-  const cost = estimateCostIdr(
-    input.promptTokens,
-    input.completionTokens,
-    input.model
-  );
+  const pricing = await getPricingConfig(input.model.id);
+  const calculated = calculateTokenCost({ modelId: input.model.id, promptTokens: input.promptTokens, completionTokens: input.completionTokens, cachedTokens: input.cachedTokens }, pricing);
+  const cost = calculated.finalCostIdr;
   const refund = Math.max(0, input.holdAmount - cost);
   const charge = Math.min(input.holdAmount, cost);
 
@@ -213,9 +222,16 @@ export async function reconcile(input: {
           stream: input.stream,
           promptTokens: input.promptTokens,
           completionTokens: input.completionTokens,
+          cachedTokens: input.cachedTokens ?? 0,
+          billableTokens: calculated.billableTokens,
           latencyMs: input.latencyMs,
           statusCode: input.statusCode,
           costIdr: charge,
+          finalCostIdr: calculated.finalCostIdr,
+          appliedInputMultiplier: calculated.appliedMultipliers.input,
+          appliedOutputMultiplier: calculated.appliedMultipliers.output,
+          appliedCachedMultiplier: calculated.appliedMultipliers.cached,
+          usdToIdrRateUsed: calculated.usdToIdrRateUsed,
           upstreamKeyId: input.upstreamKeyId,
           proxyId: input.proxyId,
           errorCode: input.errorCode,

@@ -1,9 +1,19 @@
 "use client";
 
+import * as React from "react";
 import { cn } from "@/lib/utils";
 import type { CSSProperties } from "react";
 
-export function ShimmerButton({
+export interface ShimmerButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  className?: string;
+  shimmerColor?: string;
+  shimmerSize?: string;
+  borderRadius?: string;
+  shimmerDuration?: string;
+  background?: string;
+}
+
+export const ShimmerButton = React.forwardRef<HTMLButtonElement, ShimmerButtonProps>(function ShimmerButton({
   className,
   shimmerColor = "#ffffff",
   shimmerSize = "0.05em",
@@ -11,17 +21,12 @@ export function ShimmerButton({
   shimmerDuration = "3s",
   background = "rgba(0, 0, 0, 1)",
   children,
-}: {
-  className?: string;
-  shimmerColor?: string;
-  shimmerSize?: string;
-  borderRadius?: string;
-  shimmerDuration?: string;
-  background?: string;
-  children: React.ReactNode;
-}) {
+  ...props
+}, ref) {
   return (
     <button
+      ref={ref}
+      {...props}
       style={
         {
           "--shimmer-color": shimmerColor,
@@ -66,4 +71,5 @@ export function ShimmerButton({
       `}</style>
     </button>
   );
-}
+});
+ShimmerButton.displayName = "ShimmerButton";

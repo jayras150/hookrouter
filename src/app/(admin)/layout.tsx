@@ -2,15 +2,7 @@ import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/auth";
 import { AppShell } from "@/components/layout/app-shell";
 import { prisma } from "@/lib/prisma";
-import {
-  Users,
-  Boxes,
-  KeyRound,
-  Globe,
-  BarChart3,
-  ScrollText,
-  LayoutDashboard,
-} from "lucide-react";
+import type { SidebarNavItem } from "@/components/layout/sidebar";
 
 export default async function AdminLayout({
   children,
@@ -22,14 +14,15 @@ export default async function AdminLayout({
 
   const dbUser = await prisma.user.findUnique({ where: { id: admin.userId } });
 
-  const navItems = [
-    { href: "/admin", label: "Ringkasan", icon: LayoutDashboard },
-    { href: "/admin/users", label: "User Management", icon: Users },
-    { href: "/admin/models", label: "Model Masking", icon: Boxes },
-    { href: "/admin/upstream-keys", label: "Upstream Keys", icon: KeyRound },
-    { href: "/admin/proxies", label: "Proxy Pool", icon: Globe },
-    { href: "/admin/analytics", label: "Analytics", icon: BarChart3 },
-    { href: "/admin/logs", label: "Request Logs", icon: ScrollText },
+  const navItems: SidebarNavItem[] = [
+    { href: "/admin", label: "Ringkasan", icon: "layout-dashboard" },
+    { href: "/admin/users", label: "User Management", icon: "users" },
+    { href: "/admin/models", label: "Katalog Model", icon: "boxes" },
+    { href: "/admin/upstream-keys", label: "Upstream Keys", icon: "key-round" },
+    { href: "/admin/proxies", label: "Proxy Pool", icon: "globe" },
+    { href: "/admin/analytics", label: "Analytics", icon: "bar-chart-3" },
+    { href: "/admin/logs", label: "Request Logs", icon: "scroll-text" },
+    { href: "/admin/credit-plans", label: "Credit Plans", icon: "credit-card" },
   ];
 
   return (

@@ -28,10 +28,14 @@ export type AggregateUser = {
 
 export type UserAvgAggregateOutputType = {
   balance: runtime.Decimal | null
+  rpmLimit: number | null
+  tpmLimit: number | null
 }
 
 export type UserSumAggregateOutputType = {
   balance: runtime.Decimal | null
+  rpmLimit: number | null
+  tpmLimit: number | null
 }
 
 export type UserMinAggregateOutputType = {
@@ -44,6 +48,8 @@ export type UserMinAggregateOutputType = {
   status: $Enums.UserStatus | null
   balance: runtime.Decimal | null
   autoRecharge: boolean | null
+  rpmLimit: number | null
+  tpmLimit: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -58,6 +64,8 @@ export type UserMaxAggregateOutputType = {
   status: $Enums.UserStatus | null
   balance: runtime.Decimal | null
   autoRecharge: boolean | null
+  rpmLimit: number | null
+  tpmLimit: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -72,6 +80,8 @@ export type UserCountAggregateOutputType = {
   status: number
   balance: number
   autoRecharge: number
+  rpmLimit: number
+  tpmLimit: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -80,10 +90,14 @@ export type UserCountAggregateOutputType = {
 
 export type UserAvgAggregateInputType = {
   balance?: true
+  rpmLimit?: true
+  tpmLimit?: true
 }
 
 export type UserSumAggregateInputType = {
   balance?: true
+  rpmLimit?: true
+  tpmLimit?: true
 }
 
 export type UserMinAggregateInputType = {
@@ -96,6 +110,8 @@ export type UserMinAggregateInputType = {
   status?: true
   balance?: true
   autoRecharge?: true
+  rpmLimit?: true
+  tpmLimit?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -110,6 +126,8 @@ export type UserMaxAggregateInputType = {
   status?: true
   balance?: true
   autoRecharge?: true
+  rpmLimit?: true
+  tpmLimit?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -124,6 +142,8 @@ export type UserCountAggregateInputType = {
   status?: true
   balance?: true
   autoRecharge?: true
+  rpmLimit?: true
+  tpmLimit?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -225,6 +245,8 @@ export type UserGroupByOutputType = {
   status: $Enums.UserStatus
   balance: runtime.Decimal
   autoRecharge: boolean
+  rpmLimit: number | null
+  tpmLimit: number | null
   createdAt: Date
   updatedAt: Date
   _count: UserCountAggregateOutputType | null
@@ -262,6 +284,8 @@ export type UserWhereInput = {
   status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
   balance?: Prisma.DecimalFilter<"User"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFilter<"User"> | boolean
+  rpmLimit?: Prisma.IntNullableFilter<"User"> | number | null
+  tpmLimit?: Prisma.IntNullableFilter<"User"> | number | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   apiKeys?: Prisma.ApiKeyListRelationFilter
@@ -282,6 +306,8 @@ export type UserOrderByWithRelationInput = {
   status?: Prisma.SortOrder
   balance?: Prisma.SortOrder
   autoRecharge?: Prisma.SortOrder
+  rpmLimit?: Prisma.SortOrderInput | Prisma.SortOrder
+  tpmLimit?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   apiKeys?: Prisma.ApiKeyOrderByRelationAggregateInput
@@ -290,6 +316,7 @@ export type UserOrderByWithRelationInput = {
   invoices?: Prisma.InvoiceOrderByRelationAggregateInput
   alertSetting?: Prisma.AlertSettingOrderByWithRelationInput
   notifications?: Prisma.NotificationOrderByRelationAggregateInput
+  _relevance?: Prisma.UserOrderByRelevanceInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -305,6 +332,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
   balance?: Prisma.DecimalFilter<"User"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFilter<"User"> | boolean
+  rpmLimit?: Prisma.IntNullableFilter<"User"> | number | null
+  tpmLimit?: Prisma.IntNullableFilter<"User"> | number | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   apiKeys?: Prisma.ApiKeyListRelationFilter
@@ -325,6 +354,8 @@ export type UserOrderByWithAggregationInput = {
   status?: Prisma.SortOrder
   balance?: Prisma.SortOrder
   autoRecharge?: Prisma.SortOrder
+  rpmLimit?: Prisma.SortOrderInput | Prisma.SortOrder
+  tpmLimit?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -347,6 +378,8 @@ export type UserScalarWhereWithAggregatesInput = {
   status?: Prisma.EnumUserStatusWithAggregatesFilter<"User"> | $Enums.UserStatus
   balance?: Prisma.DecimalWithAggregatesFilter<"User"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  rpmLimit?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null
+  tpmLimit?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
@@ -361,6 +394,8 @@ export type UserCreateInput = {
   status?: $Enums.UserStatus
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
+  rpmLimit?: number | null
+  tpmLimit?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutUserInput
@@ -381,6 +416,8 @@ export type UserUncheckedCreateInput = {
   status?: $Enums.UserStatus
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
+  rpmLimit?: number | null
+  tpmLimit?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutUserInput
@@ -401,6 +438,8 @@ export type UserUpdateInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutUserNestedInput
@@ -421,6 +460,8 @@ export type UserUncheckedUpdateInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -441,6 +482,8 @@ export type UserCreateManyInput = {
   status?: $Enums.UserStatus
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
+  rpmLimit?: number | null
+  tpmLimit?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -455,6 +498,8 @@ export type UserUpdateManyMutationInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -469,8 +514,16 @@ export type UserUncheckedUpdateManyInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type UserOrderByRelevanceInput = {
+  fields: Prisma.UserOrderByRelevanceFieldEnum | Prisma.UserOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -483,12 +536,16 @@ export type UserCountOrderByAggregateInput = {
   status?: Prisma.SortOrder
   balance?: Prisma.SortOrder
   autoRecharge?: Prisma.SortOrder
+  rpmLimit?: Prisma.SortOrder
+  tpmLimit?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type UserAvgOrderByAggregateInput = {
   balance?: Prisma.SortOrder
+  rpmLimit?: Prisma.SortOrder
+  tpmLimit?: Prisma.SortOrder
 }
 
 export type UserMaxOrderByAggregateInput = {
@@ -501,6 +558,8 @@ export type UserMaxOrderByAggregateInput = {
   status?: Prisma.SortOrder
   balance?: Prisma.SortOrder
   autoRecharge?: Prisma.SortOrder
+  rpmLimit?: Prisma.SortOrder
+  tpmLimit?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -515,12 +574,16 @@ export type UserMinOrderByAggregateInput = {
   status?: Prisma.SortOrder
   balance?: Prisma.SortOrder
   autoRecharge?: Prisma.SortOrder
+  rpmLimit?: Prisma.SortOrder
+  tpmLimit?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type UserSumOrderByAggregateInput = {
   balance?: Prisma.SortOrder
+  rpmLimit?: Prisma.SortOrder
+  tpmLimit?: Prisma.SortOrder
 }
 
 export type UserScalarRelationFilter = {
@@ -554,6 +617,14 @@ export type DecimalFieldUpdateOperationsInput = {
 
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -654,6 +725,8 @@ export type UserCreateWithoutApiKeysInput = {
   status?: $Enums.UserStatus
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
+  rpmLimit?: number | null
+  tpmLimit?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   requestLogs?: Prisma.RequestLogCreateNestedManyWithoutUserInput
@@ -673,6 +746,8 @@ export type UserUncheckedCreateWithoutApiKeysInput = {
   status?: $Enums.UserStatus
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
+  rpmLimit?: number | null
+  tpmLimit?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   requestLogs?: Prisma.RequestLogUncheckedCreateNestedManyWithoutUserInput
@@ -708,6 +783,8 @@ export type UserUpdateWithoutApiKeysInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestLogs?: Prisma.RequestLogUpdateManyWithoutUserNestedInput
@@ -727,6 +804,8 @@ export type UserUncheckedUpdateWithoutApiKeysInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   requestLogs?: Prisma.RequestLogUncheckedUpdateManyWithoutUserNestedInput
@@ -746,6 +825,8 @@ export type UserCreateWithoutRequestLogsInput = {
   status?: $Enums.UserStatus
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
+  rpmLimit?: number | null
+  tpmLimit?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutUserInput
@@ -765,6 +846,8 @@ export type UserUncheckedCreateWithoutRequestLogsInput = {
   status?: $Enums.UserStatus
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
+  rpmLimit?: number | null
+  tpmLimit?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutUserInput
@@ -800,6 +883,8 @@ export type UserUpdateWithoutRequestLogsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutUserNestedInput
@@ -819,6 +904,8 @@ export type UserUncheckedUpdateWithoutRequestLogsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -838,6 +925,8 @@ export type UserCreateWithoutTransactionsInput = {
   status?: $Enums.UserStatus
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
+  rpmLimit?: number | null
+  tpmLimit?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutUserInput
@@ -857,6 +946,8 @@ export type UserUncheckedCreateWithoutTransactionsInput = {
   status?: $Enums.UserStatus
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
+  rpmLimit?: number | null
+  tpmLimit?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutUserInput
@@ -892,6 +983,8 @@ export type UserUpdateWithoutTransactionsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutUserNestedInput
@@ -911,6 +1004,8 @@ export type UserUncheckedUpdateWithoutTransactionsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -930,6 +1025,8 @@ export type UserCreateWithoutInvoicesInput = {
   status?: $Enums.UserStatus
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
+  rpmLimit?: number | null
+  tpmLimit?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutUserInput
@@ -949,6 +1046,8 @@ export type UserUncheckedCreateWithoutInvoicesInput = {
   status?: $Enums.UserStatus
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
+  rpmLimit?: number | null
+  tpmLimit?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutUserInput
@@ -984,6 +1083,8 @@ export type UserUpdateWithoutInvoicesInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutUserNestedInput
@@ -1003,6 +1104,8 @@ export type UserUncheckedUpdateWithoutInvoicesInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -1022,6 +1125,8 @@ export type UserCreateWithoutAlertSettingInput = {
   status?: $Enums.UserStatus
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
+  rpmLimit?: number | null
+  tpmLimit?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutUserInput
@@ -1041,6 +1146,8 @@ export type UserUncheckedCreateWithoutAlertSettingInput = {
   status?: $Enums.UserStatus
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
+  rpmLimit?: number | null
+  tpmLimit?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutUserInput
@@ -1076,6 +1183,8 @@ export type UserUpdateWithoutAlertSettingInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutUserNestedInput
@@ -1095,6 +1204,8 @@ export type UserUncheckedUpdateWithoutAlertSettingInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -1114,6 +1225,8 @@ export type UserCreateWithoutNotificationsInput = {
   status?: $Enums.UserStatus
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
+  rpmLimit?: number | null
+  tpmLimit?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   apiKeys?: Prisma.ApiKeyCreateNestedManyWithoutUserInput
@@ -1133,6 +1246,8 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   status?: $Enums.UserStatus
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
+  rpmLimit?: number | null
+  tpmLimit?: number | null
   createdAt?: Date | string
   updatedAt?: Date | string
   apiKeys?: Prisma.ApiKeyUncheckedCreateNestedManyWithoutUserInput
@@ -1168,6 +1283,8 @@ export type UserUpdateWithoutNotificationsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.ApiKeyUpdateManyWithoutUserNestedInput
@@ -1187,6 +1304,8 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  tpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   apiKeys?: Prisma.ApiKeyUncheckedUpdateManyWithoutUserNestedInput
@@ -1273,6 +1392,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   status?: boolean
   balance?: boolean
   autoRecharge?: boolean
+  rpmLimit?: boolean
+  tpmLimit?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   apiKeys?: boolean | Prisma.User$apiKeysArgs<ExtArgs>
@@ -1284,33 +1405,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
-export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  clerkId?: boolean
-  email?: boolean
-  name?: boolean
-  imageUrl?: boolean
-  role?: boolean
-  status?: boolean
-  balance?: boolean
-  autoRecharge?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-}, ExtArgs["result"]["user"]>
 
-export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  clerkId?: boolean
-  email?: boolean
-  name?: boolean
-  imageUrl?: boolean
-  role?: boolean
-  status?: boolean
-  balance?: boolean
-  autoRecharge?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-}, ExtArgs["result"]["user"]>
 
 export type UserSelectScalar = {
   id?: boolean
@@ -1322,11 +1417,13 @@ export type UserSelectScalar = {
   status?: boolean
   balance?: boolean
   autoRecharge?: boolean
+  rpmLimit?: boolean
+  tpmLimit?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clerkId" | "email" | "name" | "imageUrl" | "role" | "status" | "balance" | "autoRecharge" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "clerkId" | "email" | "name" | "imageUrl" | "role" | "status" | "balance" | "autoRecharge" | "rpmLimit" | "tpmLimit" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   apiKeys?: boolean | Prisma.User$apiKeysArgs<ExtArgs>
   requestLogs?: boolean | Prisma.User$requestLogsArgs<ExtArgs>
@@ -1336,8 +1433,6 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   notifications?: boolean | Prisma.User$notificationsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
@@ -1359,6 +1454,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     status: $Enums.UserStatus
     balance: runtime.Decimal
     autoRecharge: boolean
+    rpmLimit: number | null
+    tpmLimit: number | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["user"]>
@@ -1479,30 +1576,6 @@ export interface UserDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
   createMany<T extends UserCreateManyArgs>(args?: Prisma.SelectSubset<T, UserCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Users and returns the data saved in the database.
-   * @param {UserCreateManyAndReturnArgs} args - Arguments to create many Users.
-   * @example
-   * // Create many Users
-   * const user = await prisma.user.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Users and only return the `id`
-   * const userWithIdOnly = await prisma.user.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends UserCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, UserCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a User.
    * @param {UserDeleteArgs} args - Arguments to delete one User.
    * @example
@@ -1565,36 +1638,6 @@ export interface UserDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
    * 
    */
   updateMany<T extends UserUpdateManyArgs>(args: Prisma.SelectSubset<T, UserUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Users and returns the data updated in the database.
-   * @param {UserUpdateManyAndReturnArgs} args - Arguments to update many Users.
-   * @example
-   * // Update many Users
-   * const user = await prisma.user.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Users and only return the `id`
-   * const userWithIdOnly = await prisma.user.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends UserUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, UserUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one User.
@@ -1799,6 +1842,8 @@ export interface UserFieldRefs {
   readonly status: Prisma.FieldRef<"User", 'UserStatus'>
   readonly balance: Prisma.FieldRef<"User", 'Decimal'>
   readonly autoRecharge: Prisma.FieldRef<"User", 'Boolean'>
+  readonly rpmLimit: Prisma.FieldRef<"User", 'Int'>
+  readonly tpmLimit: Prisma.FieldRef<"User", 'Int'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
 }
@@ -2034,25 +2079,6 @@ export type UserCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
- * User createManyAndReturn
- */
-export type UserCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the User
-   */
-  select?: Prisma.UserSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the User
-   */
-  omit?: Prisma.UserOmit<ExtArgs> | null
-  /**
-   * The data used to create many Users.
-   */
-  data: Prisma.UserCreateManyInput | Prisma.UserCreateManyInput[]
-  skipDuplicates?: boolean
-}
-
-/**
  * User update
  */
 export type UserUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2082,32 +2108,6 @@ export type UserUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
  * User updateMany
  */
 export type UserUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * The data used to update Users.
-   */
-  data: Prisma.XOR<Prisma.UserUpdateManyMutationInput, Prisma.UserUncheckedUpdateManyInput>
-  /**
-   * Filter which Users to update
-   */
-  where?: Prisma.UserWhereInput
-  /**
-   * Limit how many Users to update.
-   */
-  limit?: number
-}
-
-/**
- * User updateManyAndReturn
- */
-export type UserUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the User
-   */
-  select?: Prisma.UserSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the User
-   */
-  omit?: Prisma.UserOmit<ExtArgs> | null
   /**
    * The data used to update Users.
    */

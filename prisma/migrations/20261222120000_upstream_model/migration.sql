@@ -1,0 +1,1 @@
+ALTER TABLE "UpstreamKey" ADD COLUMN "upstreamModel" TEXT;

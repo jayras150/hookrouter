@@ -17,7 +17,9 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { formatIDR, formatCompact } from "@/lib/utils";
-import { Zap, Check, ArrowRight } from "lucide-react";
+import { Check, ArrowRight } from "lucide-react";
+import { LandingNav } from "@/components/landing-nav";
+import { SiteFooter } from "@/components/site-footer";
 
 export const dynamic = "force-dynamic";
 
@@ -50,27 +52,7 @@ export default async function PricingPage() {
 
   return (
     <main className="min-h-screen">
-      <nav className="sticky top-0 z-20 border-b bg-background/90 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
-          <Link href="/" className="flex items-center gap-2 font-semibold">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground">
-              <Zap className="h-4 w-4" />
-            </span>
-            HookRouter
-          </Link>
-          <div className="flex items-center gap-2">
-            <Link href="/">
-              <Button variant="ghost">Beranda</Button>
-            </Link>
-            <Link href="/sign-in">
-              <Button variant="outline">Masuk</Button>
-            </Link>
-            <Link href="/sign-up">
-              <Button>Daftar</Button>
-            </Link>
-          </div>
-        </div>
-      </nav>
+      <LandingNav />
 
       <div className="mx-auto max-w-6xl px-4 py-16">
         <div className="text-center">
@@ -123,7 +105,6 @@ export default async function PricingPage() {
                     <TableHead>Model</TableHead>
                     <TableHead>Kategori</TableHead>
                     <TableHead>Context</TableHead>
-                    <TableHead>Max Out</TableHead>
                     <TableHead>Input / 1M</TableHead>
                     <TableHead>Output / 1M</TableHead>
                     <TableHead>RPM</TableHead>
@@ -142,7 +123,6 @@ export default async function PricingPage() {
                       <TableCell className="tabular-nums">
                         {formatCompact(m.contextWindow)}
                       </TableCell>
-                      <TableCell className="tabular-nums">{m.maxOutputTokens}</TableCell>
                       <TableCell className="tabular-nums">{formatIDR(Number(m.priceInput))}</TableCell>
                                             <TableCell className="tabular-nums">{formatIDR(Number(m.priceOutput))}</TableCell>
                       <TableCell className="tabular-nums">{m.rpm}</TableCell>
@@ -155,9 +135,7 @@ export default async function PricingPage() {
         </Card>
       </div>
 
-      <footer className="border-t py-8 text-center text-sm text-muted-foreground">
-        © {new Date().getFullYear()} HookRouter
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

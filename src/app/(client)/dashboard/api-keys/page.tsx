@@ -41,16 +41,7 @@ export default async function ApiKeysPage() {
           <CardTitle>Keys Anda</CardTitle>
         </CardHeader>
         <CardContent>
-          {rows.length === 0 ? (
-            <div className="py-8 text-center">
-              <p className="text-sm text-muted-foreground">
-                Anda belum punya API key. Buat key pertama untuk mulai memakai
-                layanan.
-              </p>
-            </div>
-          ) : (
-            <ApiKeysTable keys={rows} />
-          )}
+          <ApiKeysTable keys={rows} />
         </CardContent>
       </Card>
     </div>

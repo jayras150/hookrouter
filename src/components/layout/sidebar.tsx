@@ -1,10 +1,26 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { cva } from "class-variance-authority";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
+import {
+  BarChart3,
+  BookOpen,
+  Boxes,
+  CreditCard,
+  FlaskConical,
+  Globe,
+  KeyRound,
+  LayoutDashboard,
+  ScrollText,
+  Settings,
+  ShieldCheck,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 
 const sidebarVariants = cva("flex flex-col gap-1", {
   variants: {
@@ -19,17 +35,48 @@ const sidebarVariants = cva("flex flex-col gap-1", {
 export interface SidebarNavItem {
   href: string;
   label: string;
-  icon?: React.ComponentType<{ className?: string }>;
+  icon?: SidebarIconName;
   active?: boolean;
 }
+
+export type SidebarIconName =
+  | "bar-chart-3"
+  | "book-open"
+  | "boxes"
+  | "credit-card"
+  | "flask-conical"
+  | "globe"
+  | "key-round"
+  | "layout-dashboard"
+  | "scroll-text"
+  | "shield-check"
+  | "settings"
+  | "users";
+
+const sidebarIcons: Record<SidebarIconName, LucideIcon> = {
+  "bar-chart-3": BarChart3,
+  "book-open": BookOpen,
+  boxes: Boxes,
+  "credit-card": CreditCard,
+  "flask-conical": FlaskConical,
+  globe: Globe,
+  "key-round": KeyRound,
+  "layout-dashboard": LayoutDashboard,
+  "scroll-text": ScrollText,
+  "shield-check": ShieldCheck,
+  settings: Settings,
+  users: Users,
+};
 
 export function SidebarNav({
   items,
   onNavigate,
+  collapsed = false,
   className,
 }: {
   items: SidebarNavItem[];
   onNavigate?: () => void;
+  collapsed?: boolean;
   className?: string;
 }) {
   return (
@@ -39,7 +86,7 @@ export function SidebarNav({
           {item.href === "divider" ? (
             <Separator className="my-2" />
           ) : (
-            <a
+            <Link
               href={item.href}
               onClick={onNavigate}
               className={cn(
@@ -49,9 +96,12 @@ export function SidebarNav({
                   : "text-muted-foreground hover:bg-accent/50 hover:text-foreground"
               )}
             >
-              {item.icon ? <item.icon className="h-4 w-4 shrink-0" /> : null}
-              <span className="truncate">{item.label}</span>
-            </a>
+              {item.icon ? (() => {
+                const Icon = sidebarIcons[item.icon];
+                return <Icon className="h-4 w-4 shrink-0" />;
+              })() : null}
+              {!collapsed ? <span className="truncate">{item.label}</span> : null}
+            </Link>
           )}
           {idx === items.length - 1 ? null : null}
         </React.Fragment>

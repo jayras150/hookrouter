@@ -1,3 +1,5 @@
+import { HookRouterLoadingBars } from "@/components/magicui/hookrouter-loading-bars";
+
 export function EmptyState({
   icon,
   title,
@@ -51,11 +53,5 @@ export function ErrorState({
 }
 
 export function LoadingState({ rows = 4 }: { rows?: number }) {
-  return (
-    <div className="space-y-3">
-      {Array.from({ length: rows }).map((_, i) => (
-        <div key={i} className="h-12 animate-pulse rounded-md bg-muted" />
-      ))}
-    </div>
-  );
+  return <div className="fixed inset-0 z-[100] grid place-items-center bg-background"><HookRouterLoadingBars /></div>;
 }

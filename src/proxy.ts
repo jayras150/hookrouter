@@ -1,13 +1,10 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
-import { NextFetchEvent, NextRequest, NextResponse } from "next/server";
-
-const hasClerkKeys =
-  !!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY &&
-  !!process.env.CLERK_SECRET_KEY;
+import { isClerkConfigured } from "@/lib/clerk-config";
 
 const isPublicRoute = createRouteMatcher([
   "/",
   "/pricing",
+  "/status(.*)",
   "/docs(.*)",
   "/sign-in(.*)",
   "/sign-up(.*)",
@@ -19,32 +16,16 @@ const isPublicRoute = createRouteMatcher([
   "/api/webhooks(.*)",
   "/api/v1/webhooks(.*)",
   "/api/health(.*)",
+  "/api/system/status",
 ]);
 
-const isAdminRoute = createRouteMatcher(["/admin(.*)"]);
-
-const protectedProxy = clerkMiddleware(async (auth, req) => {
-  if (!isPublicRoute(req)) {
-    const session = await auth.protect();
-
-    const role = (
-      session.sessionClaims as { metadata?: { role?: string } }
-    )?.metadata?.role;
-
-    if (isAdminRoute(req) && role !== "ADMIN") {
-      return Response.redirect(new URL("/dashboard", req.url));
-    }
+// Export langsung hasil clerkMiddleware agar Next.js dan Clerk dapat mendeteksi
+// middleware pada runtime. Dashboard/API privat diproteksi; route publik dilewati.
+export default clerkMiddleware(async (auth, req) => {
+  if (isClerkConfigured && !isPublicRoute(req)) {
+    await auth.protect();
   }
 });
-
-export default function proxy(req: NextRequest, event: NextFetchEvent) {
-  // Mode tanpa kunci Clerk (mis. health check / smoke test): lewati proteksi
-  // agar halaman publik tetap bisa dibuka. Dashboard butuh kunci Clerk.
-  if (!hasClerkKeys) {
-    return NextResponse.next();
-  }
-  return protectedProxy(req, event);
-}
 
 export const config = {
   matcher: [
