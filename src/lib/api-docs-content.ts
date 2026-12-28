@@ -29,6 +29,8 @@ export interface ApiDocSection {
   };
 }
 
+const API_BASE = `${process.env.NEXT_PUBLIC_APP_URL ?? "https://www.hookclip.pro"}/api/v1`;
+
 export const apiDocs: { sections: ApiDocSection[] } = {
   sections: [
     {
@@ -43,15 +45,15 @@ export const apiDocs: { sections: ApiDocSection[] } = {
           code: [
             {
               lang: "curl",
-              content: `export BASE_URL="https://api.hookrouter.id/v1"`,
+              content: `export BASE_URL="${API_BASE}"`,
             },
             {
               lang: "python",
-              content: `import os\nBASE_URL = os.getenv("HOOKROUTER_BASE_URL", "https://api.hookrouter.id/v1")`,
+              content: `import os\nBASE_URL = os.getenv("HOOKROUTER_BASE_URL", "${API_BASE}")`,
             },
             {
               lang: "js",
-              content: `const BASE_URL = process.env.HOOKROUTER_BASE_URL ?? "https://api.hookrouter.id/v1";`,
+              content: `const BASE_URL = process.env.HOOKROUTER_BASE_URL ?? "${API_BASE}";`,
             },
           ],
         },

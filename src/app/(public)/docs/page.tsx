@@ -9,6 +9,8 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ArrowRight } from "lucide-react";
 
+const API_BASE = `${process.env.NEXT_PUBLIC_APP_URL ?? "https://www.hookclip.pro"}/api/v1`;
+
 const CODE_SAMPLES: Record<
   string,
   { lang: string; label: string; content: string }[]
@@ -17,7 +19,7 @@ const CODE_SAMPLES: Record<
     {
       lang: "curl",
       label: "cURL",
-      content: `curl https://api.hookrouter.id/v1/chat/completions \\
+      content: `curl ${API_BASE}/chat/completions \\
   -H "Authorization: Bearer sk-hr-xxxxxxxx" \\
   -H "Content-Type: application/json" \\
   -d '{"model":"claude-3-5-sonnet","messages":[{"role":"user","content":"Halo"}]}'`,
@@ -25,12 +27,12 @@ const CODE_SAMPLES: Record<
     {
       lang: "python",
       label: "Python",
-      content: `import requests\n\nresp = requests.post(\n    "https://api.hookrouter.id/v1/chat/completions",\n    headers={"Authorization": "Bearer sk-hr-xxxxxxxx"},\n    json={"model": "claude-3-5-sonnet", "messages": [{"role": "user", "content": "Halo"}]},\n)\nprint(resp.json())`,
+      content: `import requests\n\nresp = requests.post(\n    "${API_BASE}/chat/completions",\n    headers={"Authorization": "Bearer sk-hr-xxxxxxxx"},\n    json={"model": "claude-3-5-sonnet", "messages": [{"role": "user", "content": "Halo"}]},\n)\nprint(resp.json())`,
     },
     {
       lang: "js",
       label: "JavaScript",
-      content: `const resp = await fetch("https://api.hookrouter.id/v1/chat/completions", {\n  method: "POST",\n  headers: { Authorization: "Bearer sk-hr-xxxxxxxx" },\n  body: JSON.stringify({ model: "claude-3-5-sonnet", messages: [{ role: "user", content: "Halo" }] }),\n});\nconsole.log(await resp.json());`,
+      content: `const resp = await fetch("${API_BASE}/chat/completions", {\n  method: "POST",\n  headers: { Authorization: "Bearer sk-hr-xxxxxxxx" },\n  body: JSON.stringify({ model: "claude-3-5-sonnet", messages: [{ role: "user", content: "Halo" }] }),\n});\nconsole.log(await resp.json());`,
     },
   ],
 };
