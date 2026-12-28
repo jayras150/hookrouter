@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   Card,
   CardContent,
@@ -67,7 +67,7 @@ export default function UsagePage() {
   const [models, setModels] = useState<string[]>([]);
   const [autoRefresh, setAutoRefresh] = useState(false);
 
-  async function load() {
+  const load = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -91,12 +91,12 @@ export default function UsagePage() {
     } finally {
       setLoading(false);
     }
-  }
+  }, [from, to, model]);
 
   useEffect(() => {
-      // sengaja hanya dijalankan pada mount — filter diterapkan lewat tombol Terapkan
-      void load();
-      // eslint-disable-next-line react-hooks/exhaustive-deps
+    // sengaja hanya dijalankan pada mount — filter diterapkan lewat tombol Terapkan
+    void load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -105,7 +105,7 @@ export default function UsagePage() {
       void load();
     }, 10_000);
     return () => window.clearInterval(timer);
-  }, [autoRefresh, from, to, model]);
+  }, [autoRefresh, load]);
 
   function exportCsv() {
     const qs = new URLSearchParams();

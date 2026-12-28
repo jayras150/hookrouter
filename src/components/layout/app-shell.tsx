@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { cn } from "@/lib/utils";
 import {
   SidebarNav,
@@ -20,7 +19,7 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Menu, X, LogOut, Settings, CreditCard, PanelRightClose, PanelRightOpen } from "lucide-react";
+import { X, LogOut, Settings, CreditCard, PanelRightClose, PanelRightOpen } from "lucide-react";
 import { SignOutButton } from "@clerk/nextjs";
 import { usePathname } from "next/navigation";
 import { formatIDR, getInitials } from "@/lib/utils";

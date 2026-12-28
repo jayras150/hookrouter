@@ -2,7 +2,6 @@ import { ComponentPropsWithoutRef, ReactNode } from "react";
 import { ArrowRightIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
 
 interface BentoGridProps extends ComponentPropsWithoutRef<"div"> {
   children: ReactNode;

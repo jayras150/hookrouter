@@ -52,6 +52,6 @@ export function ErrorState({
   );
 }
 
-export function LoadingState({ rows = 4 }: { rows?: number }) {
+export function LoadingState(_: { rows?: number }) {
   return <div className="fixed inset-0 z-[100] grid place-items-center bg-background"><HookRouterLoadingBars /></div>;
 }

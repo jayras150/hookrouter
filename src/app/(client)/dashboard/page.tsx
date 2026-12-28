@@ -1,10 +1,9 @@
-import { BarChart3, CreditCard, Boxes, Activity } from "lucide-react";
+import { BarChart3, CreditCard, Activity } from "lucide-react";
 import Link from "next/link";
 import { headers } from "next/headers";
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";

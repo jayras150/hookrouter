@@ -26,7 +26,7 @@ const DEFAULT_CONSENT: Consent = {
 };
 
 export function CookieConsent() {
-  const [consent, setConsent] = useState<Consent>(DEFAULT_CONSENT);
+  const [, setConsent] = useState<Consent>(DEFAULT_CONSENT);
   const [hasDecision, setHasDecision] = useState(true);
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState<Consent>(DEFAULT_CONSENT);

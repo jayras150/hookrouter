@@ -6,7 +6,7 @@ import { AnimatedBeam } from "@/components/magicui/animated-beam";
 
 const node = "relative z-10 grid size-10 shrink-0 place-items-center rounded-full border bg-background shadow-sm ring-4 ring-foreground/5";
 
-export function DashboardBeam({ agent, agentLogo, model, modelLogo }: { agent: string; agentLogo?: string; model: string; modelLogo?: string }) {
+export function DashboardBeam({ agentLogo, model, modelLogo }: { agent: string; agentLogo?: string; model: string; modelLogo?: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const fromRef = useRef<HTMLDivElement>(null);
   const toRef = useRef<HTMLDivElement>(null);
