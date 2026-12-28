@@ -172,7 +172,7 @@ export function UpstreamKeysTable({ keys }: { keys: UpstreamKeyRow[] }) {
               </div>
               <div className="space-y-1">
                 <Label>Key pool model</Label>
-                <Select value={provider} onValueChange={(value) => setProvider(value as "SOLAR_MINI_4" | "SOLAR_PRO_4")}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="SOLAR_MINI_4">solar-mini-4</SelectItem><SelectItem value="SOLAR_PRO_4">solar-pro-4</SelectItem></SelectContent></Select>
+                <Select value={provider} onValueChange={(value) => setProvider(value as "SOLAR_MINI_4" | "SOLAR_PRO_4")}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent className="z-[110]"><SelectItem value="SOLAR_MINI_4">solar-mini-4</SelectItem><SelectItem value="SOLAR_PRO_4">solar-pro-4</SelectItem></SelectContent></Select>
               </div>
               <div className="space-y-1">
                 <Label>Label (opsional)</Label>
@@ -194,7 +194,7 @@ export function UpstreamKeysTable({ keys }: { keys: UpstreamKeyRow[] }) {
               <div className="space-y-1">
                 <Label>Model upstream</Label>
                 <div className="flex gap-2"><Input className="min-w-0 flex-1" value={upstreamModel} onChange={(e) => setUpstreamModel(e.target.value)} placeholder="solar-mini-4" /><Button type="button" variant="outline" disabled={!apiKey.trim() || loadingModels} onClick={fetchModels}>{loadingModels ? "…" : "Ambil model"}</Button></div>
-                {availableModels.length > 0 ? <Select value={upstreamModel} onValueChange={setUpstreamModel}><SelectTrigger className="mt-2"><SelectValue placeholder="Pilih hasil endpoint" /></SelectTrigger><SelectContent>{availableModels.map((model) => <SelectItem key={model} value={model}>{model}</SelectItem>)}</SelectContent></Select> : null}
+                {availableModels.length > 0 ? <Select value={upstreamModel} onValueChange={setUpstreamModel}><SelectTrigger className="mt-2"><SelectValue placeholder="Pilih hasil endpoint" /></SelectTrigger><SelectContent className="z-[110]">{availableModels.map((model) => <SelectItem key={model} value={model}>{model}</SelectItem>)}</SelectContent></Select> : null}
                 <p className="text-xs text-muted-foreground">Model diambil dari endpoint Upstage. Jika endpoint tidak tersedia, isi model secara manual.</p>
               </div>
               <div className="space-y-1">
