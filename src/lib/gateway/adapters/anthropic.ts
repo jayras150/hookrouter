@@ -95,11 +95,13 @@ export function openAiResponseToAnthropic(
 export function* openAiChunksToAnthropicSse(
   rawLine: string,
   model: ModelConfig,
-  buf: { started: boolean }
+  buf: { started: boolean; stopped?: boolean }
 ): Generator<string> {
   if (!rawLine.trim() || rawLine.trim().startsWith(":")) return;
   const payload = rawLine.trim().replace(/^data:\s*/, "");
   if (payload === "[DONE]") {
+    if (buf.stopped) return;
+    buf.stopped = true;
     yield formatSseChunk({ event: "message_stop", data: "{}" });
     return;
   }
@@ -160,7 +162,8 @@ export function* openAiChunksToAnthropicSse(
   }
 
   const finish = obj.choices?.[0]?.finish_reason;
-  if (finish) {
+  if (finish && !buf.stopped) {
+    buf.stopped = true;
     yield formatSseChunk({
       event: "content_block_stop",
       data: JSON.stringify({ type: "content_block_stop", index: 0 }),
