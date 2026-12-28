@@ -168,6 +168,10 @@ export function UpstreamKeysTable({ keys }: { keys: UpstreamKeyRow[] }) {
             <div className="grid gap-3">
               <div className="space-y-1">
                 <Label>Provider</Label>
+                <p className="text-sm">Upstage</p>
+              </div>
+              <div className="space-y-1">
+                <Label>Key pool model</Label>
                 <Select value={provider} onValueChange={(value) => setProvider(value as "SOLAR_MINI_4" | "SOLAR_PRO_4")}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="SOLAR_MINI_4">solar-mini-4</SelectItem><SelectItem value="SOLAR_PRO_4">solar-pro-4</SelectItem></SelectContent></Select>
               </div>
               <div className="space-y-1">
@@ -228,6 +232,7 @@ export function UpstreamKeysTable({ keys }: { keys: UpstreamKeyRow[] }) {
           <TableRow>
             <TableHead className="w-10"><Checkbox checked={allSelected} onCheckedChange={toggleAll} aria-label="Pilih semua upstream key" /></TableHead>
             <TableHead>Provider</TableHead>
+            <TableHead>Key pool model</TableHead>
             <TableHead>Label</TableHead>
             <TableHead>Kuota</TableHead>
             <TableHead>Rate/min</TableHead>
@@ -243,6 +248,7 @@ export function UpstreamKeysTable({ keys }: { keys: UpstreamKeyRow[] }) {
           {keys.map((k) => (
             <TableRow key={k.id}>
               <TableCell><Checkbox checked={selected.includes(k.id)} onCheckedChange={() => toggleSelected(k.id)} aria-label={`Pilih ${k.label ?? k.id}`} /></TableCell>
+              <TableCell>Upstage</TableCell>
               <TableCell>
                 <Badge variant={k.provider === "SOLAR_PRO_4" ? "info" : "secondary"}>
                   {k.provider === "SOLAR_PRO_4" ? "solar-pro-4" : "solar-mini-4"}
