@@ -236,7 +236,7 @@ export type ApiKeyGroupByOutputType = {
   expiresAt: Date | null
   budgetLimit: runtime.Decimal | null
   budgetUsed: runtime.Decimal
-  ipWhitelist: runtime.JsonValue | null
+  ipWhitelist: string[]
   lastUsedAt: Date | null
   revokedAt: Date | null
   createdAt: Date
@@ -275,7 +275,7 @@ export type ApiKeyWhereInput = {
   expiresAt?: Prisma.DateTimeNullableFilter<"ApiKey"> | Date | string | null
   budgetLimit?: Prisma.DecimalNullableFilter<"ApiKey"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   budgetUsed?: Prisma.DecimalFilter<"ApiKey"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  ipWhitelist?: Prisma.JsonNullableFilter<"ApiKey">
+  ipWhitelist?: Prisma.StringNullableListFilter<"ApiKey">
   lastUsedAt?: Prisma.DateTimeNullableFilter<"ApiKey"> | Date | string | null
   revokedAt?: Prisma.DateTimeNullableFilter<"ApiKey"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"ApiKey"> | Date | string
@@ -293,7 +293,7 @@ export type ApiKeyOrderByWithRelationInput = {
   expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   budgetLimit?: Prisma.SortOrderInput | Prisma.SortOrder
   budgetUsed?: Prisma.SortOrder
-  ipWhitelist?: Prisma.SortOrderInput | Prisma.SortOrder
+  ipWhitelist?: Prisma.SortOrder
   lastUsedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   revokedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -314,7 +314,7 @@ export type ApiKeyWhereUniqueInput = Prisma.AtLeast<{
   expiresAt?: Prisma.DateTimeNullableFilter<"ApiKey"> | Date | string | null
   budgetLimit?: Prisma.DecimalNullableFilter<"ApiKey"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   budgetUsed?: Prisma.DecimalFilter<"ApiKey"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  ipWhitelist?: Prisma.JsonNullableFilter<"ApiKey">
+  ipWhitelist?: Prisma.StringNullableListFilter<"ApiKey">
   lastUsedAt?: Prisma.DateTimeNullableFilter<"ApiKey"> | Date | string | null
   revokedAt?: Prisma.DateTimeNullableFilter<"ApiKey"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"ApiKey"> | Date | string
@@ -332,7 +332,7 @@ export type ApiKeyOrderByWithAggregationInput = {
   expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
   budgetLimit?: Prisma.SortOrderInput | Prisma.SortOrder
   budgetUsed?: Prisma.SortOrder
-  ipWhitelist?: Prisma.SortOrderInput | Prisma.SortOrder
+  ipWhitelist?: Prisma.SortOrder
   lastUsedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   revokedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -356,7 +356,7 @@ export type ApiKeyScalarWhereWithAggregatesInput = {
   expiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ApiKey"> | Date | string | null
   budgetLimit?: Prisma.DecimalNullableWithAggregatesFilter<"ApiKey"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   budgetUsed?: Prisma.DecimalWithAggregatesFilter<"ApiKey"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  ipWhitelist?: Prisma.JsonNullableWithAggregatesFilter<"ApiKey">
+  ipWhitelist?: Prisma.StringNullableListFilter<"ApiKey">
   lastUsedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ApiKey"> | Date | string | null
   revokedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ApiKey"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ApiKey"> | Date | string
@@ -371,7 +371,7 @@ export type ApiKeyCreateInput = {
   expiresAt?: Date | string | null
   budgetLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   budgetUsed?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  ipWhitelist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ipWhitelist?: Prisma.ApiKeyCreateipWhitelistInput | string[]
   lastUsedAt?: Date | string | null
   revokedAt?: Date | string | null
   createdAt?: Date | string
@@ -389,7 +389,7 @@ export type ApiKeyUncheckedCreateInput = {
   expiresAt?: Date | string | null
   budgetLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   budgetUsed?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  ipWhitelist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ipWhitelist?: Prisma.ApiKeyCreateipWhitelistInput | string[]
   lastUsedAt?: Date | string | null
   revokedAt?: Date | string | null
   createdAt?: Date | string
@@ -405,7 +405,7 @@ export type ApiKeyUpdateInput = {
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budgetLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   budgetUsed?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  ipWhitelist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ipWhitelist?: Prisma.ApiKeyUpdateipWhitelistInput | string[]
   lastUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -423,7 +423,7 @@ export type ApiKeyUncheckedUpdateInput = {
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budgetLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   budgetUsed?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  ipWhitelist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ipWhitelist?: Prisma.ApiKeyUpdateipWhitelistInput | string[]
   lastUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -440,7 +440,7 @@ export type ApiKeyCreateManyInput = {
   expiresAt?: Date | string | null
   budgetLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   budgetUsed?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  ipWhitelist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ipWhitelist?: Prisma.ApiKeyCreateipWhitelistInput | string[]
   lastUsedAt?: Date | string | null
   revokedAt?: Date | string | null
   createdAt?: Date | string
@@ -455,7 +455,7 @@ export type ApiKeyUpdateManyMutationInput = {
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budgetLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   budgetUsed?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  ipWhitelist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ipWhitelist?: Prisma.ApiKeyUpdateipWhitelistInput | string[]
   lastUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -471,7 +471,7 @@ export type ApiKeyUncheckedUpdateManyInput = {
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budgetLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   budgetUsed?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  ipWhitelist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ipWhitelist?: Prisma.ApiKeyUpdateipWhitelistInput | string[]
   lastUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -486,6 +486,14 @@ export type ApiKeyListRelationFilter = {
 
 export type ApiKeyOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
 }
 
 export type ApiKeyCountOrderByAggregateInput = {
@@ -591,8 +599,17 @@ export type ApiKeyUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.ApiKeyScalarWhereInput | Prisma.ApiKeyScalarWhereInput[]
 }
 
+export type ApiKeyCreateipWhitelistInput = {
+  set: string[]
+}
+
 export type NullableDateTimeFieldUpdateOperationsInput = {
   set?: Date | string | null
+}
+
+export type ApiKeyUpdateipWhitelistInput = {
+  set?: string[]
+  push?: string | string[]
 }
 
 export type ApiKeyCreateNestedOneWithoutRequestLogsInput = {
@@ -619,7 +636,7 @@ export type ApiKeyCreateWithoutUserInput = {
   expiresAt?: Date | string | null
   budgetLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   budgetUsed?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  ipWhitelist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ipWhitelist?: Prisma.ApiKeyCreateipWhitelistInput | string[]
   lastUsedAt?: Date | string | null
   revokedAt?: Date | string | null
   createdAt?: Date | string
@@ -635,7 +652,7 @@ export type ApiKeyUncheckedCreateWithoutUserInput = {
   expiresAt?: Date | string | null
   budgetLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   budgetUsed?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  ipWhitelist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ipWhitelist?: Prisma.ApiKeyCreateipWhitelistInput | string[]
   lastUsedAt?: Date | string | null
   revokedAt?: Date | string | null
   createdAt?: Date | string
@@ -681,7 +698,7 @@ export type ApiKeyScalarWhereInput = {
   expiresAt?: Prisma.DateTimeNullableFilter<"ApiKey"> | Date | string | null
   budgetLimit?: Prisma.DecimalNullableFilter<"ApiKey"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   budgetUsed?: Prisma.DecimalFilter<"ApiKey"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  ipWhitelist?: Prisma.JsonNullableFilter<"ApiKey">
+  ipWhitelist?: Prisma.StringNullableListFilter<"ApiKey">
   lastUsedAt?: Prisma.DateTimeNullableFilter<"ApiKey"> | Date | string | null
   revokedAt?: Prisma.DateTimeNullableFilter<"ApiKey"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"ApiKey"> | Date | string
@@ -696,7 +713,7 @@ export type ApiKeyCreateWithoutRequestLogsInput = {
   expiresAt?: Date | string | null
   budgetLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   budgetUsed?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  ipWhitelist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ipWhitelist?: Prisma.ApiKeyCreateipWhitelistInput | string[]
   lastUsedAt?: Date | string | null
   revokedAt?: Date | string | null
   createdAt?: Date | string
@@ -713,7 +730,7 @@ export type ApiKeyUncheckedCreateWithoutRequestLogsInput = {
   expiresAt?: Date | string | null
   budgetLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   budgetUsed?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  ipWhitelist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ipWhitelist?: Prisma.ApiKeyCreateipWhitelistInput | string[]
   lastUsedAt?: Date | string | null
   revokedAt?: Date | string | null
   createdAt?: Date | string
@@ -744,7 +761,7 @@ export type ApiKeyUpdateWithoutRequestLogsInput = {
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budgetLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   budgetUsed?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  ipWhitelist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ipWhitelist?: Prisma.ApiKeyUpdateipWhitelistInput | string[]
   lastUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -761,7 +778,7 @@ export type ApiKeyUncheckedUpdateWithoutRequestLogsInput = {
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budgetLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   budgetUsed?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  ipWhitelist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ipWhitelist?: Prisma.ApiKeyUpdateipWhitelistInput | string[]
   lastUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -776,7 +793,7 @@ export type ApiKeyCreateManyUserInput = {
   expiresAt?: Date | string | null
   budgetLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   budgetUsed?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  ipWhitelist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ipWhitelist?: Prisma.ApiKeyCreateipWhitelistInput | string[]
   lastUsedAt?: Date | string | null
   revokedAt?: Date | string | null
   createdAt?: Date | string
@@ -791,7 +808,7 @@ export type ApiKeyUpdateWithoutUserInput = {
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budgetLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   budgetUsed?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  ipWhitelist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ipWhitelist?: Prisma.ApiKeyUpdateipWhitelistInput | string[]
   lastUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -807,7 +824,7 @@ export type ApiKeyUncheckedUpdateWithoutUserInput = {
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budgetLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   budgetUsed?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  ipWhitelist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ipWhitelist?: Prisma.ApiKeyUpdateipWhitelistInput | string[]
   lastUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -823,7 +840,7 @@ export type ApiKeyUncheckedUpdateManyWithoutUserInput = {
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   budgetLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   budgetUsed?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  ipWhitelist?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  ipWhitelist?: Prisma.ApiKeyUpdateipWhitelistInput | string[]
   lastUsedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   revokedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -958,7 +975,7 @@ export type $ApiKeyPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     expiresAt: Date | null
     budgetLimit: runtime.Decimal | null
     budgetUsed: runtime.Decimal
-    ipWhitelist: runtime.JsonValue | null
+    ipWhitelist: string[]
     lastUsedAt: Date | null
     revokedAt: Date | null
     createdAt: Date
@@ -1396,7 +1413,7 @@ export interface ApiKeyFieldRefs {
   readonly expiresAt: Prisma.FieldRef<"ApiKey", 'DateTime'>
   readonly budgetLimit: Prisma.FieldRef<"ApiKey", 'Decimal'>
   readonly budgetUsed: Prisma.FieldRef<"ApiKey", 'Decimal'>
-  readonly ipWhitelist: Prisma.FieldRef<"ApiKey", 'Json'>
+  readonly ipWhitelist: Prisma.FieldRef<"ApiKey", 'String[]'>
   readonly lastUsedAt: Prisma.FieldRef<"ApiKey", 'DateTime'>
   readonly revokedAt: Prisma.FieldRef<"ApiKey", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"ApiKey", 'DateTime'>

@@ -127,7 +127,7 @@ model ApiKey {
   expiresAt    DateTime?
   budgetLimit  Decimal?  @db.Decimal(18, 2)
   budgetUsed   Decimal   @default(0) @db.Decimal(18, 2)
-  ipWhitelist  Json?
+  ipWhitelist  String[] @default([])
   lastUsedAt   DateTime?
   revokedAt    DateTime?
   createdAt    DateTime  @default(now())
