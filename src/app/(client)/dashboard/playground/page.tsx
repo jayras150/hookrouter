@@ -1,5 +1,6 @@
 "use client";
 
+import { MessageContent } from "@/components/client/playground-message";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -9,7 +10,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Slider } from "@/components/ui/slider";
 import { Textarea } from "@/components/ui/textarea";
@@ -55,6 +55,7 @@ export default function PlaygroundPage() {
     completionTokens: number;
     costIdr: number;
   } | null>(null);
+  const [preview, setPreview] = useState<{ language: string; code: string } | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
 
   const { loading: modelsLoading, error: modelsError } = useAsyncData(async () => {
@@ -238,14 +239,14 @@ export default function PlaygroundPage() {
                 messages.map((m, i) => (
                   <div
                     key={i}
-                    className={`max-w-[85%] rounded-lg px-3 py-2 text-sm ${
+                    className={`max-w-[90%] text-sm ${
                       m.role === "user"
-                        ? "ml-auto bg-gradient-to-br from-[#d62839] to-[#9e1e2c] text-white shadow-lg shadow-[#d62839]/20"
-                        : "border border-border bg-card text-foreground"
+                        ? "ml-auto rounded-3xl bg-muted px-4 py-3 text-foreground"
+                        : "mr-auto w-full px-1 py-3 text-foreground"
                     }`}
                   >
-                    <pre className="whitespace-pre-wrap font-sans">{m.content}</pre>
-                    <div className="mt-2 flex justify-end gap-1 border-t border-border/60 pt-2"><Button type="button" variant="ghost" size="icon" className="h-7 w-7" onClick={() => copyResponse(m.content)} title="Copy pesan" aria-label="Copy pesan"><Copy className="h-3.5 w-3.5" /></Button>{m.role === "user" ? <Button type="button" variant="ghost" size="icon" className="h-7 w-7" onClick={() => editResponse(i, m.content)} title="Edit pesan" aria-label="Edit pesan"><Pencil className="h-3.5 w-3.5" /></Button> : null}</div>
+                    <MessageContent content={m.content} onPreview={setPreview} />
+                    <div className="mt-2 flex gap-1"><Button type="button" variant="ghost" size="icon" className="h-7 w-7" onClick={() => copyResponse(m.content)} title="Copy pesan" aria-label="Copy pesan"><Copy className="h-3.5 w-3.5" /></Button>{m.role === "user" ? <Button type="button" variant="ghost" size="icon" className="h-7 w-7" onClick={() => editResponse(i, m.content)} title="Edit pesan" aria-label="Edit pesan"><Pencil className="h-3.5 w-3.5" /></Button> : null}</div>
                   </div>
                 ))
               )}
@@ -257,8 +258,17 @@ export default function PlaygroundPage() {
               <div ref={bottomRef} />
             </div>
 
+            {preview && (
+              <div className="mt-4 overflow-hidden rounded-xl border bg-background">
+                <div className="flex items-center justify-between border-b px-3 py-2 text-sm">
+                  <span>Pratinjau {preview.language.toUpperCase()} (skrip nonaktif)</span>
+                  <Button type="button" variant="ghost" size="sm" onClick={() => setPreview(null)}>Tutup</Button>
+                </div>
+                <iframe title="Pratinjau HTML" sandbox="" srcDoc={`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">${preview.code}`} className="h-80 w-full bg-white" />
+              </div>
+            )}
             <div className="mt-4 flex gap-2 rounded-2xl border border-border bg-muted/40 p-2">
-              <Input
+              <Textarea
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={(e) => {
