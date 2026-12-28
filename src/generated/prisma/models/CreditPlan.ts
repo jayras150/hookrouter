@@ -277,7 +277,6 @@ export type CreditPlanOrderByWithRelationInput = {
   sortOrder?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  _relevance?: Prisma.CreditPlanOrderByRelevanceInput
 }
 
 export type CreditPlanWhereUniqueInput = Prisma.AtLeast<{
@@ -421,12 +420,6 @@ export type CreditPlanUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type CreditPlanOrderByRelevanceInput = {
-  fields: Prisma.CreditPlanOrderByRelevanceFieldEnum | Prisma.CreditPlanOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
-}
-
 export type CreditPlanCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -493,7 +486,31 @@ export type CreditPlanSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   updatedAt?: boolean
 }, ExtArgs["result"]["creditPlan"]>
 
+export type CreditPlanSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  name?: boolean
+  description?: boolean
+  amountIdr?: boolean
+  tokenCredits?: boolean
+  accent?: boolean
+  active?: boolean
+  sortOrder?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+}, ExtArgs["result"]["creditPlan"]>
 
+export type CreditPlanSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  name?: boolean
+  description?: boolean
+  amountIdr?: boolean
+  tokenCredits?: boolean
+  accent?: boolean
+  active?: boolean
+  sortOrder?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+}, ExtArgs["result"]["creditPlan"]>
 
 export type CreditPlanSelectScalar = {
   id?: boolean
@@ -642,6 +659,30 @@ export interface CreditPlanDelegate<ExtArgs extends runtime.Types.Extensions.Int
   createMany<T extends CreditPlanCreateManyArgs>(args?: Prisma.SelectSubset<T, CreditPlanCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many CreditPlans and returns the data saved in the database.
+   * @param {CreditPlanCreateManyAndReturnArgs} args - Arguments to create many CreditPlans.
+   * @example
+   * // Create many CreditPlans
+   * const creditPlan = await prisma.creditPlan.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many CreditPlans and only return the `id`
+   * const creditPlanWithIdOnly = await prisma.creditPlan.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends CreditPlanCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, CreditPlanCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditPlanPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a CreditPlan.
    * @param {CreditPlanDeleteArgs} args - Arguments to delete one CreditPlan.
    * @example
@@ -704,6 +745,36 @@ export interface CreditPlanDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * 
    */
   updateMany<T extends CreditPlanUpdateManyArgs>(args: Prisma.SelectSubset<T, CreditPlanUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more CreditPlans and returns the data updated in the database.
+   * @param {CreditPlanUpdateManyAndReturnArgs} args - Arguments to update many CreditPlans.
+   * @example
+   * // Update many CreditPlans
+   * const creditPlan = await prisma.creditPlan.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more CreditPlans and only return the `id`
+   * const creditPlanWithIdOnly = await prisma.creditPlan.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends CreditPlanUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, CreditPlanUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CreditPlanPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one CreditPlan.
@@ -1112,6 +1183,25 @@ export type CreditPlanCreateManyArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
+ * CreditPlan createManyAndReturn
+ */
+export type CreditPlanCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditPlan
+   */
+  select?: Prisma.CreditPlanSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditPlan
+   */
+  omit?: Prisma.CreditPlanOmit<ExtArgs> | null
+  /**
+   * The data used to create many CreditPlans.
+   */
+  data: Prisma.CreditPlanCreateManyInput | Prisma.CreditPlanCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
  * CreditPlan update
  */
 export type CreditPlanUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1137,6 +1227,32 @@ export type CreditPlanUpdateArgs<ExtArgs extends runtime.Types.Extensions.Intern
  * CreditPlan updateMany
  */
 export type CreditPlanUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * The data used to update CreditPlans.
+   */
+  data: Prisma.XOR<Prisma.CreditPlanUpdateManyMutationInput, Prisma.CreditPlanUncheckedUpdateManyInput>
+  /**
+   * Filter which CreditPlans to update
+   */
+  where?: Prisma.CreditPlanWhereInput
+  /**
+   * Limit how many CreditPlans to update.
+   */
+  limit?: number
+}
+
+/**
+ * CreditPlan updateManyAndReturn
+ */
+export type CreditPlanUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CreditPlan
+   */
+  select?: Prisma.CreditPlanSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the CreditPlan
+   */
+  omit?: Prisma.CreditPlanOmit<ExtArgs> | null
   /**
    * The data used to update CreditPlans.
    */

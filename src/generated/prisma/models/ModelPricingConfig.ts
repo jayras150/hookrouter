@@ -322,7 +322,6 @@ export type ModelPricingConfigOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   model?: Prisma.ModelAliasOrderByWithRelationInput
-  _relevance?: Prisma.ModelPricingConfigOrderByRelevanceInput
 }
 
 export type ModelPricingConfigWhereUniqueInput = Prisma.AtLeast<{
@@ -494,12 +493,6 @@ export type ModelPricingConfigUncheckedUpdateManyInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ModelPricingConfigOrderByRelevanceInput = {
-  fields: Prisma.ModelPricingConfigOrderByRelevanceFieldEnum | Prisma.ModelPricingConfigOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type ModelPricingConfigCountOrderByAggregateInput = {
@@ -710,7 +703,39 @@ export type ModelPricingConfigSelect<ExtArgs extends runtime.Types.Extensions.In
   model?: boolean | Prisma.ModelAliasDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["modelPricingConfig"]>
 
+export type ModelPricingConfigSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  modelId?: boolean
+  displayName?: boolean
+  inputPriceUsdPer1m?: boolean
+  outputPriceUsdPer1m?: boolean
+  inputPriceIdrPer1k?: boolean
+  outputPriceIdrPer1k?: boolean
+  inputMultiplier?: boolean
+  outputMultiplier?: boolean
+  cachedMultiplier?: boolean
+  isActive?: boolean
+  updatedAt?: boolean
+  createdAt?: boolean
+  model?: boolean | Prisma.ModelAliasDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["modelPricingConfig"]>
 
+export type ModelPricingConfigSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  modelId?: boolean
+  displayName?: boolean
+  inputPriceUsdPer1m?: boolean
+  outputPriceUsdPer1m?: boolean
+  inputPriceIdrPer1k?: boolean
+  outputPriceIdrPer1k?: boolean
+  inputMultiplier?: boolean
+  outputMultiplier?: boolean
+  cachedMultiplier?: boolean
+  isActive?: boolean
+  updatedAt?: boolean
+  createdAt?: boolean
+  model?: boolean | Prisma.ModelAliasDefaultArgs<ExtArgs>
+}, ExtArgs["result"]["modelPricingConfig"]>
 
 export type ModelPricingConfigSelectScalar = {
   id?: boolean
@@ -730,6 +755,12 @@ export type ModelPricingConfigSelectScalar = {
 
 export type ModelPricingConfigOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "modelId" | "displayName" | "inputPriceUsdPer1m" | "outputPriceUsdPer1m" | "inputPriceIdrPer1k" | "outputPriceIdrPer1k" | "inputMultiplier" | "outputMultiplier" | "cachedMultiplier" | "isActive" | "updatedAt" | "createdAt", ExtArgs["result"]["modelPricingConfig"]>
 export type ModelPricingConfigInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  model?: boolean | Prisma.ModelAliasDefaultArgs<ExtArgs>
+}
+export type ModelPricingConfigIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  model?: boolean | Prisma.ModelAliasDefaultArgs<ExtArgs>
+}
+export type ModelPricingConfigIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   model?: boolean | Prisma.ModelAliasDefaultArgs<ExtArgs>
 }
 
@@ -870,6 +901,30 @@ export interface ModelPricingConfigDelegate<ExtArgs extends runtime.Types.Extens
   createMany<T extends ModelPricingConfigCreateManyArgs>(args?: Prisma.SelectSubset<T, ModelPricingConfigCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many ModelPricingConfigs and returns the data saved in the database.
+   * @param {ModelPricingConfigCreateManyAndReturnArgs} args - Arguments to create many ModelPricingConfigs.
+   * @example
+   * // Create many ModelPricingConfigs
+   * const modelPricingConfig = await prisma.modelPricingConfig.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many ModelPricingConfigs and only return the `id`
+   * const modelPricingConfigWithIdOnly = await prisma.modelPricingConfig.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends ModelPricingConfigCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, ModelPricingConfigCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ModelPricingConfigPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a ModelPricingConfig.
    * @param {ModelPricingConfigDeleteArgs} args - Arguments to delete one ModelPricingConfig.
    * @example
@@ -932,6 +987,36 @@ export interface ModelPricingConfigDelegate<ExtArgs extends runtime.Types.Extens
    * 
    */
   updateMany<T extends ModelPricingConfigUpdateManyArgs>(args: Prisma.SelectSubset<T, ModelPricingConfigUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more ModelPricingConfigs and returns the data updated in the database.
+   * @param {ModelPricingConfigUpdateManyAndReturnArgs} args - Arguments to update many ModelPricingConfigs.
+   * @example
+   * // Update many ModelPricingConfigs
+   * const modelPricingConfig = await prisma.modelPricingConfig.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more ModelPricingConfigs and only return the `id`
+   * const modelPricingConfigWithIdOnly = await prisma.modelPricingConfig.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends ModelPricingConfigUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, ModelPricingConfigUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ModelPricingConfigPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one ModelPricingConfig.
@@ -1368,6 +1453,29 @@ export type ModelPricingConfigCreateManyArgs<ExtArgs extends runtime.Types.Exten
 }
 
 /**
+ * ModelPricingConfig createManyAndReturn
+ */
+export type ModelPricingConfigCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ModelPricingConfig
+   */
+  select?: Prisma.ModelPricingConfigSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the ModelPricingConfig
+   */
+  omit?: Prisma.ModelPricingConfigOmit<ExtArgs> | null
+  /**
+   * The data used to create many ModelPricingConfigs.
+   */
+  data: Prisma.ModelPricingConfigCreateManyInput | Prisma.ModelPricingConfigCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ModelPricingConfigIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * ModelPricingConfig update
  */
 export type ModelPricingConfigUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1409,6 +1517,36 @@ export type ModelPricingConfigUpdateManyArgs<ExtArgs extends runtime.Types.Exten
    * Limit how many ModelPricingConfigs to update.
    */
   limit?: number
+}
+
+/**
+ * ModelPricingConfig updateManyAndReturn
+ */
+export type ModelPricingConfigUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ModelPricingConfig
+   */
+  select?: Prisma.ModelPricingConfigSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the ModelPricingConfig
+   */
+  omit?: Prisma.ModelPricingConfigOmit<ExtArgs> | null
+  /**
+   * The data used to update ModelPricingConfigs.
+   */
+  data: Prisma.XOR<Prisma.ModelPricingConfigUpdateManyMutationInput, Prisma.ModelPricingConfigUncheckedUpdateManyInput>
+  /**
+   * Filter which ModelPricingConfigs to update
+   */
+  where?: Prisma.ModelPricingConfigWhereInput
+  /**
+   * Limit how many ModelPricingConfigs to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ModelPricingConfigIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

@@ -378,7 +378,6 @@ export type ModelAliasOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   requestLogs?: Prisma.RequestLogOrderByRelationAggregateInput
   pricingConfig?: Prisma.ModelPricingConfigOrderByWithRelationInput
-  _relevance?: Prisma.ModelAliasOrderByRelevanceInput
 }
 
 export type ModelAliasWhereUniqueInput = Prisma.AtLeast<{
@@ -625,12 +624,6 @@ export type ModelAliasUncheckedUpdateManyInput = {
 export type ModelAliasScalarRelationFilter = {
   is?: Prisma.ModelAliasWhereInput
   isNot?: Prisma.ModelAliasWhereInput
-}
-
-export type ModelAliasOrderByRelevanceInput = {
-  fields: Prisma.ModelAliasOrderByRelevanceFieldEnum | Prisma.ModelAliasOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type ModelAliasCountOrderByAggregateInput = {
@@ -1038,7 +1031,49 @@ export type ModelAliasSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   _count?: boolean | Prisma.ModelAliasCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["modelAlias"]>
 
+export type ModelAliasSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  slug?: boolean
+  name?: boolean
+  description?: boolean
+  category?: boolean
+  upstreamModel?: boolean
+  contextWindow?: boolean
+  maxOutputTokens?: boolean
+  defaultTemperature?: boolean
+  rpm?: boolean
+  tpm?: boolean
+  priceInput?: boolean
+  priceOutput?: boolean
+  systemGuardEnabled?: boolean
+  guardPrompt?: boolean
+  identityTemplate?: boolean
+  active?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+}, ExtArgs["result"]["modelAlias"]>
 
+export type ModelAliasSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  slug?: boolean
+  name?: boolean
+  description?: boolean
+  category?: boolean
+  upstreamModel?: boolean
+  contextWindow?: boolean
+  maxOutputTokens?: boolean
+  defaultTemperature?: boolean
+  rpm?: boolean
+  tpm?: boolean
+  priceInput?: boolean
+  priceOutput?: boolean
+  systemGuardEnabled?: boolean
+  guardPrompt?: boolean
+  identityTemplate?: boolean
+  active?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+}, ExtArgs["result"]["modelAlias"]>
 
 export type ModelAliasSelectScalar = {
   id?: boolean
@@ -1068,6 +1103,8 @@ export type ModelAliasInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   pricingConfig?: boolean | Prisma.ModelAlias$pricingConfigArgs<ExtArgs>
   _count?: boolean | Prisma.ModelAliasCountOutputTypeDefaultArgs<ExtArgs>
 }
+export type ModelAliasIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type ModelAliasIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $ModelAliasPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "ModelAlias"
@@ -1213,6 +1250,30 @@ export interface ModelAliasDelegate<ExtArgs extends runtime.Types.Extensions.Int
   createMany<T extends ModelAliasCreateManyArgs>(args?: Prisma.SelectSubset<T, ModelAliasCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many ModelAliases and returns the data saved in the database.
+   * @param {ModelAliasCreateManyAndReturnArgs} args - Arguments to create many ModelAliases.
+   * @example
+   * // Create many ModelAliases
+   * const modelAlias = await prisma.modelAlias.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many ModelAliases and only return the `id`
+   * const modelAliasWithIdOnly = await prisma.modelAlias.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends ModelAliasCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, ModelAliasCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ModelAliasPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a ModelAlias.
    * @param {ModelAliasDeleteArgs} args - Arguments to delete one ModelAlias.
    * @example
@@ -1275,6 +1336,36 @@ export interface ModelAliasDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * 
    */
   updateMany<T extends ModelAliasUpdateManyArgs>(args: Prisma.SelectSubset<T, ModelAliasUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more ModelAliases and returns the data updated in the database.
+   * @param {ModelAliasUpdateManyAndReturnArgs} args - Arguments to update many ModelAliases.
+   * @example
+   * // Update many ModelAliases
+   * const modelAlias = await prisma.modelAlias.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more ModelAliases and only return the `id`
+   * const modelAliasWithIdOnly = await prisma.modelAlias.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends ModelAliasUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, ModelAliasUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ModelAliasPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one ModelAlias.
@@ -1718,6 +1809,25 @@ export type ModelAliasCreateManyArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
+ * ModelAlias createManyAndReturn
+ */
+export type ModelAliasCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ModelAlias
+   */
+  select?: Prisma.ModelAliasSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the ModelAlias
+   */
+  omit?: Prisma.ModelAliasOmit<ExtArgs> | null
+  /**
+   * The data used to create many ModelAliases.
+   */
+  data: Prisma.ModelAliasCreateManyInput | Prisma.ModelAliasCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
  * ModelAlias update
  */
 export type ModelAliasUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1747,6 +1857,32 @@ export type ModelAliasUpdateArgs<ExtArgs extends runtime.Types.Extensions.Intern
  * ModelAlias updateMany
  */
 export type ModelAliasUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * The data used to update ModelAliases.
+   */
+  data: Prisma.XOR<Prisma.ModelAliasUpdateManyMutationInput, Prisma.ModelAliasUncheckedUpdateManyInput>
+  /**
+   * Filter which ModelAliases to update
+   */
+  where?: Prisma.ModelAliasWhereInput
+  /**
+   * Limit how many ModelAliases to update.
+   */
+  limit?: number
+}
+
+/**
+ * ModelAlias updateManyAndReturn
+ */
+export type ModelAliasUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ModelAlias
+   */
+  select?: Prisma.ModelAliasSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the ModelAlias
+   */
+  omit?: Prisma.ModelAliasOmit<ExtArgs> | null
   /**
    * The data used to update ModelAliases.
    */

@@ -345,7 +345,6 @@ export type UpstreamKeyOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   requestLogs?: Prisma.RequestLogOrderByRelationAggregateInput
-  _relevance?: Prisma.UpstreamKeyOrderByRelevanceInput
 }
 
 export type UpstreamKeyWhereUniqueInput = Prisma.AtLeast<{
@@ -552,12 +551,6 @@ export type UpstreamKeyUncheckedUpdateManyInput = {
   lastFailedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type UpstreamKeyOrderByRelevanceInput = {
-  fields: Prisma.UpstreamKeyOrderByRelevanceFieldEnum | Prisma.UpstreamKeyOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type UpstreamKeyCountOrderByAggregateInput = {
@@ -820,7 +813,43 @@ export type UpstreamKeySelect<ExtArgs extends runtime.Types.Extensions.InternalA
   _count?: boolean | Prisma.UpstreamKeyCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["upstreamKey"]>
 
+export type UpstreamKeySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  provider?: boolean
+  label?: boolean
+  upstreamModel?: boolean
+  encryptedKey?: boolean
+  active?: boolean
+  quotaLimit?: boolean
+  usedQuota?: boolean
+  rateLimitPerMinute?: boolean
+  maxUsageUsdPerDay?: boolean
+  usageUsdToday?: boolean
+  usageDayKey?: boolean
+  failCount?: boolean
+  lastFailedAt?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+}, ExtArgs["result"]["upstreamKey"]>
 
+export type UpstreamKeySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  provider?: boolean
+  label?: boolean
+  upstreamModel?: boolean
+  encryptedKey?: boolean
+  active?: boolean
+  quotaLimit?: boolean
+  usedQuota?: boolean
+  rateLimitPerMinute?: boolean
+  maxUsageUsdPerDay?: boolean
+  usageUsdToday?: boolean
+  usageDayKey?: boolean
+  failCount?: boolean
+  lastFailedAt?: boolean
+  createdAt?: boolean
+  updatedAt?: boolean
+}, ExtArgs["result"]["upstreamKey"]>
 
 export type UpstreamKeySelectScalar = {
   id?: boolean
@@ -846,6 +875,8 @@ export type UpstreamKeyInclude<ExtArgs extends runtime.Types.Extensions.Internal
   requestLogs?: boolean | Prisma.UpstreamKey$requestLogsArgs<ExtArgs>
   _count?: boolean | Prisma.UpstreamKeyCountOutputTypeDefaultArgs<ExtArgs>
 }
+export type UpstreamKeyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type UpstreamKeyIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $UpstreamKeyPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "UpstreamKey"
@@ -987,6 +1018,30 @@ export interface UpstreamKeyDelegate<ExtArgs extends runtime.Types.Extensions.In
   createMany<T extends UpstreamKeyCreateManyArgs>(args?: Prisma.SelectSubset<T, UpstreamKeyCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many UpstreamKeys and returns the data saved in the database.
+   * @param {UpstreamKeyCreateManyAndReturnArgs} args - Arguments to create many UpstreamKeys.
+   * @example
+   * // Create many UpstreamKeys
+   * const upstreamKey = await prisma.upstreamKey.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many UpstreamKeys and only return the `id`
+   * const upstreamKeyWithIdOnly = await prisma.upstreamKey.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends UpstreamKeyCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, UpstreamKeyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UpstreamKeyPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a UpstreamKey.
    * @param {UpstreamKeyDeleteArgs} args - Arguments to delete one UpstreamKey.
    * @example
@@ -1049,6 +1104,36 @@ export interface UpstreamKeyDelegate<ExtArgs extends runtime.Types.Extensions.In
    * 
    */
   updateMany<T extends UpstreamKeyUpdateManyArgs>(args: Prisma.SelectSubset<T, UpstreamKeyUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more UpstreamKeys and returns the data updated in the database.
+   * @param {UpstreamKeyUpdateManyAndReturnArgs} args - Arguments to update many UpstreamKeys.
+   * @example
+   * // Update many UpstreamKeys
+   * const upstreamKey = await prisma.upstreamKey.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more UpstreamKeys and only return the `id`
+   * const upstreamKeyWithIdOnly = await prisma.upstreamKey.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends UpstreamKeyUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, UpstreamKeyUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UpstreamKeyPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one UpstreamKey.
@@ -1488,6 +1573,25 @@ export type UpstreamKeyCreateManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
+ * UpstreamKey createManyAndReturn
+ */
+export type UpstreamKeyCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UpstreamKey
+   */
+  select?: Prisma.UpstreamKeySelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the UpstreamKey
+   */
+  omit?: Prisma.UpstreamKeyOmit<ExtArgs> | null
+  /**
+   * The data used to create many UpstreamKeys.
+   */
+  data: Prisma.UpstreamKeyCreateManyInput | Prisma.UpstreamKeyCreateManyInput[]
+  skipDuplicates?: boolean
+}
+
+/**
  * UpstreamKey update
  */
 export type UpstreamKeyUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1517,6 +1621,32 @@ export type UpstreamKeyUpdateArgs<ExtArgs extends runtime.Types.Extensions.Inter
  * UpstreamKey updateMany
  */
 export type UpstreamKeyUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * The data used to update UpstreamKeys.
+   */
+  data: Prisma.XOR<Prisma.UpstreamKeyUpdateManyMutationInput, Prisma.UpstreamKeyUncheckedUpdateManyInput>
+  /**
+   * Filter which UpstreamKeys to update
+   */
+  where?: Prisma.UpstreamKeyWhereInput
+  /**
+   * Limit how many UpstreamKeys to update.
+   */
+  limit?: number
+}
+
+/**
+ * UpstreamKey updateManyAndReturn
+ */
+export type UpstreamKeyUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UpstreamKey
+   */
+  select?: Prisma.UpstreamKeySelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the UpstreamKey
+   */
+  omit?: Prisma.UpstreamKeyOmit<ExtArgs> | null
   /**
    * The data used to update UpstreamKeys.
    */

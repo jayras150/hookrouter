@@ -440,7 +440,6 @@ export type RequestLogOrderByWithRelationInput = {
   modelAlias?: Prisma.ModelAliasOrderByWithRelationInput
   upstreamKey?: Prisma.UpstreamKeyOrderByWithRelationInput
   proxy?: Prisma.ProxyNodeOrderByWithRelationInput
-  _relevance?: Prisma.RequestLogOrderByRelevanceInput
 }
 
 export type RequestLogWhereUniqueInput = Prisma.AtLeast<{
@@ -722,12 +721,6 @@ export type RequestLogListRelationFilter = {
 
 export type RequestLogOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
-}
-
-export type RequestLogOrderByRelevanceInput = {
-  fields: Prisma.RequestLogOrderByRelevanceFieldEnum | Prisma.RequestLogOrderByRelevanceFieldEnum[]
-  sort: Prisma.SortOrder
-  search: string
 }
 
 export type RequestLogCountOrderByAggregateInput = {
@@ -1990,7 +1983,67 @@ export type RequestLogSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   proxy?: boolean | Prisma.RequestLog$proxyArgs<ExtArgs>
 }, ExtArgs["result"]["requestLog"]>
 
+export type RequestLogSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  userId?: boolean
+  apiKeyId?: boolean
+  modelAliasId?: boolean
+  endpoint?: boolean
+  stream?: boolean
+  promptTokens?: boolean
+  completionTokens?: boolean
+  latencyMs?: boolean
+  statusCode?: boolean
+  costIdr?: boolean
+  cachedTokens?: boolean
+  billableTokens?: boolean
+  finalCostIdr?: boolean
+  appliedInputMultiplier?: boolean
+  appliedOutputMultiplier?: boolean
+  appliedCachedMultiplier?: boolean
+  usdToIdrRateUsed?: boolean
+  upstreamKeyId?: boolean
+  proxyId?: boolean
+  errorCode?: boolean
+  errorMessage?: boolean
+  createdAt?: boolean
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  apiKey?: boolean | Prisma.RequestLog$apiKeyArgs<ExtArgs>
+  modelAlias?: boolean | Prisma.RequestLog$modelAliasArgs<ExtArgs>
+  upstreamKey?: boolean | Prisma.RequestLog$upstreamKeyArgs<ExtArgs>
+  proxy?: boolean | Prisma.RequestLog$proxyArgs<ExtArgs>
+}, ExtArgs["result"]["requestLog"]>
 
+export type RequestLogSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
+  id?: boolean
+  userId?: boolean
+  apiKeyId?: boolean
+  modelAliasId?: boolean
+  endpoint?: boolean
+  stream?: boolean
+  promptTokens?: boolean
+  completionTokens?: boolean
+  latencyMs?: boolean
+  statusCode?: boolean
+  costIdr?: boolean
+  cachedTokens?: boolean
+  billableTokens?: boolean
+  finalCostIdr?: boolean
+  appliedInputMultiplier?: boolean
+  appliedOutputMultiplier?: boolean
+  appliedCachedMultiplier?: boolean
+  usdToIdrRateUsed?: boolean
+  upstreamKeyId?: boolean
+  proxyId?: boolean
+  errorCode?: boolean
+  errorMessage?: boolean
+  createdAt?: boolean
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  apiKey?: boolean | Prisma.RequestLog$apiKeyArgs<ExtArgs>
+  modelAlias?: boolean | Prisma.RequestLog$modelAliasArgs<ExtArgs>
+  upstreamKey?: boolean | Prisma.RequestLog$upstreamKeyArgs<ExtArgs>
+  proxy?: boolean | Prisma.RequestLog$proxyArgs<ExtArgs>
+}, ExtArgs["result"]["requestLog"]>
 
 export type RequestLogSelectScalar = {
   id?: boolean
@@ -2020,6 +2073,20 @@ export type RequestLogSelectScalar = {
 
 export type RequestLogOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "apiKeyId" | "modelAliasId" | "endpoint" | "stream" | "promptTokens" | "completionTokens" | "latencyMs" | "statusCode" | "costIdr" | "cachedTokens" | "billableTokens" | "finalCostIdr" | "appliedInputMultiplier" | "appliedOutputMultiplier" | "appliedCachedMultiplier" | "usdToIdrRateUsed" | "upstreamKeyId" | "proxyId" | "errorCode" | "errorMessage" | "createdAt", ExtArgs["result"]["requestLog"]>
 export type RequestLogInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  apiKey?: boolean | Prisma.RequestLog$apiKeyArgs<ExtArgs>
+  modelAlias?: boolean | Prisma.RequestLog$modelAliasArgs<ExtArgs>
+  upstreamKey?: boolean | Prisma.RequestLog$upstreamKeyArgs<ExtArgs>
+  proxy?: boolean | Prisma.RequestLog$proxyArgs<ExtArgs>
+}
+export type RequestLogIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  apiKey?: boolean | Prisma.RequestLog$apiKeyArgs<ExtArgs>
+  modelAlias?: boolean | Prisma.RequestLog$modelAliasArgs<ExtArgs>
+  upstreamKey?: boolean | Prisma.RequestLog$upstreamKeyArgs<ExtArgs>
+  proxy?: boolean | Prisma.RequestLog$proxyArgs<ExtArgs>
+}
+export type RequestLogIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   apiKey?: boolean | Prisma.RequestLog$apiKeyArgs<ExtArgs>
   modelAlias?: boolean | Prisma.RequestLog$modelAliasArgs<ExtArgs>
@@ -2178,6 +2245,30 @@ export interface RequestLogDelegate<ExtArgs extends runtime.Types.Extensions.Int
   createMany<T extends RequestLogCreateManyArgs>(args?: Prisma.SelectSubset<T, RequestLogCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
+   * Create many RequestLogs and returns the data saved in the database.
+   * @param {RequestLogCreateManyAndReturnArgs} args - Arguments to create many RequestLogs.
+   * @example
+   * // Create many RequestLogs
+   * const requestLog = await prisma.requestLog.createManyAndReturn({
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Create many RequestLogs and only return the `id`
+   * const requestLogWithIdOnly = await prisma.requestLog.createManyAndReturn({
+   *   select: { id: true },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  createManyAndReturn<T extends RequestLogCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, RequestLogCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RequestLogPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+  /**
    * Delete a RequestLog.
    * @param {RequestLogDeleteArgs} args - Arguments to delete one RequestLog.
    * @example
@@ -2240,6 +2331,36 @@ export interface RequestLogDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * 
    */
   updateMany<T extends RequestLogUpdateManyArgs>(args: Prisma.SelectSubset<T, RequestLogUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
+
+  /**
+   * Update zero or more RequestLogs and returns the data updated in the database.
+   * @param {RequestLogUpdateManyAndReturnArgs} args - Arguments to update many RequestLogs.
+   * @example
+   * // Update many RequestLogs
+   * const requestLog = await prisma.requestLog.updateManyAndReturn({
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * 
+   * // Update zero or more RequestLogs and only return the `id`
+   * const requestLogWithIdOnly = await prisma.requestLog.updateManyAndReturn({
+   *   select: { id: true },
+   *   where: {
+   *     // ... provide filter here
+   *   },
+   *   data: [
+   *     // ... provide data here
+   *   ]
+   * })
+   * Note, that providing `undefined` is treated as the value not being there.
+   * Read more here: https://pris.ly/d/null-undefined
+   * 
+   */
+  updateManyAndReturn<T extends RequestLogUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, RequestLogUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RequestLogPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one RequestLog.
@@ -2690,6 +2811,29 @@ export type RequestLogCreateManyArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
+ * RequestLog createManyAndReturn
+ */
+export type RequestLogCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RequestLog
+   */
+  select?: Prisma.RequestLogSelectCreateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the RequestLog
+   */
+  omit?: Prisma.RequestLogOmit<ExtArgs> | null
+  /**
+   * The data used to create many RequestLogs.
+   */
+  data: Prisma.RequestLogCreateManyInput | Prisma.RequestLogCreateManyInput[]
+  skipDuplicates?: boolean
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RequestLogIncludeCreateManyAndReturn<ExtArgs> | null
+}
+
+/**
  * RequestLog update
  */
 export type RequestLogUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2731,6 +2875,36 @@ export type RequestLogUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Limit how many RequestLogs to update.
    */
   limit?: number
+}
+
+/**
+ * RequestLog updateManyAndReturn
+ */
+export type RequestLogUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RequestLog
+   */
+  select?: Prisma.RequestLogSelectUpdateManyAndReturn<ExtArgs> | null
+  /**
+   * Omit specific fields from the RequestLog
+   */
+  omit?: Prisma.RequestLogOmit<ExtArgs> | null
+  /**
+   * The data used to update RequestLogs.
+   */
+  data: Prisma.XOR<Prisma.RequestLogUpdateManyMutationInput, Prisma.RequestLogUncheckedUpdateManyInput>
+  /**
+   * Filter which RequestLogs to update
+   */
+  where?: Prisma.RequestLogWhereInput
+  /**
+   * Limit how many RequestLogs to update.
+   */
+  limit?: number
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RequestLogIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
