@@ -26,7 +26,6 @@ import { Sparkles, RotateCcw } from "lucide-react";
 import { formatIDR } from "@/lib/utils";
 import { useAsyncData } from "@/hooks/use-async-data";
 import { toast } from "sonner";
-import { NeonGradientCard } from "@/components/magicui/neon-gradient-card";
 
 interface CatalogModel {
   id: string;
@@ -137,22 +136,20 @@ export default function PlaygroundPage() {
 
   return (
     <div className="space-y-6">
-      <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 shadow-2xl backdrop-blur-xl md:p-8">
-        <div className="absolute -right-20 -top-24 h-64 w-64 rounded-full bg-[#d62839]/20 blur-3xl" />
-        <div className="relative flex flex-wrap items-end justify-between gap-4">
+      <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-5 md:p-8">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <Badge className="mb-3 border-[#f5a623]/30 bg-[#f5a623]/10 text-[#b45309] dark:text-[#ffd48b]"><Sparkles className="mr-1 h-3.5 w-3.5" /> AI Studio</Badge>
             <h1 className="text-3xl font-semibold tracking-tight">Playground</h1>
-            <p className="mt-2 text-muted-foreground">
-          Uji model langsung dari browser tanpa menulis kode.
-            </p>
+            <p className="mt-2 text-muted-foreground">Uji model langsung dari browser tanpa menulis kode.</p>
           </div>
-          <Button variant="outline" className="border-border bg-background/70 text-foreground hover:bg-accent" onClick={() => { setMessages([]); setLastUsage(null); }}><RotateCcw className="mr-2 h-4 w-4" /> Percakapan baru</Button>
+          <Button variant="outline" className="border-border bg-background/70 text-foreground hover:bg-accent" onClick={() => { setMessages([]); setLastUsage(null); setPreview(null); setInput(""); }}><RotateCcw className="mr-2 h-4 w-4" /> Percakapan baru</Button>
         </div>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[300px_1fr]">
-        <NeonGradientCard className="items-stretch">
+      <div className="flex flex-col rounded-2xl border border-border bg-background">
+        <details className="border-b border-border px-4 py-2">
+          <summary className="cursor-pointer py-2 text-sm font-medium">Pengaturan model</summary>
           <Card className="w-full border-0 bg-transparent shadow-none">
           <CardHeader>
             <CardTitle>Konfigurasi</CardTitle>
@@ -225,9 +222,8 @@ export default function PlaygroundPage() {
             ) : null}
           </CardContent>
           </Card>
-        </NeonGradientCard>
+        </details>
 
-        <NeonGradientCard className="min-h-[620px] items-stretch">
         <Card className="flex min-h-[620px] w-full flex-col border-0 bg-transparent shadow-none">
           <CardContent className="flex flex-1 flex-col pt-6">
             <div className="flex-1 space-y-4 overflow-y-auto rounded-2xl border border-border bg-muted/40 p-4 min-h-[390px]">
@@ -290,7 +286,6 @@ export default function PlaygroundPage() {
             </div>
           </CardContent>
         </Card>
-        </NeonGradientCard>
       </div>
     </div>
   );
