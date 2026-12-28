@@ -7,13 +7,13 @@ import { MagicCard } from "@/components/magicui/magic-card";
 import { formatIDR, formatCompact } from "@/lib/utils";
 import { ModelReliability } from "@/components/model-reliability";
 import { toast } from "sonner";
-import { Search, Copy, Check, Cpu, Zap, Eye, Boxes } from "lucide-react";
+import { Search, Copy, Check, Cpu, Zap, Eye, Boxes, type LucideIcon } from "lucide-react";
 
 type CatalogModel = {
   id: string;
   slug: string;
   name: string;
-  category: "CHAT" | "VISION" | "EMBEDDING";
+  category: string;
   contextWindow: number;
   rpm?: number;
   priceInput: number;
@@ -23,17 +23,17 @@ type CatalogModel = {
 
 type ModelLog = { modelAliasId: string; statusCode: number; createdAt: string };
 
-const CATEGORY_VARIANT = {
+const CATEGORY_VARIANT: Record<string, "default" | "info" | "warning"> = {
   CHAT: "default",
   VISION: "info",
   EMBEDDING: "warning",
-} as const;
+};
 
-const CATEGORY_ICON = {
+const CATEGORY_ICON: Record<string, LucideIcon> = {
   CHAT: Cpu,
   VISION: Eye,
   EMBEDDING: Boxes,
-} as const;
+};
 
 export function ModelCatalogGrid({
   models,

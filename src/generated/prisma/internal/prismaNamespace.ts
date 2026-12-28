@@ -1810,34 +1810,6 @@ export type ListStringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMod
 
 
 /**
- * Reference to a field of type 'Role'
- */
-export type EnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Role'>
-    
-
-
-/**
- * Reference to a field of type 'Role[]'
- */
-export type ListEnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Role[]'>
-    
-
-
-/**
- * Reference to a field of type 'UserStatus'
- */
-export type EnumUserStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserStatus'>
-    
-
-
-/**
- * Reference to a field of type 'UserStatus[]'
- */
-export type ListEnumUserStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UserStatus[]'>
-    
-
-
-/**
  * Reference to a field of type 'Decimal'
  */
 export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
@@ -1887,20 +1859,6 @@ export type ListDateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaM
 
 
 /**
- * Reference to a field of type 'ModelCategory'
- */
-export type EnumModelCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ModelCategory'>
-    
-
-
-/**
- * Reference to a field of type 'ModelCategory[]'
- */
-export type ListEnumModelCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ModelCategory[]'>
-    
-
-
-/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -1911,20 +1869,6 @@ export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, '
  * Reference to a field of type 'Float[]'
  */
 export type ListFloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float[]'>
-    
-
-
-/**
- * Reference to a field of type 'UpstreamProvider'
- */
-export type EnumUpstreamProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UpstreamProvider'>
-    
-
-
-/**
- * Reference to a field of type 'UpstreamProvider[]'
- */
-export type ListEnumUpstreamProviderFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UpstreamProvider[]'>
     
 
 
@@ -1943,62 +1887,6 @@ export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMod
 
 
 /**
- * Reference to a field of type 'ProxyProtocol'
- */
-export type EnumProxyProtocolFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProxyProtocol'>
-    
-
-
-/**
- * Reference to a field of type 'ProxyProtocol[]'
- */
-export type ListEnumProxyProtocolFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProxyProtocol[]'>
-    
-
-
-/**
- * Reference to a field of type 'ProxyStatus'
- */
-export type EnumProxyStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProxyStatus'>
-    
-
-
-/**
- * Reference to a field of type 'ProxyStatus[]'
- */
-export type ListEnumProxyStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ProxyStatus[]'>
-    
-
-
-/**
- * Reference to a field of type 'TransactionType'
- */
-export type EnumTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransactionType'>
-    
-
-
-/**
- * Reference to a field of type 'TransactionType[]'
- */
-export type ListEnumTransactionTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransactionType[]'>
-    
-
-
-/**
- * Reference to a field of type 'TransactionStatus'
- */
-export type EnumTransactionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransactionStatus'>
-    
-
-
-/**
- * Reference to a field of type 'TransactionStatus[]'
- */
-export type ListEnumTransactionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TransactionStatus[]'>
-    
-
-
-/**
  * Reference to a field of type 'Json'
  */
 export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
@@ -2009,20 +1897,6 @@ export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'J
  * Reference to a field of type 'QueryMode'
  */
 export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
-    
-
-
-/**
- * Reference to a field of type 'InvoiceStatus'
- */
-export type EnumInvoiceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceStatus'>
-    
-
-
-/**
- * Reference to a field of type 'InvoiceStatus[]'
- */
-export type ListEnumInvoiceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InvoiceStatus[]'>
     
 
 /**

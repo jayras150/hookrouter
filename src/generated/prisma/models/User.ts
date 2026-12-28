@@ -44,8 +44,8 @@ export type UserMinAggregateOutputType = {
   email: string | null
   name: string | null
   imageUrl: string | null
-  role: $Enums.Role | null
-  status: $Enums.UserStatus | null
+  role: string | null
+  status: string | null
   balance: runtime.Decimal | null
   autoRecharge: boolean | null
   rpmLimit: number | null
@@ -60,8 +60,8 @@ export type UserMaxAggregateOutputType = {
   email: string | null
   name: string | null
   imageUrl: string | null
-  role: $Enums.Role | null
-  status: $Enums.UserStatus | null
+  role: string | null
+  status: string | null
   balance: runtime.Decimal | null
   autoRecharge: boolean | null
   rpmLimit: number | null
@@ -241,8 +241,8 @@ export type UserGroupByOutputType = {
   email: string
   name: string
   imageUrl: string | null
-  role: $Enums.Role
-  status: $Enums.UserStatus
+  role: string
+  status: string
   balance: runtime.Decimal
   autoRecharge: boolean
   rpmLimit: number | null
@@ -280,8 +280,8 @@ export type UserWhereInput = {
   email?: Prisma.StringFilter<"User"> | string
   name?: Prisma.StringFilter<"User"> | string
   imageUrl?: Prisma.StringNullableFilter<"User"> | string | null
-  role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
-  status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
+  role?: Prisma.StringFilter<"User"> | string
+  status?: Prisma.StringFilter<"User"> | string
   balance?: Prisma.DecimalFilter<"User"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFilter<"User"> | boolean
   rpmLimit?: Prisma.IntNullableFilter<"User"> | number | null
@@ -327,8 +327,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   name?: Prisma.StringFilter<"User"> | string
   imageUrl?: Prisma.StringNullableFilter<"User"> | string | null
-  role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
-  status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
+  role?: Prisma.StringFilter<"User"> | string
+  status?: Prisma.StringFilter<"User"> | string
   balance?: Prisma.DecimalFilter<"User"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFilter<"User"> | boolean
   rpmLimit?: Prisma.IntNullableFilter<"User"> | number | null
@@ -373,8 +373,8 @@ export type UserScalarWhereWithAggregatesInput = {
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
   name?: Prisma.StringWithAggregatesFilter<"User"> | string
   imageUrl?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
-  role?: Prisma.EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
-  status?: Prisma.EnumUserStatusWithAggregatesFilter<"User"> | $Enums.UserStatus
+  role?: Prisma.StringWithAggregatesFilter<"User"> | string
+  status?: Prisma.StringWithAggregatesFilter<"User"> | string
   balance?: Prisma.DecimalWithAggregatesFilter<"User"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   rpmLimit?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null
@@ -389,8 +389,8 @@ export type UserCreateInput = {
   email: string
   name: string
   imageUrl?: string | null
-  role?: $Enums.Role
-  status?: $Enums.UserStatus
+  role?: string
+  status?: string
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
   rpmLimit?: number | null
@@ -411,8 +411,8 @@ export type UserUncheckedCreateInput = {
   email: string
   name: string
   imageUrl?: string | null
-  role?: $Enums.Role
-  status?: $Enums.UserStatus
+  role?: string
+  status?: string
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
   rpmLimit?: number | null
@@ -433,8 +433,8 @@ export type UserUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
   rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -455,8 +455,8 @@ export type UserUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
   rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -477,8 +477,8 @@ export type UserCreateManyInput = {
   email: string
   name: string
   imageUrl?: string | null
-  role?: $Enums.Role
-  status?: $Enums.UserStatus
+  role?: string
+  status?: string
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
   rpmLimit?: number | null
@@ -493,8 +493,8 @@ export type UserUpdateManyMutationInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
   rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -509,8 +509,8 @@ export type UserUncheckedUpdateManyInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
   rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -590,14 +590,6 @@ export type StringFieldUpdateOperationsInput = {
 
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
-}
-
-export type EnumRoleFieldUpdateOperationsInput = {
-  set?: $Enums.Role
-}
-
-export type EnumUserStatusFieldUpdateOperationsInput = {
-  set?: $Enums.UserStatus
 }
 
 export type DecimalFieldUpdateOperationsInput = {
@@ -714,8 +706,8 @@ export type UserCreateWithoutApiKeysInput = {
   email: string
   name: string
   imageUrl?: string | null
-  role?: $Enums.Role
-  status?: $Enums.UserStatus
+  role?: string
+  status?: string
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
   rpmLimit?: number | null
@@ -735,8 +727,8 @@ export type UserUncheckedCreateWithoutApiKeysInput = {
   email: string
   name: string
   imageUrl?: string | null
-  role?: $Enums.Role
-  status?: $Enums.UserStatus
+  role?: string
+  status?: string
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
   rpmLimit?: number | null
@@ -772,8 +764,8 @@ export type UserUpdateWithoutApiKeysInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
   rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -793,8 +785,8 @@ export type UserUncheckedUpdateWithoutApiKeysInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
   rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -814,8 +806,8 @@ export type UserCreateWithoutRequestLogsInput = {
   email: string
   name: string
   imageUrl?: string | null
-  role?: $Enums.Role
-  status?: $Enums.UserStatus
+  role?: string
+  status?: string
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
   rpmLimit?: number | null
@@ -835,8 +827,8 @@ export type UserUncheckedCreateWithoutRequestLogsInput = {
   email: string
   name: string
   imageUrl?: string | null
-  role?: $Enums.Role
-  status?: $Enums.UserStatus
+  role?: string
+  status?: string
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
   rpmLimit?: number | null
@@ -872,8 +864,8 @@ export type UserUpdateWithoutRequestLogsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
   rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -893,8 +885,8 @@ export type UserUncheckedUpdateWithoutRequestLogsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
   rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -914,8 +906,8 @@ export type UserCreateWithoutTransactionsInput = {
   email: string
   name: string
   imageUrl?: string | null
-  role?: $Enums.Role
-  status?: $Enums.UserStatus
+  role?: string
+  status?: string
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
   rpmLimit?: number | null
@@ -935,8 +927,8 @@ export type UserUncheckedCreateWithoutTransactionsInput = {
   email: string
   name: string
   imageUrl?: string | null
-  role?: $Enums.Role
-  status?: $Enums.UserStatus
+  role?: string
+  status?: string
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
   rpmLimit?: number | null
@@ -972,8 +964,8 @@ export type UserUpdateWithoutTransactionsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
   rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -993,8 +985,8 @@ export type UserUncheckedUpdateWithoutTransactionsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
   rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1014,8 +1006,8 @@ export type UserCreateWithoutInvoicesInput = {
   email: string
   name: string
   imageUrl?: string | null
-  role?: $Enums.Role
-  status?: $Enums.UserStatus
+  role?: string
+  status?: string
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
   rpmLimit?: number | null
@@ -1035,8 +1027,8 @@ export type UserUncheckedCreateWithoutInvoicesInput = {
   email: string
   name: string
   imageUrl?: string | null
-  role?: $Enums.Role
-  status?: $Enums.UserStatus
+  role?: string
+  status?: string
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
   rpmLimit?: number | null
@@ -1072,8 +1064,8 @@ export type UserUpdateWithoutInvoicesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
   rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1093,8 +1085,8 @@ export type UserUncheckedUpdateWithoutInvoicesInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
   rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1114,8 +1106,8 @@ export type UserCreateWithoutAlertSettingInput = {
   email: string
   name: string
   imageUrl?: string | null
-  role?: $Enums.Role
-  status?: $Enums.UserStatus
+  role?: string
+  status?: string
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
   rpmLimit?: number | null
@@ -1135,8 +1127,8 @@ export type UserUncheckedCreateWithoutAlertSettingInput = {
   email: string
   name: string
   imageUrl?: string | null
-  role?: $Enums.Role
-  status?: $Enums.UserStatus
+  role?: string
+  status?: string
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
   rpmLimit?: number | null
@@ -1172,8 +1164,8 @@ export type UserUpdateWithoutAlertSettingInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
   rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1193,8 +1185,8 @@ export type UserUncheckedUpdateWithoutAlertSettingInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
   rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1214,8 +1206,8 @@ export type UserCreateWithoutNotificationsInput = {
   email: string
   name: string
   imageUrl?: string | null
-  role?: $Enums.Role
-  status?: $Enums.UserStatus
+  role?: string
+  status?: string
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
   rpmLimit?: number | null
@@ -1235,8 +1227,8 @@ export type UserUncheckedCreateWithoutNotificationsInput = {
   email: string
   name: string
   imageUrl?: string | null
-  role?: $Enums.Role
-  status?: $Enums.UserStatus
+  role?: string
+  status?: string
   balance?: runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: boolean
   rpmLimit?: number | null
@@ -1272,8 +1264,8 @@ export type UserUpdateWithoutNotificationsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
   rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1293,8 +1285,8 @@ export type UserUncheckedUpdateWithoutNotificationsInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   imageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   balance?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   autoRecharge?: Prisma.BoolFieldUpdateOperationsInput | boolean
   rpmLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
@@ -1475,8 +1467,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     email: string
     name: string
     imageUrl: string | null
-    role: $Enums.Role
-    status: $Enums.UserStatus
+    role: string
+    status: string
     balance: runtime.Decimal
     autoRecharge: boolean
     rpmLimit: number | null
@@ -1917,8 +1909,8 @@ export interface UserFieldRefs {
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly name: Prisma.FieldRef<"User", 'String'>
   readonly imageUrl: Prisma.FieldRef<"User", 'String'>
-  readonly role: Prisma.FieldRef<"User", 'Role'>
-  readonly status: Prisma.FieldRef<"User", 'UserStatus'>
+  readonly role: Prisma.FieldRef<"User", 'String'>
+  readonly status: Prisma.FieldRef<"User", 'String'>
   readonly balance: Prisma.FieldRef<"User", 'Decimal'>
   readonly autoRecharge: Prisma.FieldRef<"User", 'Boolean'>
   readonly rpmLimit: Prisma.FieldRef<"User", 'Int'>

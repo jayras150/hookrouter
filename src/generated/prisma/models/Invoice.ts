@@ -40,7 +40,7 @@ export type InvoiceMinAggregateOutputType = {
   userId: string | null
   transactionId: string | null
   amount: runtime.Decimal | null
-  status: $Enums.InvoiceStatus | null
+  status: string | null
   paidAt: Date | null
   pdfPath: string | null
   createdAt: Date | null
@@ -53,7 +53,7 @@ export type InvoiceMaxAggregateOutputType = {
   userId: string | null
   transactionId: string | null
   amount: runtime.Decimal | null
-  status: $Enums.InvoiceStatus | null
+  status: string | null
   paidAt: Date | null
   pdfPath: string | null
   createdAt: Date | null
@@ -215,7 +215,7 @@ export type InvoiceGroupByOutputType = {
   userId: string
   transactionId: string
   amount: runtime.Decimal
-  status: $Enums.InvoiceStatus
+  status: string
   paidAt: Date | null
   pdfPath: string | null
   createdAt: Date
@@ -251,7 +251,7 @@ export type InvoiceWhereInput = {
   userId?: Prisma.StringFilter<"Invoice"> | string
   transactionId?: Prisma.StringFilter<"Invoice"> | string
   amount?: Prisma.DecimalFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumInvoiceStatusFilter<"Invoice"> | $Enums.InvoiceStatus
+  status?: Prisma.StringFilter<"Invoice"> | string
   paidAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
   pdfPath?: Prisma.StringNullableFilter<"Invoice"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
@@ -284,7 +284,7 @@ export type InvoiceWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.InvoiceWhereInput | Prisma.InvoiceWhereInput[]
   userId?: Prisma.StringFilter<"Invoice"> | string
   amount?: Prisma.DecimalFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumInvoiceStatusFilter<"Invoice"> | $Enums.InvoiceStatus
+  status?: Prisma.StringFilter<"Invoice"> | string
   paidAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
   pdfPath?: Prisma.StringNullableFilter<"Invoice"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
@@ -320,7 +320,7 @@ export type InvoiceScalarWhereWithAggregatesInput = {
   userId?: Prisma.StringWithAggregatesFilter<"Invoice"> | string
   transactionId?: Prisma.StringWithAggregatesFilter<"Invoice"> | string
   amount?: Prisma.DecimalWithAggregatesFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumInvoiceStatusWithAggregatesFilter<"Invoice"> | $Enums.InvoiceStatus
+  status?: Prisma.StringWithAggregatesFilter<"Invoice"> | string
   paidAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Invoice"> | Date | string | null
   pdfPath?: Prisma.StringNullableWithAggregatesFilter<"Invoice"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Invoice"> | Date | string
@@ -331,7 +331,7 @@ export type InvoiceCreateInput = {
   id?: string
   invoiceNumber: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: $Enums.InvoiceStatus
+  status?: string
   paidAt?: Date | string | null
   pdfPath?: string | null
   createdAt?: Date | string
@@ -346,7 +346,7 @@ export type InvoiceUncheckedCreateInput = {
   userId: string
   transactionId: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: $Enums.InvoiceStatus
+  status?: string
   paidAt?: Date | string | null
   pdfPath?: string | null
   createdAt?: Date | string
@@ -357,7 +357,7 @@ export type InvoiceUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pdfPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -372,7 +372,7 @@ export type InvoiceUncheckedUpdateInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   transactionId?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pdfPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -385,7 +385,7 @@ export type InvoiceCreateManyInput = {
   userId: string
   transactionId: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: $Enums.InvoiceStatus
+  status?: string
   paidAt?: Date | string | null
   pdfPath?: string | null
   createdAt?: Date | string
@@ -396,7 +396,7 @@ export type InvoiceUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pdfPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -409,7 +409,7 @@ export type InvoiceUncheckedUpdateManyInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   transactionId?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pdfPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -552,15 +552,11 @@ export type InvoiceUncheckedUpdateOneWithoutTransactionNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.InvoiceUpdateToOneWithWhereWithoutTransactionInput, Prisma.InvoiceUpdateWithoutTransactionInput>, Prisma.InvoiceUncheckedUpdateWithoutTransactionInput>
 }
 
-export type EnumInvoiceStatusFieldUpdateOperationsInput = {
-  set?: $Enums.InvoiceStatus
-}
-
 export type InvoiceCreateWithoutUserInput = {
   id?: string
   invoiceNumber: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: $Enums.InvoiceStatus
+  status?: string
   paidAt?: Date | string | null
   pdfPath?: string | null
   createdAt?: Date | string
@@ -573,7 +569,7 @@ export type InvoiceUncheckedCreateWithoutUserInput = {
   invoiceNumber: string
   transactionId: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: $Enums.InvoiceStatus
+  status?: string
   paidAt?: Date | string | null
   pdfPath?: string | null
   createdAt?: Date | string
@@ -615,7 +611,7 @@ export type InvoiceScalarWhereInput = {
   userId?: Prisma.StringFilter<"Invoice"> | string
   transactionId?: Prisma.StringFilter<"Invoice"> | string
   amount?: Prisma.DecimalFilter<"Invoice"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumInvoiceStatusFilter<"Invoice"> | $Enums.InvoiceStatus
+  status?: Prisma.StringFilter<"Invoice"> | string
   paidAt?: Prisma.DateTimeNullableFilter<"Invoice"> | Date | string | null
   pdfPath?: Prisma.StringNullableFilter<"Invoice"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Invoice"> | Date | string
@@ -626,7 +622,7 @@ export type InvoiceCreateWithoutTransactionInput = {
   id?: string
   invoiceNumber: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: $Enums.InvoiceStatus
+  status?: string
   paidAt?: Date | string | null
   pdfPath?: string | null
   createdAt?: Date | string
@@ -639,7 +635,7 @@ export type InvoiceUncheckedCreateWithoutTransactionInput = {
   invoiceNumber: string
   userId: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: $Enums.InvoiceStatus
+  status?: string
   paidAt?: Date | string | null
   pdfPath?: string | null
   createdAt?: Date | string
@@ -666,7 +662,7 @@ export type InvoiceUpdateWithoutTransactionInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pdfPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -679,7 +675,7 @@ export type InvoiceUncheckedUpdateWithoutTransactionInput = {
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pdfPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -691,7 +687,7 @@ export type InvoiceCreateManyUserInput = {
   invoiceNumber: string
   transactionId: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: $Enums.InvoiceStatus
+  status?: string
   paidAt?: Date | string | null
   pdfPath?: string | null
   createdAt?: Date | string
@@ -702,7 +698,7 @@ export type InvoiceUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pdfPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -715,7 +711,7 @@ export type InvoiceUncheckedUpdateWithoutUserInput = {
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   transactionId?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pdfPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -727,7 +723,7 @@ export type InvoiceUncheckedUpdateManyWithoutUserInput = {
   invoiceNumber?: Prisma.StringFieldUpdateOperationsInput | string
   transactionId?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   pdfPath?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -820,7 +816,7 @@ export type $InvoicePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     userId: string
     transactionId: string
     amount: runtime.Decimal
-    status: $Enums.InvoiceStatus
+    status: string
     paidAt: Date | null
     pdfPath: string | null
     createdAt: Date
@@ -1255,7 +1251,7 @@ export interface InvoiceFieldRefs {
   readonly userId: Prisma.FieldRef<"Invoice", 'String'>
   readonly transactionId: Prisma.FieldRef<"Invoice", 'String'>
   readonly amount: Prisma.FieldRef<"Invoice", 'Decimal'>
-  readonly status: Prisma.FieldRef<"Invoice", 'InvoiceStatus'>
+  readonly status: Prisma.FieldRef<"Invoice", 'String'>
   readonly paidAt: Prisma.FieldRef<"Invoice", 'DateTime'>
   readonly pdfPath: Prisma.FieldRef<"Invoice", 'String'>
   readonly createdAt: Prisma.FieldRef<"Invoice", 'DateTime'>

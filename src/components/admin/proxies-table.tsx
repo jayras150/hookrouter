@@ -30,9 +30,9 @@ import { Checkbox } from "@/components/ui/checkbox";
 
 export interface ProxyRow {
   id: string;
-  protocol: "HTTP" | "HTTPS" | "SOCKS5" | "SOCKS5H";
+  protocol: string;
   safeUrl: string;
-  status: "UNKNOWN" | "HEALTHY" | "DEGRADED" | "DEAD";
+  status: string;
   latencyMs: number | null;
   lastCheckedAt: string | null;
   failCount: number;
@@ -43,12 +43,12 @@ export interface ProxyRow {
   lastError: string | null;
 }
 
-const STATUS_VARIANT = {
+const STATUS_VARIANT: Record<string, "success" | "warning" | "destructive" | "secondary"> = {
   HEALTHY: "success",
   DEGRADED: "warning",
   DEAD: "destructive",
   UNKNOWN: "secondary",
-} as const;
+};
 
 export function ProxiesTable({ proxies }: { proxies: ProxyRow[] }) {
   const router = useRouter();

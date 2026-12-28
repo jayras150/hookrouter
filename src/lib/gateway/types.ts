@@ -1,7 +1,7 @@
-export type ModelCategory = "CHAT" | "VISION" | "EMBEDDING";
-export type ProxyProtocol = "HTTP" | "HTTPS" | "SOCKS5" | "SOCKS5H";
+export type ModelCategory = string;
+export type ProxyProtocol = string;
 export type ProxyStatus = "UNKNOWN" | "HEALTHY" | "DEGRADED" | "DEAD";
-export type UpstreamProvider = "SOLAR_MINI_4" | "SOLAR_PRO_4";
+export type UpstreamProvider = string;
 
 export interface GatewayErrorShape {
   code: string;

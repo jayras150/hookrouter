@@ -46,7 +46,7 @@ export type UpstreamKeySumAggregateOutputType = {
 
 export type UpstreamKeyMinAggregateOutputType = {
   id: string | null
-  provider: $Enums.UpstreamProvider | null
+  provider: string | null
   label: string | null
   upstreamModel: string | null
   encryptedKey: string | null
@@ -65,7 +65,7 @@ export type UpstreamKeyMinAggregateOutputType = {
 
 export type UpstreamKeyMaxAggregateOutputType = {
   id: string | null
-  provider: $Enums.UpstreamProvider | null
+  provider: string | null
   label: string | null
   upstreamModel: string | null
   encryptedKey: string | null
@@ -267,7 +267,7 @@ export type UpstreamKeyGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
 
 export type UpstreamKeyGroupByOutputType = {
   id: string
-  provider: $Enums.UpstreamProvider
+  provider: string
   label: string | null
   upstreamModel: string | null
   encryptedKey: string
@@ -309,7 +309,7 @@ export type UpstreamKeyWhereInput = {
   OR?: Prisma.UpstreamKeyWhereInput[]
   NOT?: Prisma.UpstreamKeyWhereInput | Prisma.UpstreamKeyWhereInput[]
   id?: Prisma.StringFilter<"UpstreamKey"> | string
-  provider?: Prisma.EnumUpstreamProviderFilter<"UpstreamKey"> | $Enums.UpstreamProvider
+  provider?: Prisma.StringFilter<"UpstreamKey"> | string
   label?: Prisma.StringNullableFilter<"UpstreamKey"> | string | null
   upstreamModel?: Prisma.StringNullableFilter<"UpstreamKey"> | string | null
   encryptedKey?: Prisma.StringFilter<"UpstreamKey"> | string
@@ -352,7 +352,7 @@ export type UpstreamKeyWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.UpstreamKeyWhereInput | Prisma.UpstreamKeyWhereInput[]
   OR?: Prisma.UpstreamKeyWhereInput[]
   NOT?: Prisma.UpstreamKeyWhereInput | Prisma.UpstreamKeyWhereInput[]
-  provider?: Prisma.EnumUpstreamProviderFilter<"UpstreamKey"> | $Enums.UpstreamProvider
+  provider?: Prisma.StringFilter<"UpstreamKey"> | string
   label?: Prisma.StringNullableFilter<"UpstreamKey"> | string | null
   upstreamModel?: Prisma.StringNullableFilter<"UpstreamKey"> | string | null
   encryptedKey?: Prisma.StringFilter<"UpstreamKey"> | string
@@ -399,7 +399,7 @@ export type UpstreamKeyScalarWhereWithAggregatesInput = {
   OR?: Prisma.UpstreamKeyScalarWhereWithAggregatesInput[]
   NOT?: Prisma.UpstreamKeyScalarWhereWithAggregatesInput | Prisma.UpstreamKeyScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"UpstreamKey"> | string
-  provider?: Prisma.EnumUpstreamProviderWithAggregatesFilter<"UpstreamKey"> | $Enums.UpstreamProvider
+  provider?: Prisma.StringWithAggregatesFilter<"UpstreamKey"> | string
   label?: Prisma.StringNullableWithAggregatesFilter<"UpstreamKey"> | string | null
   upstreamModel?: Prisma.StringNullableWithAggregatesFilter<"UpstreamKey"> | string | null
   encryptedKey?: Prisma.StringWithAggregatesFilter<"UpstreamKey"> | string
@@ -418,7 +418,7 @@ export type UpstreamKeyScalarWhereWithAggregatesInput = {
 
 export type UpstreamKeyCreateInput = {
   id?: string
-  provider: $Enums.UpstreamProvider
+  provider: string
   label?: string | null
   upstreamModel?: string | null
   encryptedKey: string
@@ -438,7 +438,7 @@ export type UpstreamKeyCreateInput = {
 
 export type UpstreamKeyUncheckedCreateInput = {
   id?: string
-  provider: $Enums.UpstreamProvider
+  provider: string
   label?: string | null
   upstreamModel?: string | null
   encryptedKey: string
@@ -458,7 +458,7 @@ export type UpstreamKeyUncheckedCreateInput = {
 
 export type UpstreamKeyUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  provider?: Prisma.EnumUpstreamProviderFieldUpdateOperationsInput | $Enums.UpstreamProvider
+  provider?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upstreamModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   encryptedKey?: Prisma.StringFieldUpdateOperationsInput | string
@@ -478,7 +478,7 @@ export type UpstreamKeyUpdateInput = {
 
 export type UpstreamKeyUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  provider?: Prisma.EnumUpstreamProviderFieldUpdateOperationsInput | $Enums.UpstreamProvider
+  provider?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upstreamModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   encryptedKey?: Prisma.StringFieldUpdateOperationsInput | string
@@ -498,7 +498,7 @@ export type UpstreamKeyUncheckedUpdateInput = {
 
 export type UpstreamKeyCreateManyInput = {
   id?: string
-  provider: $Enums.UpstreamProvider
+  provider: string
   label?: string | null
   upstreamModel?: string | null
   encryptedKey: string
@@ -517,7 +517,7 @@ export type UpstreamKeyCreateManyInput = {
 
 export type UpstreamKeyUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  provider?: Prisma.EnumUpstreamProviderFieldUpdateOperationsInput | $Enums.UpstreamProvider
+  provider?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upstreamModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   encryptedKey?: Prisma.StringFieldUpdateOperationsInput | string
@@ -536,7 +536,7 @@ export type UpstreamKeyUpdateManyMutationInput = {
 
 export type UpstreamKeyUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  provider?: Prisma.EnumUpstreamProviderFieldUpdateOperationsInput | $Enums.UpstreamProvider
+  provider?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upstreamModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   encryptedKey?: Prisma.StringFieldUpdateOperationsInput | string
@@ -633,10 +633,6 @@ export type UpstreamKeyNullableScalarRelationFilter = {
   isNot?: Prisma.UpstreamKeyWhereInput | null
 }
 
-export type EnumUpstreamProviderFieldUpdateOperationsInput = {
-  set?: $Enums.UpstreamProvider
-}
-
 export type NullableBigIntFieldUpdateOperationsInput = {
   set?: bigint | number | null
   increment?: bigint | number
@@ -671,7 +667,7 @@ export type UpstreamKeyUpdateOneWithoutRequestLogsNestedInput = {
 
 export type UpstreamKeyCreateWithoutRequestLogsInput = {
   id?: string
-  provider: $Enums.UpstreamProvider
+  provider: string
   label?: string | null
   upstreamModel?: string | null
   encryptedKey: string
@@ -690,7 +686,7 @@ export type UpstreamKeyCreateWithoutRequestLogsInput = {
 
 export type UpstreamKeyUncheckedCreateWithoutRequestLogsInput = {
   id?: string
-  provider: $Enums.UpstreamProvider
+  provider: string
   label?: string | null
   upstreamModel?: string | null
   encryptedKey: string
@@ -725,7 +721,7 @@ export type UpstreamKeyUpdateToOneWithWhereWithoutRequestLogsInput = {
 
 export type UpstreamKeyUpdateWithoutRequestLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  provider?: Prisma.EnumUpstreamProviderFieldUpdateOperationsInput | $Enums.UpstreamProvider
+  provider?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upstreamModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   encryptedKey?: Prisma.StringFieldUpdateOperationsInput | string
@@ -744,7 +740,7 @@ export type UpstreamKeyUpdateWithoutRequestLogsInput = {
 
 export type UpstreamKeyUncheckedUpdateWithoutRequestLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  provider?: Prisma.EnumUpstreamProviderFieldUpdateOperationsInput | $Enums.UpstreamProvider
+  provider?: Prisma.StringFieldUpdateOperationsInput | string
   label?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   upstreamModel?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   encryptedKey?: Prisma.StringFieldUpdateOperationsInput | string
@@ -885,7 +881,7 @@ export type $UpstreamKeyPayload<ExtArgs extends runtime.Types.Extensions.Interna
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    provider: $Enums.UpstreamProvider
+    provider: string
     label: string | null
     upstreamModel: string | null
     encryptedKey: string
@@ -1325,7 +1321,7 @@ export interface Prisma__UpstreamKeyClient<T, Null = never, ExtArgs extends runt
  */
 export interface UpstreamKeyFieldRefs {
   readonly id: Prisma.FieldRef<"UpstreamKey", 'String'>
-  readonly provider: Prisma.FieldRef<"UpstreamKey", 'UpstreamProvider'>
+  readonly provider: Prisma.FieldRef<"UpstreamKey", 'String'>
   readonly label: Prisma.FieldRef<"UpstreamKey", 'String'>
   readonly upstreamModel: Prisma.FieldRef<"UpstreamKey", 'String'>
   readonly encryptedKey: Prisma.FieldRef<"UpstreamKey", 'String'>

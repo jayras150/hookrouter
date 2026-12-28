@@ -32,7 +32,7 @@ export interface ModelAliasRow {
   id: string;
   slug: string;
   name: string;
-  category: "CHAT" | "VISION" | "EMBEDDING";
+  category: string;
   upstreamModel: string;
   contextWindow: number;
   maxOutputTokens: number;
@@ -46,11 +46,11 @@ export interface ModelAliasRow {
   pricingConfigured: boolean;
 }
 
-const CATEGORY_VARIANT = {
+const CATEGORY_VARIANT: Record<string, "default" | "info" | "warning"> = {
   CHAT: "default",
   VISION: "info",
   EMBEDDING: "warning",
-} as const;
+};
 
 export function ModelsTable({ models }: { models: ModelAliasRow[] }) {
   const router = useRouter();

@@ -29,8 +29,8 @@ export interface AdminUserRow {
   id: string;
   email: string;
   name: string;
-  role: "ADMIN" | "USER";
-  status: "ACTIVE" | "SUSPENDED";
+  role: string;
+  status: string;
   balance: number;
   apiKeyCount: number;
   createdAt: string;

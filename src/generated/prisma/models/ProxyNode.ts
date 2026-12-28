@@ -43,8 +43,8 @@ export type ProxyNodeSumAggregateOutputType = {
 export type ProxyNodeMinAggregateOutputType = {
   id: string | null
   urlEncrypted: string | null
-  protocol: $Enums.ProxyProtocol | null
-  status: $Enums.ProxyStatus | null
+  protocol: string | null
+  status: string | null
   latencyMs: number | null
   lastCheckedAt: Date | null
   failCount: number | null
@@ -60,8 +60,8 @@ export type ProxyNodeMinAggregateOutputType = {
 export type ProxyNodeMaxAggregateOutputType = {
   id: string | null
   urlEncrypted: string | null
-  protocol: $Enums.ProxyProtocol | null
-  status: $Enums.ProxyStatus | null
+  protocol: string | null
+  status: string | null
   latencyMs: number | null
   lastCheckedAt: Date | null
   failCount: number | null
@@ -248,8 +248,8 @@ export type ProxyNodeGroupByArgs<ExtArgs extends runtime.Types.Extensions.Intern
 export type ProxyNodeGroupByOutputType = {
   id: string
   urlEncrypted: string
-  protocol: $Enums.ProxyProtocol
-  status: $Enums.ProxyStatus
+  protocol: string
+  status: string
   latencyMs: number | null
   lastCheckedAt: Date | null
   failCount: number
@@ -288,8 +288,8 @@ export type ProxyNodeWhereInput = {
   NOT?: Prisma.ProxyNodeWhereInput | Prisma.ProxyNodeWhereInput[]
   id?: Prisma.StringFilter<"ProxyNode"> | string
   urlEncrypted?: Prisma.StringFilter<"ProxyNode"> | string
-  protocol?: Prisma.EnumProxyProtocolFilter<"ProxyNode"> | $Enums.ProxyProtocol
-  status?: Prisma.EnumProxyStatusFilter<"ProxyNode"> | $Enums.ProxyStatus
+  protocol?: Prisma.StringFilter<"ProxyNode"> | string
+  status?: Prisma.StringFilter<"ProxyNode"> | string
   latencyMs?: Prisma.IntNullableFilter<"ProxyNode"> | number | null
   lastCheckedAt?: Prisma.DateTimeNullableFilter<"ProxyNode"> | Date | string | null
   failCount?: Prisma.IntFilter<"ProxyNode"> | number
@@ -327,8 +327,8 @@ export type ProxyNodeWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ProxyNodeWhereInput[]
   NOT?: Prisma.ProxyNodeWhereInput | Prisma.ProxyNodeWhereInput[]
   urlEncrypted?: Prisma.StringFilter<"ProxyNode"> | string
-  protocol?: Prisma.EnumProxyProtocolFilter<"ProxyNode"> | $Enums.ProxyProtocol
-  status?: Prisma.EnumProxyStatusFilter<"ProxyNode"> | $Enums.ProxyStatus
+  protocol?: Prisma.StringFilter<"ProxyNode"> | string
+  status?: Prisma.StringFilter<"ProxyNode"> | string
   latencyMs?: Prisma.IntNullableFilter<"ProxyNode"> | number | null
   lastCheckedAt?: Prisma.DateTimeNullableFilter<"ProxyNode"> | Date | string | null
   failCount?: Prisma.IntFilter<"ProxyNode"> | number
@@ -370,8 +370,8 @@ export type ProxyNodeScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ProxyNodeScalarWhereWithAggregatesInput | Prisma.ProxyNodeScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"ProxyNode"> | string
   urlEncrypted?: Prisma.StringWithAggregatesFilter<"ProxyNode"> | string
-  protocol?: Prisma.EnumProxyProtocolWithAggregatesFilter<"ProxyNode"> | $Enums.ProxyProtocol
-  status?: Prisma.EnumProxyStatusWithAggregatesFilter<"ProxyNode"> | $Enums.ProxyStatus
+  protocol?: Prisma.StringWithAggregatesFilter<"ProxyNode"> | string
+  status?: Prisma.StringWithAggregatesFilter<"ProxyNode"> | string
   latencyMs?: Prisma.IntNullableWithAggregatesFilter<"ProxyNode"> | number | null
   lastCheckedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"ProxyNode"> | Date | string | null
   failCount?: Prisma.IntWithAggregatesFilter<"ProxyNode"> | number
@@ -387,8 +387,8 @@ export type ProxyNodeScalarWhereWithAggregatesInput = {
 export type ProxyNodeCreateInput = {
   id?: string
   urlEncrypted: string
-  protocol: $Enums.ProxyProtocol
-  status?: $Enums.ProxyStatus
+  protocol: string
+  status?: string
   latencyMs?: number | null
   lastCheckedAt?: Date | string | null
   failCount?: number
@@ -405,8 +405,8 @@ export type ProxyNodeCreateInput = {
 export type ProxyNodeUncheckedCreateInput = {
   id?: string
   urlEncrypted: string
-  protocol: $Enums.ProxyProtocol
-  status?: $Enums.ProxyStatus
+  protocol: string
+  status?: string
   latencyMs?: number | null
   lastCheckedAt?: Date | string | null
   failCount?: number
@@ -423,8 +423,8 @@ export type ProxyNodeUncheckedCreateInput = {
 export type ProxyNodeUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   urlEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
-  protocol?: Prisma.EnumProxyProtocolFieldUpdateOperationsInput | $Enums.ProxyProtocol
-  status?: Prisma.EnumProxyStatusFieldUpdateOperationsInput | $Enums.ProxyStatus
+  protocol?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lastCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -441,8 +441,8 @@ export type ProxyNodeUpdateInput = {
 export type ProxyNodeUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   urlEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
-  protocol?: Prisma.EnumProxyProtocolFieldUpdateOperationsInput | $Enums.ProxyProtocol
-  status?: Prisma.EnumProxyStatusFieldUpdateOperationsInput | $Enums.ProxyStatus
+  protocol?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lastCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -459,8 +459,8 @@ export type ProxyNodeUncheckedUpdateInput = {
 export type ProxyNodeCreateManyInput = {
   id?: string
   urlEncrypted: string
-  protocol: $Enums.ProxyProtocol
-  status?: $Enums.ProxyStatus
+  protocol: string
+  status?: string
   latencyMs?: number | null
   lastCheckedAt?: Date | string | null
   failCount?: number
@@ -476,8 +476,8 @@ export type ProxyNodeCreateManyInput = {
 export type ProxyNodeUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   urlEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
-  protocol?: Prisma.EnumProxyProtocolFieldUpdateOperationsInput | $Enums.ProxyProtocol
-  status?: Prisma.EnumProxyStatusFieldUpdateOperationsInput | $Enums.ProxyStatus
+  protocol?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lastCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -493,8 +493,8 @@ export type ProxyNodeUpdateManyMutationInput = {
 export type ProxyNodeUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   urlEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
-  protocol?: Prisma.EnumProxyProtocolFieldUpdateOperationsInput | $Enums.ProxyProtocol
-  status?: Prisma.EnumProxyStatusFieldUpdateOperationsInput | $Enums.ProxyStatus
+  protocol?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lastCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -577,14 +577,6 @@ export type ProxyNodeNullableScalarRelationFilter = {
   isNot?: Prisma.ProxyNodeWhereInput | null
 }
 
-export type EnumProxyProtocolFieldUpdateOperationsInput = {
-  set?: $Enums.ProxyProtocol
-}
-
-export type EnumProxyStatusFieldUpdateOperationsInput = {
-  set?: $Enums.ProxyStatus
-}
-
 export type ProxyNodeCreateNestedOneWithoutRequestLogsInput = {
   create?: Prisma.XOR<Prisma.ProxyNodeCreateWithoutRequestLogsInput, Prisma.ProxyNodeUncheckedCreateWithoutRequestLogsInput>
   connectOrCreate?: Prisma.ProxyNodeCreateOrConnectWithoutRequestLogsInput
@@ -604,8 +596,8 @@ export type ProxyNodeUpdateOneWithoutRequestLogsNestedInput = {
 export type ProxyNodeCreateWithoutRequestLogsInput = {
   id?: string
   urlEncrypted: string
-  protocol: $Enums.ProxyProtocol
-  status?: $Enums.ProxyStatus
+  protocol: string
+  status?: string
   latencyMs?: number | null
   lastCheckedAt?: Date | string | null
   failCount?: number
@@ -621,8 +613,8 @@ export type ProxyNodeCreateWithoutRequestLogsInput = {
 export type ProxyNodeUncheckedCreateWithoutRequestLogsInput = {
   id?: string
   urlEncrypted: string
-  protocol: $Enums.ProxyProtocol
-  status?: $Enums.ProxyStatus
+  protocol: string
+  status?: string
   latencyMs?: number | null
   lastCheckedAt?: Date | string | null
   failCount?: number
@@ -654,8 +646,8 @@ export type ProxyNodeUpdateToOneWithWhereWithoutRequestLogsInput = {
 export type ProxyNodeUpdateWithoutRequestLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   urlEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
-  protocol?: Prisma.EnumProxyProtocolFieldUpdateOperationsInput | $Enums.ProxyProtocol
-  status?: Prisma.EnumProxyStatusFieldUpdateOperationsInput | $Enums.ProxyStatus
+  protocol?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lastCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -671,8 +663,8 @@ export type ProxyNodeUpdateWithoutRequestLogsInput = {
 export type ProxyNodeUncheckedUpdateWithoutRequestLogsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   urlEncrypted?: Prisma.StringFieldUpdateOperationsInput | string
-  protocol?: Prisma.EnumProxyProtocolFieldUpdateOperationsInput | $Enums.ProxyProtocol
-  status?: Prisma.EnumProxyStatusFieldUpdateOperationsInput | $Enums.ProxyStatus
+  protocol?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   latencyMs?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   lastCheckedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   failCount?: Prisma.IntFieldUpdateOperationsInput | number
@@ -802,8 +794,8 @@ export type $ProxyNodePayload<ExtArgs extends runtime.Types.Extensions.InternalA
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     urlEncrypted: string
-    protocol: $Enums.ProxyProtocol
-    status: $Enums.ProxyStatus
+    protocol: string
+    status: string
     latencyMs: number | null
     lastCheckedAt: Date | null
     failCount: number
@@ -1240,8 +1232,8 @@ export interface Prisma__ProxyNodeClient<T, Null = never, ExtArgs extends runtim
 export interface ProxyNodeFieldRefs {
   readonly id: Prisma.FieldRef<"ProxyNode", 'String'>
   readonly urlEncrypted: Prisma.FieldRef<"ProxyNode", 'String'>
-  readonly protocol: Prisma.FieldRef<"ProxyNode", 'ProxyProtocol'>
-  readonly status: Prisma.FieldRef<"ProxyNode", 'ProxyStatus'>
+  readonly protocol: Prisma.FieldRef<"ProxyNode", 'String'>
+  readonly status: Prisma.FieldRef<"ProxyNode", 'String'>
   readonly latencyMs: Prisma.FieldRef<"ProxyNode", 'Int'>
   readonly lastCheckedAt: Prisma.FieldRef<"ProxyNode", 'DateTime'>
   readonly failCount: Prisma.FieldRef<"ProxyNode", 'Int'>

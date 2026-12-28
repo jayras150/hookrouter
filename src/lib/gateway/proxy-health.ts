@@ -36,7 +36,7 @@ export async function probeProxy(id: string): Promise<ProxyHealthResult> {
     await markFail(id, node.consecutiveFailures, (e as Error).message);
     return {
       id,
-      protocol: node.protocol,
+      protocol: node.protocol as ProxyProtocol,
       safeUrl: "[invalid]",
       status: "DEAD",
       latencyMs: null,
@@ -46,7 +46,7 @@ export async function probeProxy(id: string): Promise<ProxyHealthResult> {
 
   const started = Date.now();
   try {
-    const transport = createTransport(rawUrl, node.protocol);
+    const transport = createTransport(rawUrl, node.protocol as ProxyProtocol);
     const res = await transport.request({
       method: "HEAD",
       url: targetUrl(),
@@ -64,7 +64,7 @@ export async function probeProxy(id: string): Promise<ProxyHealthResult> {
     }
     return {
       id,
-      protocol: node.protocol,
+      protocol: node.protocol as ProxyProtocol,
       safeUrl: node.urlEncrypted,
       status,
       latencyMs: latency,
@@ -74,7 +74,7 @@ export async function probeProxy(id: string): Promise<ProxyHealthResult> {
     await markFail(id, node.consecutiveFailures, errMsg);
     return {
       id,
-      protocol: node.protocol,
+      protocol: node.protocol as ProxyProtocol,
       safeUrl: node.urlEncrypted,
       status: "DEAD",
       latencyMs: null,
@@ -139,7 +139,7 @@ export async function probeAllProxies(): Promise<ProxyHealthResult[]> {
     } catch (e) {
       results.push({
         id: n.id,
-        protocol: n.protocol,
+        protocol: n.protocol as ProxyProtocol,
         safeUrl: "[error]",
         status: "DEAD",
         latencyMs: null,

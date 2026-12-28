@@ -32,7 +32,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 
 export interface UpstreamKeyRow {
   id: string;
-  provider: "SOLAR_MINI_4" | "SOLAR_PRO_4";
+  provider: string;
   label: string | null;
   upstreamModel: string | null;
   active: boolean;

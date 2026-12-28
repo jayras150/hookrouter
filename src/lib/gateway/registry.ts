@@ -5,7 +5,7 @@ export interface ModelConfig {
   id: string;
   slug: string;
   name: string;
-  category: "CHAT" | "VISION" | "EMBEDDING";
+  category: string;
   upstreamModel: string;
   contextWindow: number;
   maxOutputTokens: number;

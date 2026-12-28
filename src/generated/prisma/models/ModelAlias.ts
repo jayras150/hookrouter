@@ -51,7 +51,7 @@ export type ModelAliasMinAggregateOutputType = {
   slug: string | null
   name: string | null
   description: string | null
-  category: $Enums.ModelCategory | null
+  category: string | null
   upstreamModel: string | null
   contextWindow: number | null
   maxOutputTokens: number | null
@@ -73,7 +73,7 @@ export type ModelAliasMaxAggregateOutputType = {
   slug: string | null
   name: string | null
   description: string | null
-  category: $Enums.ModelCategory | null
+  category: string | null
   upstreamModel: string | null
   contextWindow: number | null
   maxOutputTokens: number | null
@@ -292,7 +292,7 @@ export type ModelAliasGroupByOutputType = {
   slug: string
   name: string
   description: string | null
-  category: $Enums.ModelCategory
+  category: string
   upstreamModel: string
   contextWindow: number
   maxOutputTokens: number
@@ -337,7 +337,7 @@ export type ModelAliasWhereInput = {
   slug?: Prisma.StringFilter<"ModelAlias"> | string
   name?: Prisma.StringFilter<"ModelAlias"> | string
   description?: Prisma.StringNullableFilter<"ModelAlias"> | string | null
-  category?: Prisma.EnumModelCategoryFilter<"ModelAlias"> | $Enums.ModelCategory
+  category?: Prisma.StringFilter<"ModelAlias"> | string
   upstreamModel?: Prisma.StringFilter<"ModelAlias"> | string
   contextWindow?: Prisma.IntFilter<"ModelAlias"> | number
   maxOutputTokens?: Prisma.IntFilter<"ModelAlias"> | number
@@ -388,7 +388,7 @@ export type ModelAliasWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ModelAliasWhereInput | Prisma.ModelAliasWhereInput[]
   name?: Prisma.StringFilter<"ModelAlias"> | string
   description?: Prisma.StringNullableFilter<"ModelAlias"> | string | null
-  category?: Prisma.EnumModelCategoryFilter<"ModelAlias"> | $Enums.ModelCategory
+  category?: Prisma.StringFilter<"ModelAlias"> | string
   upstreamModel?: Prisma.StringFilter<"ModelAlias"> | string
   contextWindow?: Prisma.IntFilter<"ModelAlias"> | number
   maxOutputTokens?: Prisma.IntFilter<"ModelAlias"> | number
@@ -442,7 +442,7 @@ export type ModelAliasScalarWhereWithAggregatesInput = {
   slug?: Prisma.StringWithAggregatesFilter<"ModelAlias"> | string
   name?: Prisma.StringWithAggregatesFilter<"ModelAlias"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"ModelAlias"> | string | null
-  category?: Prisma.EnumModelCategoryWithAggregatesFilter<"ModelAlias"> | $Enums.ModelCategory
+  category?: Prisma.StringWithAggregatesFilter<"ModelAlias"> | string
   upstreamModel?: Prisma.StringWithAggregatesFilter<"ModelAlias"> | string
   contextWindow?: Prisma.IntWithAggregatesFilter<"ModelAlias"> | number
   maxOutputTokens?: Prisma.IntWithAggregatesFilter<"ModelAlias"> | number
@@ -464,7 +464,7 @@ export type ModelAliasCreateInput = {
   slug: string
   name: string
   description?: string | null
-  category?: $Enums.ModelCategory
+  category?: string
   upstreamModel: string
   contextWindow: number
   maxOutputTokens: number
@@ -488,7 +488,7 @@ export type ModelAliasUncheckedCreateInput = {
   slug: string
   name: string
   description?: string | null
-  category?: $Enums.ModelCategory
+  category?: string
   upstreamModel: string
   contextWindow: number
   maxOutputTokens: number
@@ -512,7 +512,7 @@ export type ModelAliasUpdateInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  category?: Prisma.EnumModelCategoryFieldUpdateOperationsInput | $Enums.ModelCategory
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   upstreamModel?: Prisma.StringFieldUpdateOperationsInput | string
   contextWindow?: Prisma.IntFieldUpdateOperationsInput | number
   maxOutputTokens?: Prisma.IntFieldUpdateOperationsInput | number
@@ -536,7 +536,7 @@ export type ModelAliasUncheckedUpdateInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  category?: Prisma.EnumModelCategoryFieldUpdateOperationsInput | $Enums.ModelCategory
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   upstreamModel?: Prisma.StringFieldUpdateOperationsInput | string
   contextWindow?: Prisma.IntFieldUpdateOperationsInput | number
   maxOutputTokens?: Prisma.IntFieldUpdateOperationsInput | number
@@ -560,7 +560,7 @@ export type ModelAliasCreateManyInput = {
   slug: string
   name: string
   description?: string | null
-  category?: $Enums.ModelCategory
+  category?: string
   upstreamModel: string
   contextWindow: number
   maxOutputTokens: number
@@ -582,7 +582,7 @@ export type ModelAliasUpdateManyMutationInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  category?: Prisma.EnumModelCategoryFieldUpdateOperationsInput | $Enums.ModelCategory
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   upstreamModel?: Prisma.StringFieldUpdateOperationsInput | string
   contextWindow?: Prisma.IntFieldUpdateOperationsInput | number
   maxOutputTokens?: Prisma.IntFieldUpdateOperationsInput | number
@@ -604,7 +604,7 @@ export type ModelAliasUncheckedUpdateManyInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  category?: Prisma.EnumModelCategoryFieldUpdateOperationsInput | $Enums.ModelCategory
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   upstreamModel?: Prisma.StringFieldUpdateOperationsInput | string
   contextWindow?: Prisma.IntFieldUpdateOperationsInput | number
   maxOutputTokens?: Prisma.IntFieldUpdateOperationsInput | number
@@ -731,10 +731,6 @@ export type ModelAliasUpdateOneRequiredWithoutPricingConfigNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ModelAliasUpdateToOneWithWhereWithoutPricingConfigInput, Prisma.ModelAliasUpdateWithoutPricingConfigInput>, Prisma.ModelAliasUncheckedUpdateWithoutPricingConfigInput>
 }
 
-export type EnumModelCategoryFieldUpdateOperationsInput = {
-  set?: $Enums.ModelCategory
-}
-
 export type NullableFloatFieldUpdateOperationsInput = {
   set?: number | null
   increment?: number
@@ -764,7 +760,7 @@ export type ModelAliasCreateWithoutPricingConfigInput = {
   slug: string
   name: string
   description?: string | null
-  category?: $Enums.ModelCategory
+  category?: string
   upstreamModel: string
   contextWindow: number
   maxOutputTokens: number
@@ -787,7 +783,7 @@ export type ModelAliasUncheckedCreateWithoutPricingConfigInput = {
   slug: string
   name: string
   description?: string | null
-  category?: $Enums.ModelCategory
+  category?: string
   upstreamModel: string
   contextWindow: number
   maxOutputTokens: number
@@ -826,7 +822,7 @@ export type ModelAliasUpdateWithoutPricingConfigInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  category?: Prisma.EnumModelCategoryFieldUpdateOperationsInput | $Enums.ModelCategory
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   upstreamModel?: Prisma.StringFieldUpdateOperationsInput | string
   contextWindow?: Prisma.IntFieldUpdateOperationsInput | number
   maxOutputTokens?: Prisma.IntFieldUpdateOperationsInput | number
@@ -849,7 +845,7 @@ export type ModelAliasUncheckedUpdateWithoutPricingConfigInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  category?: Prisma.EnumModelCategoryFieldUpdateOperationsInput | $Enums.ModelCategory
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   upstreamModel?: Prisma.StringFieldUpdateOperationsInput | string
   contextWindow?: Prisma.IntFieldUpdateOperationsInput | number
   maxOutputTokens?: Prisma.IntFieldUpdateOperationsInput | number
@@ -872,7 +868,7 @@ export type ModelAliasCreateWithoutRequestLogsInput = {
   slug: string
   name: string
   description?: string | null
-  category?: $Enums.ModelCategory
+  category?: string
   upstreamModel: string
   contextWindow: number
   maxOutputTokens: number
@@ -895,7 +891,7 @@ export type ModelAliasUncheckedCreateWithoutRequestLogsInput = {
   slug: string
   name: string
   description?: string | null
-  category?: $Enums.ModelCategory
+  category?: string
   upstreamModel: string
   contextWindow: number
   maxOutputTokens: number
@@ -934,7 +930,7 @@ export type ModelAliasUpdateWithoutRequestLogsInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  category?: Prisma.EnumModelCategoryFieldUpdateOperationsInput | $Enums.ModelCategory
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   upstreamModel?: Prisma.StringFieldUpdateOperationsInput | string
   contextWindow?: Prisma.IntFieldUpdateOperationsInput | number
   maxOutputTokens?: Prisma.IntFieldUpdateOperationsInput | number
@@ -957,7 +953,7 @@ export type ModelAliasUncheckedUpdateWithoutRequestLogsInput = {
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  category?: Prisma.EnumModelCategoryFieldUpdateOperationsInput | $Enums.ModelCategory
+  category?: Prisma.StringFieldUpdateOperationsInput | string
   upstreamModel?: Prisma.StringFieldUpdateOperationsInput | string
   contextWindow?: Prisma.IntFieldUpdateOperationsInput | number
   maxOutputTokens?: Prisma.IntFieldUpdateOperationsInput | number
@@ -1117,7 +1113,7 @@ export type $ModelAliasPayload<ExtArgs extends runtime.Types.Extensions.Internal
     slug: string
     name: string
     description: string | null
-    category: $Enums.ModelCategory
+    category: string
     upstreamModel: string
     contextWindow: number
     maxOutputTokens: number
@@ -1561,7 +1557,7 @@ export interface ModelAliasFieldRefs {
   readonly slug: Prisma.FieldRef<"ModelAlias", 'String'>
   readonly name: Prisma.FieldRef<"ModelAlias", 'String'>
   readonly description: Prisma.FieldRef<"ModelAlias", 'String'>
-  readonly category: Prisma.FieldRef<"ModelAlias", 'ModelCategory'>
+  readonly category: Prisma.FieldRef<"ModelAlias", 'String'>
   readonly upstreamModel: Prisma.FieldRef<"ModelAlias", 'String'>
   readonly contextWindow: Prisma.FieldRef<"ModelAlias", 'Int'>
   readonly maxOutputTokens: Prisma.FieldRef<"ModelAlias", 'Int'>

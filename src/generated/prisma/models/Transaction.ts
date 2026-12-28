@@ -37,9 +37,9 @@ export type TransactionSumAggregateOutputType = {
 export type TransactionMinAggregateOutputType = {
   id: string | null
   userId: string | null
-  type: $Enums.TransactionType | null
+  type: string | null
   amount: runtime.Decimal | null
-  status: $Enums.TransactionStatus | null
+  status: string | null
   midtransOrderId: string | null
   xenditInvoiceId: string | null
   idempotencyKey: string | null
@@ -52,9 +52,9 @@ export type TransactionMinAggregateOutputType = {
 export type TransactionMaxAggregateOutputType = {
   id: string | null
   userId: string | null
-  type: $Enums.TransactionType | null
+  type: string | null
   amount: runtime.Decimal | null
-  status: $Enums.TransactionStatus | null
+  status: string | null
   midtransOrderId: string | null
   xenditInvoiceId: string | null
   idempotencyKey: string | null
@@ -226,9 +226,9 @@ export type TransactionGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inte
 export type TransactionGroupByOutputType = {
   id: string
   userId: string
-  type: $Enums.TransactionType
+  type: string
   amount: runtime.Decimal
-  status: $Enums.TransactionStatus
+  status: string
   midtransOrderId: string | null
   xenditInvoiceId: string | null
   idempotencyKey: string | null
@@ -265,9 +265,9 @@ export type TransactionWhereInput = {
   NOT?: Prisma.TransactionWhereInput | Prisma.TransactionWhereInput[]
   id?: Prisma.StringFilter<"Transaction"> | string
   userId?: Prisma.StringFilter<"Transaction"> | string
-  type?: Prisma.EnumTransactionTypeFilter<"Transaction"> | $Enums.TransactionType
+  type?: Prisma.StringFilter<"Transaction"> | string
   amount?: Prisma.DecimalFilter<"Transaction"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumTransactionStatusFilter<"Transaction"> | $Enums.TransactionStatus
+  status?: Prisma.StringFilter<"Transaction"> | string
   midtransOrderId?: Prisma.StringNullableFilter<"Transaction"> | string | null
   xenditInvoiceId?: Prisma.StringNullableFilter<"Transaction"> | string | null
   idempotencyKey?: Prisma.StringNullableFilter<"Transaction"> | string | null
@@ -307,9 +307,9 @@ export type TransactionWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.TransactionWhereInput[]
   NOT?: Prisma.TransactionWhereInput | Prisma.TransactionWhereInput[]
   userId?: Prisma.StringFilter<"Transaction"> | string
-  type?: Prisma.EnumTransactionTypeFilter<"Transaction"> | $Enums.TransactionType
+  type?: Prisma.StringFilter<"Transaction"> | string
   amount?: Prisma.DecimalFilter<"Transaction"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumTransactionStatusFilter<"Transaction"> | $Enums.TransactionStatus
+  status?: Prisma.StringFilter<"Transaction"> | string
   paymentMethod?: Prisma.StringNullableFilter<"Transaction"> | string | null
   paidAt?: Prisma.DateTimeNullableFilter<"Transaction"> | Date | string | null
   metadata?: Prisma.JsonNullableFilter<"Transaction">
@@ -346,9 +346,9 @@ export type TransactionScalarWhereWithAggregatesInput = {
   NOT?: Prisma.TransactionScalarWhereWithAggregatesInput | Prisma.TransactionScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Transaction"> | string
   userId?: Prisma.StringWithAggregatesFilter<"Transaction"> | string
-  type?: Prisma.EnumTransactionTypeWithAggregatesFilter<"Transaction"> | $Enums.TransactionType
+  type?: Prisma.StringWithAggregatesFilter<"Transaction"> | string
   amount?: Prisma.DecimalWithAggregatesFilter<"Transaction"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumTransactionStatusWithAggregatesFilter<"Transaction"> | $Enums.TransactionStatus
+  status?: Prisma.StringWithAggregatesFilter<"Transaction"> | string
   midtransOrderId?: Prisma.StringNullableWithAggregatesFilter<"Transaction"> | string | null
   xenditInvoiceId?: Prisma.StringNullableWithAggregatesFilter<"Transaction"> | string | null
   idempotencyKey?: Prisma.StringNullableWithAggregatesFilter<"Transaction"> | string | null
@@ -361,9 +361,9 @@ export type TransactionScalarWhereWithAggregatesInput = {
 
 export type TransactionCreateInput = {
   id?: string
-  type: $Enums.TransactionType
+  type: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: $Enums.TransactionStatus
+  status?: string
   midtransOrderId?: string | null
   xenditInvoiceId?: string | null
   idempotencyKey?: string | null
@@ -379,9 +379,9 @@ export type TransactionCreateInput = {
 export type TransactionUncheckedCreateInput = {
   id?: string
   userId: string
-  type: $Enums.TransactionType
+  type: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: $Enums.TransactionStatus
+  status?: string
   midtransOrderId?: string | null
   xenditInvoiceId?: string | null
   idempotencyKey?: string | null
@@ -395,9 +395,9 @@ export type TransactionUncheckedCreateInput = {
 
 export type TransactionUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   midtransOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xenditInvoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -413,9 +413,9 @@ export type TransactionUpdateInput = {
 export type TransactionUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   midtransOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xenditInvoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -430,9 +430,9 @@ export type TransactionUncheckedUpdateInput = {
 export type TransactionCreateManyInput = {
   id?: string
   userId: string
-  type: $Enums.TransactionType
+  type: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: $Enums.TransactionStatus
+  status?: string
   midtransOrderId?: string | null
   xenditInvoiceId?: string | null
   idempotencyKey?: string | null
@@ -445,9 +445,9 @@ export type TransactionCreateManyInput = {
 
 export type TransactionUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   midtransOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xenditInvoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -461,9 +461,9 @@ export type TransactionUpdateManyMutationInput = {
 export type TransactionUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   midtransOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xenditInvoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -585,14 +585,6 @@ export type TransactionUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
 }
 
-export type EnumTransactionTypeFieldUpdateOperationsInput = {
-  set?: $Enums.TransactionType
-}
-
-export type EnumTransactionStatusFieldUpdateOperationsInput = {
-  set?: $Enums.TransactionStatus
-}
-
 export type TransactionCreateNestedOneWithoutInvoiceInput = {
   create?: Prisma.XOR<Prisma.TransactionCreateWithoutInvoiceInput, Prisma.TransactionUncheckedCreateWithoutInvoiceInput>
   connectOrCreate?: Prisma.TransactionCreateOrConnectWithoutInvoiceInput
@@ -609,9 +601,9 @@ export type TransactionUpdateOneRequiredWithoutInvoiceNestedInput = {
 
 export type TransactionCreateWithoutUserInput = {
   id?: string
-  type: $Enums.TransactionType
+  type: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: $Enums.TransactionStatus
+  status?: string
   midtransOrderId?: string | null
   xenditInvoiceId?: string | null
   idempotencyKey?: string | null
@@ -625,9 +617,9 @@ export type TransactionCreateWithoutUserInput = {
 
 export type TransactionUncheckedCreateWithoutUserInput = {
   id?: string
-  type: $Enums.TransactionType
+  type: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: $Enums.TransactionStatus
+  status?: string
   midtransOrderId?: string | null
   xenditInvoiceId?: string | null
   idempotencyKey?: string | null
@@ -671,9 +663,9 @@ export type TransactionScalarWhereInput = {
   NOT?: Prisma.TransactionScalarWhereInput | Prisma.TransactionScalarWhereInput[]
   id?: Prisma.StringFilter<"Transaction"> | string
   userId?: Prisma.StringFilter<"Transaction"> | string
-  type?: Prisma.EnumTransactionTypeFilter<"Transaction"> | $Enums.TransactionType
+  type?: Prisma.StringFilter<"Transaction"> | string
   amount?: Prisma.DecimalFilter<"Transaction"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumTransactionStatusFilter<"Transaction"> | $Enums.TransactionStatus
+  status?: Prisma.StringFilter<"Transaction"> | string
   midtransOrderId?: Prisma.StringNullableFilter<"Transaction"> | string | null
   xenditInvoiceId?: Prisma.StringNullableFilter<"Transaction"> | string | null
   idempotencyKey?: Prisma.StringNullableFilter<"Transaction"> | string | null
@@ -686,9 +678,9 @@ export type TransactionScalarWhereInput = {
 
 export type TransactionCreateWithoutInvoiceInput = {
   id?: string
-  type: $Enums.TransactionType
+  type: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: $Enums.TransactionStatus
+  status?: string
   midtransOrderId?: string | null
   xenditInvoiceId?: string | null
   idempotencyKey?: string | null
@@ -703,9 +695,9 @@ export type TransactionCreateWithoutInvoiceInput = {
 export type TransactionUncheckedCreateWithoutInvoiceInput = {
   id?: string
   userId: string
-  type: $Enums.TransactionType
+  type: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: $Enums.TransactionStatus
+  status?: string
   midtransOrderId?: string | null
   xenditInvoiceId?: string | null
   idempotencyKey?: string | null
@@ -734,9 +726,9 @@ export type TransactionUpdateToOneWithWhereWithoutInvoiceInput = {
 
 export type TransactionUpdateWithoutInvoiceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   midtransOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xenditInvoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -751,9 +743,9 @@ export type TransactionUpdateWithoutInvoiceInput = {
 export type TransactionUncheckedUpdateWithoutInvoiceInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   midtransOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xenditInvoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -766,9 +758,9 @@ export type TransactionUncheckedUpdateWithoutInvoiceInput = {
 
 export type TransactionCreateManyUserInput = {
   id?: string
-  type: $Enums.TransactionType
+  type: string
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: $Enums.TransactionStatus
+  status?: string
   midtransOrderId?: string | null
   xenditInvoiceId?: string | null
   idempotencyKey?: string | null
@@ -781,9 +773,9 @@ export type TransactionCreateManyUserInput = {
 
 export type TransactionUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   midtransOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xenditInvoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -797,9 +789,9 @@ export type TransactionUpdateWithoutUserInput = {
 
 export type TransactionUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   midtransOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xenditInvoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -813,9 +805,9 @@ export type TransactionUncheckedUpdateWithoutUserInput = {
 
 export type TransactionUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  type?: Prisma.EnumTransactionTypeFieldUpdateOperationsInput | $Enums.TransactionType
+  type?: Prisma.StringFieldUpdateOperationsInput | string
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  status?: Prisma.EnumTransactionStatusFieldUpdateOperationsInput | $Enums.TransactionStatus
+  status?: Prisma.StringFieldUpdateOperationsInput | string
   midtransOrderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xenditInvoiceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -917,9 +909,9 @@ export type $TransactionPayload<ExtArgs extends runtime.Types.Extensions.Interna
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
-    type: $Enums.TransactionType
+    type: string
     amount: runtime.Decimal
-    status: $Enums.TransactionStatus
+    status: string
     midtransOrderId: string | null
     xenditInvoiceId: string | null
     idempotencyKey: string | null
@@ -1355,9 +1347,9 @@ export interface Prisma__TransactionClient<T, Null = never, ExtArgs extends runt
 export interface TransactionFieldRefs {
   readonly id: Prisma.FieldRef<"Transaction", 'String'>
   readonly userId: Prisma.FieldRef<"Transaction", 'String'>
-  readonly type: Prisma.FieldRef<"Transaction", 'TransactionType'>
+  readonly type: Prisma.FieldRef<"Transaction", 'String'>
   readonly amount: Prisma.FieldRef<"Transaction", 'Decimal'>
-  readonly status: Prisma.FieldRef<"Transaction", 'TransactionStatus'>
+  readonly status: Prisma.FieldRef<"Transaction", 'String'>
   readonly midtransOrderId: Prisma.FieldRef<"Transaction", 'String'>
   readonly xenditInvoiceId: Prisma.FieldRef<"Transaction", 'String'>
   readonly idempotencyKey: Prisma.FieldRef<"Transaction", 'String'>

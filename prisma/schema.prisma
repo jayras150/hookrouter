@@ -12,61 +12,8 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum Role {
-  ADMIN
-  USER
-}
-
-enum UserStatus {
-  ACTIVE
-  SUSPENDED
-}
-
-enum ModelCategory {
-  CHAT
-  VISION
-  EMBEDDING
-}
-
-enum UpstreamProvider {
-  SOLAR_MINI_4
-  SOLAR_PRO_4
-}
-
-enum ProxyProtocol {
-  HTTP
-  HTTPS
-  SOCKS5
-  SOCKS5H
-}
-
-enum ProxyStatus {
-  UNKNOWN
-  HEALTHY
-  DEGRADED
-  DEAD
-}
-
-enum TransactionType {
-  TOPUP
-  ADJUST
-  CHARGE
-  REFUND
-}
-
-enum TransactionStatus {
-  PENDING
-  SUCCESS
-  FAILED
-  CANCELLED
-}
-
-enum InvoiceStatus {
-  PENDING
-  PAID
-  FAILED
-  CANCELLED
-}
+// Nile tidak mendukung tipe ENUM Postgres, jadi nilai enum disimpan sebagai TEXT
+// dan divalidasi di aplikasi (prisma/seed.ts & route handler).
 
 model User {
   id            String    @id @default(cuid())
@@ -74,8 +21,8 @@ model User {
   email         String    @unique
   name          String
   imageUrl      String?
-  role          Role           @default(USER)
-  status        UserStatus     @default(ACTIVE)
+  role          String         @default("USER")
+  status        String         @default("ACTIVE")
   balance       Decimal        @default(0) @db.Decimal(18, 2)
   autoRecharge  Boolean        @default(false)
   rpmLimit      Int?
@@ -144,7 +91,7 @@ model ModelAlias {
   slug               String        @unique
   name               String
   description        String?
-  category           ModelCategory @default(CHAT)
+  category           String        @default("CHAT")
   upstreamModel      String
   contextWindow      Int // total input + output
   maxOutputTokens    Int
@@ -169,7 +116,7 @@ model ModelAlias {
 
 model UpstreamKey {
   id            String           @id @default(cuid())
-  provider      UpstreamProvider
+  provider      String
   label         String?
   upstreamModel String?
   encryptedKey  String
@@ -193,8 +140,8 @@ model UpstreamKey {
 model ProxyNode {
   id                  String        @id @default(cuid())
   urlEncrypted        String
-  protocol            ProxyProtocol
-  status              ProxyStatus   @default(UNKNOWN)
+  protocol            String
+  status              String        @default("UNKNOWN")
   latencyMs           Int?
   lastCheckedAt       DateTime?
   failCount           Int           @default(0)
@@ -251,9 +198,9 @@ model RequestLog {
 model Transaction {
   id               String            @id @default(cuid())
   userId           String
-  type             TransactionType
+  type             String
   amount           Decimal           @db.Decimal(18, 2)
-  status           TransactionStatus @default(PENDING)
+  status           String            @default("PENDING")
   midtransOrderId  String?           @unique
   xenditInvoiceId  String?           @unique
   idempotencyKey   String?           @unique
@@ -300,7 +247,7 @@ model Invoice {
   userId         String
   transactionId  String        @unique
   amount         Decimal       @db.Decimal(18, 2)
-  status         InvoiceStatus @default(PENDING)
+  status         String        @default("PENDING")
   paidAt         DateTime?
   pdfPath        String?
   createdAt      DateTime      @default(now())
@@ -337,3 +284,4 @@ model Notification {
 
   @@index([userId, readAt])
 }
+

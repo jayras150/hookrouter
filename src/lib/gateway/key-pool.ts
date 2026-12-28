@@ -67,7 +67,7 @@ class UpstreamKeyPool {
       out.push({
         id: r.id,
         apiKey: decrypted,
-        provider: r.provider,
+        provider: r.provider as UpstreamProviderName,
         label: r.label,
         upstreamModel: r.upstreamModel,
         rateLimitPerMinute: r.rateLimitPerMinute,

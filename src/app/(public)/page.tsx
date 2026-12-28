@@ -27,11 +27,11 @@ import {
 
 export const dynamic = "force-dynamic";
 
-const CATEGORY_VARIANT = {
+const CATEGORY_VARIANT: Record<string, "default" | "info" | "warning"> = {
   CHAT: "default",
   VISION: "info",
   EMBEDDING: "warning",
-} as const;
+};
 
 const providers = [
   { name: "OpenAI", label: "GPT models", logo: "/providers/openai.svg", color: "from-emerald-500 to-teal-500" },
